@@ -1394,7 +1394,7 @@ const S=[
  // 11 the globe: continents in gold points, oceans as a faint shell
  i=>{if(R()<.9){const k=(R()*NL)|0;return ll2v(LANDI[k*2]/90+(R()-.5)*.6,LANDI[k*2+1]/90+(R()-.5)*.6,GR*(1+gauss()*.003))}return shell(GR*.99,.003)},
  // 12 the sword's burst (homepage film handover; this page has no scene constellation, so slot 12 holds it). The first 56 points are the family dots 13·9·1·23·10, leaving their five hexagons
- (()=>{const HH=Math.tan(19*Math.PI/180)*9,asp=innerWidth/innerHeight,ph=innerWidth<=760,FW=ph?432:1280,sc=Math.max(innerWidth/FW,innerHeight/720),toW=px=>px*sc*2*HH/innerHeight;
+ (()=>{const HH=Math.tan(19*Math.PI/180)*9,asp=innerWidth/innerHeight,F=window.SEV_FIT||{top:0},sc=(innerHeight-F.top)/720,toW=px=>(px*sc+F.top/2)*2*HH/innerHeight;
    const HY=[303.5,361.3,418.3,476,534],CNT=[13,9,1,23,10],FAM=[];HY.forEach((y,h)=>{for(let k=0;k<CNT[h];k++){const a=TAU*R(),d=.25+R()*.9;FAM.push([Math.cos(a)*d*1.4,-toW(y-360)+Math.sin(a)*d,gauss()*.4])}});
    const cy=-toW(418-360),mx=HH*asp*1.25;
    return i=>{if(i<FAM.length)return FAM[i];const a=TAU*R(),ray=(i%64)/64*TAU;const ang=R()<.45?ray+gauss()*.04:a,rr=Math.pow(R(),.85)*mx*.8;return [Math.cos(ang)*rr,cy+Math.sin(ang)*rr*.8,gauss()*.9+.5]}})()];
@@ -1567,6 +1567,9 @@ frame();
   const cv=document.getElementById('swordcv'),ctx=cv.getContext('2d'),frames=new Array(N);
   let cur=0,dirty=true,drawn=null,fade=-1;
   const url=i=>DIR+'f'+String(i+1).padStart(3,'0')+'.webp';
+  /* the frame sits below the nav bar so the top of the sword is never hidden */
+  const navEl=document.getElementById('nav'),navH=()=>navEl?Math.max(0,navEl.getBoundingClientRect().bottom):0;
+  window.SEV_FIT={FW,top:navH()};
   /* chapter 1 (the first quarter) downloads first, then the rest coarse to fine, 6 at a time */
   const K1=Math.ceil(N*.25),order=[],seen=new Set();
   for(let i=0;i<K1;i++){seen.add(i);order.push(i)}
@@ -1583,7 +1586,8 @@ frame();
   function progress(){const r=sec.getBoundingClientRect(),run=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/run))}
   function draw(p){if(p>FILM+FADE&&drawn)return;const f=Math.min(N-1,Math.round(Math.min(1,p/FILM)*(N-1))),img=nearest(f);if(!img)return;
     if(img!==drawn||dirty){drawn=img;dirty=false;
-      const s=Math.max(W/FW,H/FH)*(phone?1:1),dw=FW*s,dh=FH*s;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh)}}
+      const top=navH()*W/cv.clientWidth,s=(H-top)/FH,dw=FW*s,dh=FH*s,x=(W-dw)/2;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(img,x,top,dw,dh);
+      if(x>0){const e=Math.min(x+dw*.12,W*.5);for(const [a,b] of [[x-1,x+dw*.12],[x+dw+1,x+dw*.88]]){const g=ctx.createLinearGradient(a,0,b,0);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(Math.min(a,b),0,Math.abs(b-a),H)}}}}
   (function loop(){
     const p=progress();cur+=(p-cur)*.22;if(Math.abs(p-cur)<.0005)cur=p;
     sec.classList.toggle('moving',p>.01);
