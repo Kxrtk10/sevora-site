@@ -207,6 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 }
 @media (max-width:560px){form{grid-template-columns:1fr}.spec-grid{grid-template-columns:1fr}.spec .v{font-size:30px}section{padding-block:84px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i{animation:none}*{transition:none!important}}
+html.sev-hold #status{opacity:0}
 </style>
 </head>
 <body>
@@ -389,10 +390,13 @@ const seq=document.getElementById('seq'),ctx=seq.getContext('2d');
 const frames=new Array(N);let loaded=0,failed=0;
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
 function sizeSeq(){const d=Math.min(devicePixelRatio,2),w=Math.round(seq.clientWidth*d),h=Math.round(seq.clientHeight*d);if(seq.width===w&&seq.height===h)return;seq.width=w;seq.height=h}
+let dImg=null,dW=0,dH=0;
 function drawFrame(idx){
   let img=frames[idx];
   if(!ok(img)){img=null;for(let k=1;k<N;k++){const a=frames[idx-k],b=frames[idx+k];if(ok(a)){img=a;break}if(ok(b)){img=b;break}}}
   if(!img)return;
+  if(img===dImg&&seq.width===dW&&seq.height===dH)return;   // same frame, same size: nothing to redraw
+  dImg=img;dW=seq.width;dH=seq.height;
   const W=seq.width,H=seq.height,iw=img.naturalWidth,ih=img.naturalHeight;
   // landscape screens: cover; portrait: fit the width so the whole exploded view stays visible
   const s=W/H>=1.1?Math.max(W/iw,H/ih):W/iw*1.08;
@@ -403,16 +407,19 @@ seq.style.display='block';sizeSeq();
 addEventListener('resize',()=>{sizeSeq();drawFrame(Math.round(current*(N-1)))});
 /* poster first: the assembled headphones appear instantly */
 (function(){const p=new Image();p.onload=()=>{if(!ok(frames[0]))frames[0]=p};p.src=POSTER})();
-/* load order: a coarse pass first so scrubbing works early, then fill the gaps */
-const order=[];const seen=new Set();
-[12,4,1].forEach(step=>{for(let i=0;i<N;i+=step)if(!seen.has(i)){seen.add(i);order.push(i)}});
-order.forEach(i=>{const im=new Image();im.decoding='async';
-  im.onload=()=>{frames[i]=im;loaded++;const n=loaded+failed;
-    statusT.textContent=n<N?`Loading ${Math.round(n/N*100)}%`:'Ready';statusB.style.width=(n/N*100)+'%';
-    if(n===N)setTimeout(()=>statusEl.hidden=true,800)};
-  im.onerror=()=>{failed++;if(failed===N||(loaded===0&&failed>8)){statusT.textContent='Animation unavailable';
-    console.warn('Halcyon: frames could not be loaded. Keep the frames/ folder next to index.html, or share the single-file build.')}};
-  im.src=CONFIG.frame(i+1)});
+{
+  /* chapter 1 (first quarter of the film) downloads first, frame by frame; then the rest coarse to fine; 6 at a time */
+  const K1=Math.max(1,Math.ceil(N*.25)),order=[],seen=new Set();
+  for(let i=0;i<K1;i++){seen.add(i);order.push(i)}
+  [12,4,1].forEach(st=>{for(let i=0;i<N;i+=st)if(!seen.has(i)){seen.add(i);order.push(i)}});
+  let at=0;const next=()=>{if(at>=order.length)return;const i=order[at++];const im=new Image();im.decoding='async';
+    im.onload=()=>{frames[i]=im;loaded++;const n=loaded+failed;statusT.textContent=n<N?`Loading ${Math.round(n/N*100)}%`:'Ready';statusB.style.width=(n/N*100)+'%';if(n===N)setTimeout(()=>statusEl.hidden=true,800);next()};
+    im.onerror=()=>{failed++;if(failed===N||(loaded===0&&failed>8)){statusT.textContent='Animation unavailable';console.warn('Halcyon: frames could not be loaded. Keep the frames/ folder next to index.html, or share the single-file build.')}next()};
+    im.src=CONFIG.frame(i+1)};
+  for(let k=0;k<6;k++)next();
+  if(!EMB&&window.SevFrames)SevFrames.gate({label:'Preparing the film',
+    ready:()=>{let c=0;for(let i=0;i<K1;i++)if(ok(frames[i]))c++;return c/K1},images:()=>frames.slice(0,K1)});
+}
 
 /* main loop */
 let setFinish3D=null;

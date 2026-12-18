@@ -493,7 +493,8 @@ function locate(p){let f=0,stop=-1,o=0,leg=-1,k=0;
   return {f,stop,o:clamp(o),leg,k}}
 const pinNodes={};Object.entries(PINS).forEach(([s,list])=>{pinNodes[s]=list.map(([x,y,t,sub])=>{const d=document.createElement('div');d.className='pin-dot'+(x>.72?' l':'');
   d.innerHTML=`<b></b><span>${t}<small>${sub}</small></span>`;pinsEl.appendChild(d);return {d,x,y}})});
-function draw(L){if(!N)return;const img=nearest(Math.round(L.f));if(!img)return;const g=geom(img);ctx.drawImage(img,g.x,g.y,g.w,g.h);
+let dImg=null,dW=0,dH=0;   // the canvas only repaints when the frame or its size changes
+function draw(L){if(!N)return;const img=nearest(Math.round(L.f));if(!img)return;const g=geom(img);if(img!==dImg||cv.width!==dW||cv.height!==dH){dImg=img;dW=cv.width;dH=cv.height;ctx.drawImage(img,g.x,g.y,g.w,g.h)}
   const dpr=cv.width/Math.max(1,cv.clientWidth);
   Object.entries(pinNodes).forEach(([s,list])=>{const on=+s===L.stop&&L.o>.85;list.forEach(({d,x,y},i)=>{d.style.left=((g.x+x*g.w)/dpr)+'px';d.style.top=((g.y+y*g.h)/dpr)+'px';d.style.transitionDelay=on?(i*.12+.1)+'s':'0s';d.classList.toggle('on',on)})});
   // floors counter while the towers rise
@@ -589,6 +590,9 @@ if(reduce||!('IntersectionObserver' in window)){document.documentElement.classLi
   document.querySelectorAll('.split,.fade,.reveal,.drives').forEach(el=>io.observe(el))}
 
 /* loop */
+/* the first room is ready before the page scrolls (its own % shows in the opener) */
+if(!EMB&&N&&window.SevFrames)(()=>{const [a,b]=LEGS[0],st=STEP,end=a+Math.ceil((b-a)*.25);let tot=0;for(let i=a;i<=end;i+=st)tot++;
+  SevFrames.gate({quiet:true,ready:()=>{let c=0;for(let i=a;i<=end;i+=st)if(frames[i])c++;return c/tot},images:()=>frames.slice(a,end+1).filter(ok)})})();
 (function loop(){{const d=(target-cur)*(reduce?1:.12),MAX=reduce?1:.0028;cur+=Math.max(-MAX,Math.min(MAX,d));if(Math.abs(target-cur)<.0003)cur=target;}const L=locate(cur);draw(L);panels(L);drawOpener(openQ);requestAnimationFrame(loop)})();
 </script>
 </body>
