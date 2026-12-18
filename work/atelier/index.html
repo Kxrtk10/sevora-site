@@ -412,7 +412,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow
 /* ================= the house tour ================= */
 const LEGS=[[0, 41], [42, 126], [127, 213], [214, 308]];                        // [[firstFrame,lastFrame], ...] one per walk between rooms
 const EMB=window.SEQ_FRAMES||null,N=EMB?EMB.length:(LEGS.length?LEGS[LEGS.length-1][1]+1:0);
-const DIR=innerWidth<=900?'frames-m':'frames';
+const LITE=innerWidth<=900,DIR='frames';   // phones: same sharp frames as desktop, fewer of them
 const frameUrl=i=>EMB?EMB[i]:`${DIR}/frame-${String(i+1).padStart(3,'0')}.webp`;
 const STOPS=['Sketch','Living room','Dining and kitchen','Bedroom','Balcony'];
 // scroll timeline: dwell at a stop, walk a leg, dwell at the next stop...
@@ -431,7 +431,7 @@ const frames=new Array(N);let target=0,cur=0,loaded=0;
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
 // load leg by leg, coarse to fine, so the first room is ready almost immediately
 (function(){const order=[];const seen=new Set();
-  const SKIP=DIR==='frames-m'&&!EMB;                  // phones load every other frame (the lighter set)
+  const SKIP=LITE&&!EMB;                  // phones load every other frame (the lighter set)
   LEGS.forEach(([a,b])=>[6,2,1].forEach(st=>{for(let i=a;i<=b;i+=st)if(!seen.has(i)&&!(SKIP&&i%2)){seen.add(i);order.push(i)}}));
   let at=0;const next=()=>{if(at>=order.length)return;const i=order[at++];const im=new Image();im.decoding='async';
     im.onload=im.onerror=()=>{frames[i]=im;loaded++;openerProgress();loadEl.textContent=loaded<N?`Loading the tour ${Math.round(loaded/N*100)}%`:'';if(loaded>=N)loadEl.hidden=true;next()};im.src=frameUrl(i)};
@@ -530,7 +530,7 @@ const halves=opener.querySelectorAll('.half');
 // split the wordmark into letters; "Nine" in italic gold
 omark.innerHTML=[...'Atelier Nine'].map((c,i)=>c===' '?'<span class="sp"></span>':`<span class="ch${i>7?' it':''}">${c}</span>`).join('');
 const letters=[...omark.querySelectorAll('.ch')];
-function firstLegLoaded(){if(!LEGS.length)return 1;const [a,b]=LEGS[0],st=(DIR==='frames-m'&&!EMB)?2:1;let c=0,t=0;for(let i=a;i<=b;i+=st){t++;if(frames[i])c++}return c/t}
+function firstLegLoaded(){if(!LEGS.length)return 1;const [a,b]=LEGS[0],st=(LITE&&!EMB)?2:1;let c=0,t=0;for(let i=a;i<=b;i+=st){t++;if(frames[i])c++}return c/t}
 function openerProgress(){const k=firstLegLoaded();obar.parentElement.style.setProperty('--p',k.toFixed(3));opct.textContent=k<1?`Preparing the tour · ${Math.round(k*100)}%`:'Tour ready'}
 // q: 0 at the top of the page, 1 when the opener has fully split open
 function drawOpener(q){if(reduce){opener.classList.add('off');return}

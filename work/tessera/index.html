@@ -461,8 +461,8 @@ const crore=v=>v>=1e7?`₹${(v/1e7).toFixed(2).replace(/\.?0+$/,'')} Cr`:`₹${(
 /* ================= the tour ================= */
 const LEGS=[[0, 68], [69, 142], [143, 211], [212, 277], [278, 349]];
 const EMB=window.SEQ_FRAMES||null,N=EMB?EMB.length:(LEGS.length?LEGS[LEGS.length-1][1]+1:0);
-const DIR=innerWidth<=900?'frames-m':'frames';
-const STEP=(DIR==='frames-m'&&!EMB)?3:1;           // phones load every third frame
+const LITE=innerWidth<=900,DIR='frames';   // phones: same sharp frames as desktop, fewer of them
+const STEP=(LITE&&!EMB)?3:1;           // phones load every third frame
 const frameUrl=i=>EMB?EMB[i]:`${DIR}/frame-${String(i+1).padStart(3,'0')}.webp`;
 const STOPS=['The plot','The towers','Living room','Bedroom','The podium','Arrival'];
 const DWELL=[.06,.09,.09,.08,.08,.06],WALK=[.16,.12,.1,.1,.1];
