@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="frame-cache.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="SEVORA is an AI product studio building AI products, automations, custom software and immersive websites for people and businesses worldwide.">
 <meta name="theme-color" content="#0b0a09">
@@ -731,6 +732,19 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
   .ask,a.ask{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,20,18,.96)}
 }
 </style>
+<style>
+/* ===== The SEVORA sword: a scroll-driven opening film (frames painted with the family pattern 13 . 9 . 1 . 23 . 10) ===== */
+#sword{position:relative;height:460vh;background:#000}
+#sword .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+#sword canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sword .cue{position:absolute;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:10px;
+  font:500 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.28em;color:#cdb68f;opacity:.85;transition:opacity .6s ease}
+#sword .cue i{width:1px;height:34px;background:linear-gradient(#d9a85f,transparent);animation:swcue 1.9s ease-in-out infinite;transform-origin:top}
+@keyframes swcue{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+#sword.moving .cue{opacity:0}
+#sword .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+@media (prefers-reduced-motion:reduce){#sword{height:100vh;height:100svh}#sword .poster{opacity:1}#sword canvas,#sword .cue{display:none}}
+</style>
 </head>
 <body data-world="home">
 
@@ -741,6 +755,13 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 <div id="menu" hidden><a href="ai-for-business.html">AI for business<small>What AI can do for your kind of business</small></a><a href="products.html">Products<small>ClinicFlow, Astra, FuelFlow and the lab</small></a><a href="automations.html">Automations<small>Agents and workflows that save hours</small></a><a href="custom.html">Custom<small>Systems built around how you work</small></a><a href="websites.html">Websites<small>Immersive sites people remember</small></a><a href="work.html">Work<small>What we have built for others</small></a><a href="about.html">About<small>Mission, principles and how we think</small></a><a href="contact.html">Contact<small>Start a conversation</small></a></div>
 <main>
 
+<section id="sword" aria-label="The SEVORA sword">
+  <div class="stage">
+    <img class="poster" src="media/sword/d/f079.webp" alt="" aria-hidden="true">
+    <canvas id="swordcv" aria-hidden="true"></canvas>
+    <div class="cue" aria-hidden="true">SCROLL<i></i></div>
+  </div>
+</section>
 <section id="intro" data-stage="10" data-core="0" data-center="1" aria-label="SEVORA">
   <h1 class="sr">SEVORA</h1>
   <p class="intro-line d">Your constant in an <em>evolving</em> world.</p>
@@ -1500,7 +1521,7 @@ function frame(){
   const t=clock.getElapsedTime(),target=posAt();refreshStages(t);
   const dt=Math.min(.1,t-(frame.last||t));frame.last=t;fpos+=reduce?target-fpos:Math.max(-3*dt,Math.min(3*dt,(target-fpos)*(1-Math.exp(-dt*4.5))));
   const i0=Math.floor(fpos),i1=Math.min(STG.length-1,i0+1),fr=fpos-i0;cur={a:STG[i0],b:STG[i1],t:i0===i1?0:fr};{const d=fr<.5?i0:i1,sc=SCH[d];if(sc&&(fr<.2||fr>.8)){const k=Math.min(1,(t-sc.t0)/1.4);if(k<1){const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cur={a:sc.from,b:STG[d],t:e}}else SCH[d]=null}}const ff=i0===i1?0:fr,coreS=CORE[i0]+(CORE[i1]-CORE[i0])*ff,cen=CEN[i0]+(CEN[i1]-CEN[i0])*ff;
-  if(intro<1){intro=Math.min(1,intro+dt/(introEl?6:2.4));if(introEl&&intro>.8)introEl.classList.add('ready');const e=intro<.5?4*intro*intro*intro:1-Math.pow(-2*intro+2,3)/2;if(fpos<.05){cur={a:introEl?0:8,b:introEl?10:STG[0],t:introEl?e:1-Math.pow(1-intro,2.2)}}else intro=1}
+  if(window.SEV_HOLD&&fpos<.05){cur={a:0,b:introEl?10:STG[0],t:0}}else if(intro<1){intro=Math.min(1,intro+dt/(introEl?(window.SEV_FAST?3.4:6):2.4));if(introEl&&intro>.8)introEl.classList.add('ready');const e=intro<.5?4*intro*intro*intro:1-Math.pow(-2*intro+2,3)/2;if(fpos<.05){cur={a:introEl?0:8,b:introEl?10:STG[0],t:introEl?e:1-Math.pow(1-intro,2.2)}}else intro=1}
   const u=pmat.uniforms;u.uA.value=cur.a;u.uB.value=cur.b;u.uT.value=Math.max(0,Math.min(1,cur.t));u.uTime.value=reduce?0:t;
   cA.set(COLS[cur.a]);cB.set(COLS[cur.b]);u.uColA.value.copy(cA);u.uColB.value.copy(cB);
   const dim=(st)=>st===8?.55:1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown);
@@ -1530,6 +1551,46 @@ function frame(){
   renderer.render(scene,cam);requestAnimationFrame(frame)}
 frame();
 }}
+</script>
+<script>
+/* SEVORA sword film: frames follow the scroll; the film fades into the particle world, which then gathers into SEVORA */
+(()=>{
+  const sec=document.getElementById('sword');if(!sec)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;                                    // reduced motion: one still frame, no scrubbing
+  window.SEV_HOLD=true;                                // the world waits to form SEVORA until the film ends
+  const phone=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches&&innerWidth<1000;
+  const DIR=phone?'media/sword/m/':'media/sword/d/',N=phone?80:120,FW=phone?432:1280,FH=720;
+  const cv=document.getElementById('swordcv'),ctx=cv.getContext('2d'),frames=new Array(N);
+  let cur=0,dirty=true,drawn=null,fade=-1,released=false;
+  const url=i=>DIR+'f'+String(i+1).padStart(3,'0')+'.webp';
+  /* chapter 1 (the first quarter) downloads first, then the rest coarse to fine, 6 at a time */
+  const K1=Math.ceil(N*.25),order=[],seen=new Set();
+  for(let i=0;i<K1;i++){seen.add(i);order.push(i)}
+  [8,4,2,1].forEach(st=>{for(let i=0;i<N;i+=st)if(!seen.has(i)){seen.add(i);order.push(i)}});
+  let at=0;const next=()=>{if(at>=order.length)return;const i=order[at++],im=new Image();im.decoding='async';
+    im.onload=()=>{frames[i]=im;dirty=true;next()};im.onerror=next;im.src=url(i)};
+  for(let k=0;k<6;k++)next();
+  if(window.SevFrames)SevFrames.gate({label:'Preparing the film',ready:()=>{let c=0;for(let i=0;i<K1;i++)if(frames[i])c++;return c/K1},images:()=>frames.slice(0,K1)});
+  function nearest(i){if(frames[i])return frames[i];for(let d=1;d<N;d++){if(frames[i-d])return frames[i-d];if(frames[i+d])return frames[i+d]}return null}
+  /* canvas sized to the screen; only resized when its pixel size really changes */
+  let W=0,H=0;function size(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(w&&h&&(w!==W||h!==H)){W=cv.width=w;H=cv.height=h;dirty=true}}
+  addEventListener('resize',size);size();
+  const FILM=.86;                                      // film plays over 86% of the section, then fades into the world
+  function progress(){const r=sec.getBoundingClientRect(),run=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/run))}
+  function draw(p){const f=Math.min(N-1,Math.round(Math.min(1,p/FILM)*(N-1))),img=nearest(f);if(!img)return;
+    if(img!==drawn||dirty){drawn=img;dirty=false;
+      const s=Math.max(W/FW,H/FH)*(phone?1:1),dw=FW*s,dh=FH*s;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh)}}
+  (function loop(){
+    const p=progress();cur+=(p-cur)*.22;if(Math.abs(p-cur)<.0005)cur=p;
+    sec.classList.toggle('moving',p>.01);
+    draw(cur);
+    const o=cur<FILM?1:Math.max(0,1-(cur-FILM)/(1-FILM-.02));   // fade the film out at the end
+    if(o!==fade){fade=o;cv.style.opacity=o;sec.querySelector('.stage').style.background=o<1?'transparent':'#000';sec.style.background=o<1?'transparent':'#000'}
+    if(!released&&cur>FILM+.02){released=true;window.SEV_HOLD=false;window.SEV_FAST=true}   // the burst hands over to the particles
+    if(released&&cur<FILM-.05){/* scrolled back up into the film: nothing to undo, the word stays formed */}
+    requestAnimationFrame(loop)})();
+})();
 </script>
 </body>
 </html>
