@@ -55,7 +55,7 @@ nav .edge{display:flex;align-items:center;justify-content:space-between;gap:16px
 
 /* hero: GRIND -> BREW -> KAAPI. giant word behind, object centre, info at the sides */
 .scrolly{position:relative;height:480vh;background:var(--stage)}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--stage)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stage)}
 .words{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .word{grid-area:1/1;font:900 clamp(110px,21vw,360px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:var(--orange);white-space:nowrap;will-change:opacity,transform;user-select:none;translate:0 -10vh}
 .word.ink{color:var(--ink)}
@@ -531,7 +531,7 @@ const scrolly=document.querySelector('.scrolly'),seq=document.getElementById('se
 const frames=new Array(N);let loaded=0,target=0,current=0;
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function sizeSeq(){const d=Math.min(devicePixelRatio,2);seq.width=seq.clientWidth*d;seq.height=seq.clientHeight*d}
+function sizeSeq(){const d=Math.min(devicePixelRatio,2),w=Math.round(seq.clientWidth*d),h=Math.round(seq.clientHeight*d);if(seq.width===w&&seq.height===h)return;seq.width=w;seq.height=h}
 function pick(idx,lo,hi){
   if(ok(frames[idx]))return frames[idx];
   for(let k=1;k<=hi-lo;k++){if(idx-k>=lo&&ok(frames[idx-k]))return frames[idx-k];if(idx+k<=hi&&ok(frames[idx+k]))return frames[idx+k]}

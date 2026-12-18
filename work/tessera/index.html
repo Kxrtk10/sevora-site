@@ -65,7 +65,7 @@ nav .btn{padding:11px 20px;font-size:14px}
 
 /* ============ the tour ============ */
 .tour{position:relative;height:calc(1300vh + 170vh);background:#18211C}
-.tour .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.tour .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #tour{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tour .shade{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(15,22,18,.66) 0%,rgba(15,22,18,.3) 34%,rgba(15,22,18,0) 56%),
@@ -481,7 +481,7 @@ const ok=im=>im&&im.complete&&im.naturalWidth>0;
   const total=order.length;let at=0;const next=()=>{if(at>=order.length)return;const i=order[at++];const im=new Image();im.decoding='async';
     im.onload=im.onerror=()=>{frames[i]=im;loaded++;openerProgress();loadEl.textContent=loaded<total?`Loading the film ${Math.round(loaded/total*100)}%`:'';if(loaded>=total)loadEl.hidden=true;next()};im.src=frameUrl(i)};
   for(let k=0;k<6;k++)next();if(!N)loadEl.textContent='Film coming soon'})();
-function size(){const d=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ctx.imageSmoothingQuality='high'}
+function size(){const d=Math.min(devicePixelRatio,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width===w&&cv.height===h)return;cv.width=w;cv.height=h;ctx.imageSmoothingQuality='high'}
 function geom(img){const W=cv.width,H=cv.height,iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(W/iw,H/ih);const wide=W/H>1.1;return {x:wide?(W-iw*s)/2:(W-iw*s)*.45,y:(H-ih*s)/2,w:iw*s,h:ih*s}}
 function nearest(i){if(ok(frames[i]))return frames[i];for(let k=1;k<N;k++){if(ok(frames[i-k]))return frames[i-k];if(ok(frames[i+k]))return frames[i+k]}return null}
 function locate(p){let f=0,stop=-1,o=0,leg=-1,k=0;

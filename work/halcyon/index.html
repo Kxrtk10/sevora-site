@@ -42,7 +42,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 
 /* scroll stage */
 .scrolly{position:relative;height:520vh;background:var(--stage)}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--stage)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stage)}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #gl{display:none}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.65) 100%)}
@@ -85,7 +85,7 @@ nav.solid{background:rgba(10,10,11,.72);-webkit-backdrop-filter:blur(16px) satur
 .scrolly,.silence,section,footer,.band{position:relative;z-index:1}
 /* silence (ANC) */
 .silence{height:320vh;background:#000}
-.s-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.s-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #anc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .s-copy{position:relative;padding-top:max(96px,13vh);pointer-events:none}
 .s-copy h2{font-size:clamp(44px,7vw,104px);margin:14px 0 16px}
@@ -387,7 +387,7 @@ const N=CONFIG.frameCount;
 const seq=document.getElementById('seq'),ctx=seq.getContext('2d');
 const frames=new Array(N);let loaded=0,failed=0;
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
-function sizeSeq(){const d=Math.min(devicePixelRatio,2);seq.width=seq.clientWidth*d;seq.height=seq.clientHeight*d}
+function sizeSeq(){const d=Math.min(devicePixelRatio,2),w=Math.round(seq.clientWidth*d),h=Math.round(seq.clientHeight*d);if(seq.width===w&&seq.height===h)return;seq.width=w;seq.height=h}
 function drawFrame(idx){
   let img=frames[idx];
   if(!ok(img)){img=null;for(let k=1;k<N;k++){const a=frames[idx-k],b=frames[idx+k];if(ok(a)){img=a;break}if(ok(b)){img=b;break}}}
@@ -492,7 +492,7 @@ pickFin(0);
   const field=document.getElementById('field'),fx=field.getContext('2d');
   const toned=[...document.querySelectorAll('[data-tone]')];
   let tone=[203,181,146],fW=0,fH=0;
-  function sizeField(){fW=field.clientWidth;fH=field.clientHeight;field.width=fW*DPR;field.height=fH*DPR;fx.setTransform(DPR,0,0,DPR,0,0)}
+  function sizeField(){if(field.width===Math.round(field.clientWidth*DPR)&&field.height===Math.round(field.clientHeight*DPR))return;fW=field.clientWidth;fH=field.clientHeight;field.width=fW*DPR;field.height=fH*DPR;fx.setTransform(DPR,0,0,DPR,0,0)}
   addEventListener('resize',sizeField);sizeField();
   function drawField(t){
     let target=null;const mid=innerHeight*.5;
@@ -525,7 +525,7 @@ pickFin(0);
   const dbEl=document.getElementById('s-db'),whereEl=document.getElementById('s-where'),stepEl=document.getElementById('s-step');
   const STEPS=[[0,'Four microphones on each cup hear the train before you do.'],[.34,'The ANC chip builds a mirror image of that sound, 48,000 times a second.'],[.68,'Played together, the two waves cancel. What is left is your music.']];
   let aW=0,aH=0,kShown=0,lastStep=-1;
-  function sizeAnc(){aW=anc.clientWidth;aH=anc.clientHeight;anc.width=aW*DPR;anc.height=aH*DPR;ax.setTransform(DPR,0,0,DPR,0,0)}
+  function sizeAnc(){if(anc.width===Math.round(anc.clientWidth*DPR)&&anc.height===Math.round(anc.clientHeight*DPR))return;aW=anc.clientWidth;aH=anc.clientHeight;anc.width=aW*DPR;anc.height=aH*DPR;ax.setTransform(DPR,0,0,DPR,0,0)}
   addEventListener('resize',sizeAnc);sizeAnc();
   function noise(x,t){return Math.sin(x*.011+t*2.2)*.55+Math.sin(x*.027-t*3.1)*.3+Math.sin(x*.063+t*5.3)*.18+Math.sin(x*.149-t*7.7)*.09}
   function drawAnc(t){

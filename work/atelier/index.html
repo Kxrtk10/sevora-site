@@ -44,7 +44,7 @@ nav .btn{padding:11px 18px;font-size:14px}
 /* ============ the house tour ============ */
 .tour{position:relative;height:calc(1150vh + var(--open,0vh));background:#1d1814}
 :root{--open:170vh}
-.tour .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.tour .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #tour{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tour .shade{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(20,16,13,.62) 0%,rgba(20,16,13,.28) 34%,rgba(20,16,13,0) 56%),
@@ -436,7 +436,7 @@ const ok=im=>im&&im.complete&&im.naturalWidth>0;
   let at=0;const next=()=>{if(at>=order.length)return;const i=order[at++];const im=new Image();im.decoding='async';
     im.onload=im.onerror=()=>{frames[i]=im;loaded++;openerProgress();loadEl.textContent=loaded<N?`Loading the tour ${Math.round(loaded/N*100)}%`:'';if(loaded>=N)loadEl.hidden=true;next()};im.src=frameUrl(i)};
   for(let k=0;k<6;k++)next();if(!N)loadEl.textContent='Tour coming soon'})();
-function size(){const d=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
+function size(){const d=Math.min(devicePixelRatio,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width===w&&cv.height===h)return;cv.width=w;cv.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
 function geom(img){const W=cv.width,H=cv.height,iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(W/iw,H/ih);
   const wide=W/H>1.1;const dx=wide?(W-iw*s)/2:(W-iw*s)*.42;return {x:dx,y:(H-ih*s)/2,w:iw*s,h:ih*s}}
 function nearest(i){if(ok(frames[i]))return frames[i];for(let k=1;k<N;k++){if(ok(frames[i-k]))return frames[i-k];if(ok(frames[i+k]))return frames[i+k]}return null}
