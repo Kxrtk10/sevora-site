@@ -742,6 +742,7 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 html.sev-film{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#sword{display:none}}
 </style>
+<style>/* no visible scrollbar anywhere on the site (scrolling still works); also stops the page shifting when the intro film ends */html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style>
 </head>
 <body data-world="home">
 
@@ -1567,7 +1568,7 @@ frame();
   function fit(){const top=navH();v.style.top=top+'px';v.style.height=(innerHeight-top)+'px'}fit();addEventListener('resize',fit);
   v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4';
   document.documentElement.classList.add('sev-film');
-  const HAND=6.12,RATE=HAND/6.8;                         // the burst (film seconds) where the particles take over; played a touch slower so the film lasts about 7 s
+  const HAND=7.42,RATE=HAND/7;                           // the burst (film seconds) where the particles take over; film lasts about 7 s
   v.addEventListener('timeupdate',()=>{if(v.currentTime>=HAND)reform(4200)});
   v.addEventListener('ended',()=>reform(4200));
   v.addEventListener('playing',()=>{box.classList.add('on');v.playbackRate=RATE},{once:true});
