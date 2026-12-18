@@ -1565,12 +1565,11 @@ frame();
   const v=document.getElementById('swordv');
   /* the whole frame sits below the nav bar, so the top of the sword is never hidden */
   function fit(){const top=navH();v.style.top=top+'px';v.style.height=(innerHeight-top)+'px'}fit();addEventListener('resize',fit);
-  v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4#t=0.7';   // skip the empty first moment
+  v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4';
   document.documentElement.classList.add('sev-film');
-  const HAND=8.9,RATE=(HAND-.7)/7;                       // the burst (film seconds) where the particles take over; played so the film lasts 7 s
+  const HAND=6.12,RATE=HAND/6.8;                         // the burst (film seconds) where the particles take over; played a touch slower so the film lasts about 7 s
   v.addEventListener('timeupdate',()=>{if(v.currentTime>=HAND)reform(4200)});
   v.addEventListener('ended',()=>reform(4200));
-  v.addEventListener('loadedmetadata',()=>{if(v.currentTime<.7)try{v.currentTime=.7}catch(e){}},{once:true});
   v.addEventListener('playing',()=>{box.classList.add('on');v.playbackRate=RATE},{once:true});
   const skip=()=>reform(2400);
   box.addEventListener('pointerdown',skip);              // a tap or click anywhere skips to the word
