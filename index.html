@@ -734,7 +734,7 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 </style>
 <style>
 /* ===== The SEVORA sword: a scroll-driven opening film (frames painted with the family pattern 13 . 9 . 1 . 23 . 10) ===== */
-#sword{position:relative;height:460vh;background:#000}
+#sword{position:relative;height:560vh;background:#000}
 #sword .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 #sword canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sword .cue{position:absolute;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:10px;
@@ -1393,11 +1393,14 @@ const S=[
  i=>{const p=TXT[(R()*TXT.length)|0],w=TW();return [p[0]*w+(R()-.5)*.012*w,p[1]*w*(300/1400)+(R()-.5)*.012,gauss()*.03]},
  // 11 the globe: continents in gold points, oceans as a faint shell
  i=>{if(R()<.9){const k=(R()*NL)|0;return ll2v(LANDI[k*2]/90+(R()-.5)*.6,LANDI[k*2+1]/90+(R()-.5)*.6,GR*(1+gauss()*.003))}return shell(GR*.99,.003)},
- // 12 the page's scene as a constellation
- i=>SC?SC.pick():shell(2.4,.3)];
+ // 12 the sword's burst (homepage film handover; this page has no scene constellation, so slot 12 holds it). The first 56 points are the family dots 13·9·1·23·10, leaving their five hexagons
+ (()=>{const HH=Math.tan(19*Math.PI/180)*9,asp=innerWidth/innerHeight,ph=innerWidth<=760,FW=ph?432:1280,sc=Math.max(innerWidth/FW,innerHeight/720),toW=px=>px*sc*2*HH/innerHeight;
+   const HY=[303.5,361.3,418.3,476,534],CNT=[13,9,1,23,10],FAM=[];HY.forEach((y,h)=>{for(let k=0;k<CNT[h];k++){const a=TAU*R(),d=.25+R()*.9;FAM.push([Math.cos(a)*d*1.4,-toW(y-360)+Math.sin(a)*d,gauss()*.4])}});
+   const cy=-toW(418-360),mx=HH*asp*1.25;
+   return i=>{if(i<FAM.length)return FAM[i];const a=TAU*R(),ray=(i%64)/64*TAU;const ang=R()<.45?ray+gauss()*.04:a,rr=Math.pow(R(),.85)*mx*.8;return [Math.cos(ang)*rr,cy+Math.sin(ang)*rr*.8,gauss()*.9+.5]}})()];
 const geo=new THREE.BufferGeometry();
 S.forEach((f,k)=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const v=f(i);a[i*3]=v[0];a[i*3+1]=v[1];a[i*3+2]=v[2]}geo.setAttribute(k?'s'+k:'position',new THREE.BufferAttribute(a,3))});
-const rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();geo.setAttribute('rnd',new THREE.BufferAttribute(rnd,1));
+const rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=i<56?1:R()*.999;   // rnd 1 marks the 56 family dotsgeo.setAttribute('rnd',new THREE.BufferAttribute(rnd,1));
 const pick=Array.from({length:13},(_,k)=>`if(i==${k})return ${k?'s'+k:'position'};`).join('');
 const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
  uniforms:{uScene:{value:0},uGlobe:{value:0},uMouse:{value:new THREE.Vector3(99,99,0)},uRep:{value:0},uA:{value:0},uB:{value:0},uT:{value:0},uTime:{value:0},uColA:{value:new THREE.Color()},uColB:{value:new THREE.Color()},uSize:{value:(mobile?2.4:2.9)*renderer.getPixelRatio()},uAlpha:{value:1}},
@@ -1408,10 +1411,10 @@ const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:
   float w=sin(t*3.14159);p+=normalize(p+.001)*w*(.35+rnd*.6);
   p+=vec3(sin(uTime*.5+rnd*40.),cos(uTime*.43+rnd*31.),sin(uTime*.37+rnd*23.))*.035*(1.-.85*uScene);
   vF=sin(p.x*1.4-uTime*1.6+rnd*2.)*.5+.5;
-  vec4 mv=modelViewMatrix*vec4(p,1.);vec4 cc=modelViewMatrix*vec4(0.,0.,0.,1.);vBk=mix(1.,.08+.92*smoothstep(-.35,.3,(mv.z-cc.z)/1.5),uGlobe);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*(1.-.35*uScene)*(.55+rnd*.9)*(7./-mv.z);}`,
+  vec4 mv=modelViewMatrix*vec4(p,1.);vec4 cc=modelViewMatrix*vec4(0.,0.,0.,1.);vBk=mix(1.,.08+.92*smoothstep(-.35,.3,(mv.z-cc.z)/1.5),uGlobe);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*(1.-.35*uScene)*(.55+rnd*.9)*(7./-mv.z)*(rnd>.9995?2.1:1.);}`,
  fragmentShader:`uniform vec3 uColA,uColB;uniform float uT,uAlpha;varying float vR;varying float vF;varying float vBk;
- void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,.0,d);vec3 col=mix(uColA,uColB,smoothstep(0.,1.,uT));col=mix(col,vec3(1.,.96,.9),step(.97,vR)*.6);
-  gl_FragColor=vec4(col,a*(.3+vR*.6)*(.75+vF*.5)*uAlpha*vBk);}`});
+ void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,.0,d);vec3 col=mix(uColA,uColB,smoothstep(0.,1.,uT));col=mix(col,vec3(1.,.96,.9),step(.97,vR)*.6);float fam=step(.9995,vR);col=mix(col,vec3(1.,.8,.42)*1.25,fam);
+  gl_FragColor=vec4(col,min(1.,a*(.3+vR*.6)*(.75+vF*.5)*(1.+fam*.8))*uAlpha*vBk);}`});
 const pts=new THREE.Points(geo,pmat);world.add(pts);
 
 /* --- the ascent: a network that grows from a single root as the page is read --- */
@@ -1503,7 +1506,7 @@ const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=25
 const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.8}));glow.scale.set(5.2,5.2,1);glow.position.z=-.4;core.add(glow);
 
 /* --- chapters drive the world --- */
-const COLS={12:'#efc98e',11:'#f0c987',10:'#f3e6cf',0:'#d9a85f',1:'#e8d3ad',2:'#d9a85f',3:'#8fbfa6',4:'#9a9cf5',5:'#f2895a',6:'#d9a85f',7:'#f0c987',8:'#bfb6a8',9:'#f0c987'};
+const COLS={12:'#e9bf7c',11:'#f0c987',10:'#f3e6cf',0:'#d9a85f',1:'#e8d3ad',2:'#d9a85f',3:'#8fbfa6',4:'#9a9cf5',5:'#f2895a',6:'#d9a85f',7:'#f0c987',8:'#bfb6a8',9:'#f0c987'};
 const secs0=[...document.querySelectorAll('[data-stage]')],ENT=[];
 secs0.forEach(el=>{const pin=el.classList.contains('earth')||el.classList.contains('origin');if(pin){ENT.push({el,pos:'start'});ENT.push({el,pos:'end'})}else ENT.push({el,pos:'mid'})});
 const secs=ENT.map(e=>e.el);
@@ -1516,15 +1519,15 @@ let pmx=-9,pmy=-9,lastMove=-9;addEventListener('pointermove',e=>{tmx=e.clientX/i
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3(),ndc=new THREE.Vector2();
 function size(){const W=cv.clientWidth||innerWidth,H=cv.clientHeight||innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}(window.SEVresize||(f=>addEventListener('resize',f)))(size);size();
 const cA=new THREE.Color(),cB=new THREE.Color(),tmp=new THREE.Color();
-const clock=new THREE.Clock();let shown=0;
+const clock=new THREE.Clock();let shown=0,SB=0;const SZ0=pmat.uniforms.uSize.value;
 function frame(){
   const t=clock.getElapsedTime(),target=posAt();refreshStages(t);
   const dt=Math.min(.1,t-(frame.last||t));frame.last=t;fpos+=reduce?target-fpos:Math.max(-3*dt,Math.min(3*dt,(target-fpos)*(1-Math.exp(-dt*4.5))));
   const i0=Math.floor(fpos),i1=Math.min(STG.length-1,i0+1),fr=fpos-i0;cur={a:STG[i0],b:STG[i1],t:i0===i1?0:fr};{const d=fr<.5?i0:i1,sc=SCH[d];if(sc&&(fr<.2||fr>.8)){const k=Math.min(1,(t-sc.t0)/1.4);if(k<1){const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cur={a:sc.from,b:STG[d],t:e}}else SCH[d]=null}}const ff=i0===i1?0:fr,coreS=CORE[i0]+(CORE[i1]-CORE[i0])*ff,cen=CEN[i0]+(CEN[i1]-CEN[i0])*ff;
-  if(window.SEV_HOLD&&fpos<.05){cur={a:0,b:introEl?10:STG[0],t:0}}else if(intro<1){intro=Math.min(1,intro+dt/(introEl?(window.SEV_FAST?3.4:6):2.4));if(introEl&&intro>.8)introEl.classList.add('ready');const e=intro<.5?4*intro*intro*intro:1-Math.pow(-2*intro+2,3)/2;if(fpos<.05){cur={a:introEl?0:8,b:introEl?10:STG[0],t:introEl?e:1-Math.pow(1-intro,2.2)}}else intro=1}
+  if(window.SEV_REFORM!=null&&fpos<.05){const r=window.SEV_REFORM;cur={a:12,b:10,t:r};intro=1;shown=1;SB+=(1-SB)*.08;if(introEl)introEl.classList.toggle('ready',r>.92)}else{SB*=.92;if(intro<1){intro=Math.min(1,intro+dt/(introEl?6:2.4));if(introEl&&intro>.8)introEl.classList.add('ready');const e=intro<.5?4*intro*intro*intro:1-Math.pow(-2*intro+2,3)/2;if(fpos<.05){cur={a:introEl?0:8,b:introEl?10:STG[0],t:introEl?e:1-Math.pow(1-intro,2.2)}}else intro=1}}
   const u=pmat.uniforms;u.uA.value=cur.a;u.uB.value=cur.b;u.uT.value=Math.max(0,Math.min(1,cur.t));u.uTime.value=reduce?0:t;
   cA.set(COLS[cur.a]);cB.set(COLS[cur.b]);u.uColA.value.copy(cA);u.uColB.value.copy(cB);
-  const dim=(st)=>st===8?.55:1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown);
+  const dim=(st)=>st===8?.55:1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown)*(1+.7*SB);{const rr=window.SEV_REFORM||0;u.uSize.value=SZ0*(1+SB*(.45+1.6*(1-rr)*(1-rr)))}
   tmp.copy(cA).lerp(cB,cur.t);cmat.uniforms.uCol.value.copy(tmp);cmat.uniforms.uTime.value=t;ringMat.color.copy(tmp);
   // layout: the core sits right of the text on wide screens, centred and higher on phones
   const wide=innerWidth>900,halfW=Math.tan(19*Math.PI/180)*9*cam.aspect,cx=(wide?Math.min(halfW*.52,3.6):0)*(1-cen),cy=(wide?0:1.25)*(1-cen)+cen*.35;
@@ -1539,7 +1542,7 @@ function frame(){
   {const u=pmat.uniforms,act=(performance.now()-lastMove)<1600&&!reduce;u.uRep.value+=((act?1:0)-u.uRep.value)*.06;
    if(act){ndc.set(pmx/innerWidth*2-1,-(pmy/innerHeight)*2+1);ray.setFromCamera(ndc,cam);world.updateMatrixWorld();const inv=world.matrixWorld.clone().invert();ray.ray.applyMatrix4(inv);plane.set(new THREE.Vector3(0,0,1),0);
      if(ray.ray.intersectPlane(plane,hit)){u.uMouse.value.lerp(hit,.25)}}}
-  {const wS=(cur.a===12?1-cur.t:0)+(cur.b===12?cur.t:0);pmat.uniforms.uScene.value=wS;if(sthr){sthr.m.uniforms.uW.value=wS*wS;sthr.m.uniforms.uT.value=t}
+  {const wS=SC?(cur.a===12?1-cur.t:0)+(cur.b===12?cur.t:0):0;pmat.uniforms.uScene.value=wS;if(sthr){sthr.m.uniforms.uW.value=wS*wS;sthr.m.uniforms.uT.value=t}
    if(wS>0){world.rotation.y=world.rotation.y*(1-wS)+(reduce?0:Math.sin(t*.15)*.06)*wS;world.rotation.x=world.rotation.x*(1-wS)}}
   {const wG=(cur.a===11?1-cur.t:0)+(cur.b===11?cur.t:0);let gp=0;if(horizonEl){const r=horizonEl.getBoundingClientRect(),sp=horizonEl.offsetHeight-innerHeight;gp=sp>1?Math.max(0,Math.min(1,-r.top/sp)):0;if(ecapEl)ecapEl.classList.toggle('on',gp>.7&&wG>.5)}
    lmat.uniforms.uDim.value=1-wG*.75;pmat.uniforms.uGlobe.value=wG;amat.uniforms.uP.value=gp*1.05;amat.uniforms.uW.value=wG;cmat2.uniforms.uP.value=gp*1.05;cmat2.uniforms.uW.value=wG;cmat2.uniforms.uT.value=t;
@@ -1558,11 +1561,11 @@ frame();
   const sec=document.getElementById('sword');if(!sec)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)return;                                    // reduced motion: one still frame, no scrubbing
-  window.SEV_HOLD=true;                                // the world waits to form SEVORA until the film ends
+  window.SEV_REFORM=0;                                 // 0 = dots still burst apart, 1 = SEVORA formed (driven by scroll below)
   const phone=matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches&&innerWidth<1000;
   const DIR=phone?'media/sword/m/':'media/sword/d/',N=phone?80:120,FW=phone?432:1280,FH=720;
   const cv=document.getElementById('swordcv'),ctx=cv.getContext('2d'),frames=new Array(N);
-  let cur=0,dirty=true,drawn=null,fade=-1,released=false;
+  let cur=0,dirty=true,drawn=null,fade=-1;
   const url=i=>DIR+'f'+String(i+1).padStart(3,'0')+'.webp';
   /* chapter 1 (the first quarter) downloads first, then the rest coarse to fine, 6 at a time */
   const K1=Math.ceil(N*.25),order=[],seen=new Set();
@@ -1576,19 +1579,19 @@ frame();
   /* canvas sized to the screen; only resized when its pixel size really changes */
   let W=0,H=0;function size(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(w&&h&&(w!==W||h!==H)){W=cv.width=w;H=cv.height=h;dirty=true}}
   addEventListener('resize',size);size();
-  const FILM=.86;                                      // film plays over 86% of the section, then fades into the world
+  const FILM=.64,FADE=.11,FORM=.95;                    // film 0-64% of the scroll, fades into the live particles, which re-form SEVORA by 95%
   function progress(){const r=sec.getBoundingClientRect(),run=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/run))}
-  function draw(p){const f=Math.min(N-1,Math.round(Math.min(1,p/FILM)*(N-1))),img=nearest(f);if(!img)return;
+  function draw(p){if(p>FILM+FADE&&drawn)return;const f=Math.min(N-1,Math.round(Math.min(1,p/FILM)*(N-1))),img=nearest(f);if(!img)return;
     if(img!==drawn||dirty){drawn=img;dirty=false;
       const s=Math.max(W/FW,H/FH)*(phone?1:1),dw=FW*s,dh=FH*s;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh)}}
   (function loop(){
     const p=progress();cur+=(p-cur)*.22;if(Math.abs(p-cur)<.0005)cur=p;
     sec.classList.toggle('moving',p>.01);
     draw(cur);
-    const o=cur<FILM?1:Math.max(0,1-(cur-FILM)/(1-FILM-.02));   // fade the film out at the end
-    if(o!==fade){fade=o;cv.style.opacity=o;sec.querySelector('.stage').style.background=o<1?'transparent':'#000';sec.style.background=o<1?'transparent':'#000'}
-    if(!released&&cur>FILM+.02){released=true;window.SEV_HOLD=false;window.SEV_FAST=true}   // the burst hands over to the particles
-    if(released&&cur<FILM-.05){/* scrolled back up into the film: nothing to undo, the word stays formed */}
+    const o=cur<FILM?1:Math.max(0,1-(cur-FILM)/FADE);   // the film's last sparks hand over to the real particles
+    if(o!==fade){fade=o;cv.style.opacity=o;const bg=o<1?'transparent':'#000';sec.style.background=bg;sec.querySelector('.stage').style.background=bg}
+    let r=Math.max(0,Math.min(1,(cur-FILM)/(FORM-FILM)));r=r<.5?2*r*r:1-Math.pow(-2*r+2,2)/2;   // ease in and out
+    window.SEV_REFORM=r;
     requestAnimationFrame(loop)})();
 })();
 </script>
