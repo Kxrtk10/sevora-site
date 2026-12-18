@@ -1568,17 +1568,18 @@ frame();
   const v=document.getElementById('swordv');
   /* the whole frame sits below the nav bar, so the top of the sword is never hidden */
   function fit(){const top=navH();v.style.top=top+'px';v.style.height=(innerHeight-top)+'px'}fit();addEventListener('resize',fit);
-  v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4';
+  v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4#t=0.7';   // skip the empty first moment
   document.documentElement.classList.add('sev-film');
-  const HAND=8.9;                                        // seconds: the burst, where the film hands over to the particles
-  v.addEventListener('timeupdate',()=>{if(v.currentTime>=HAND)reform(2100)});
-  v.addEventListener('ended',()=>reform(2100));
-  v.addEventListener('playing',()=>{box.classList.add('on');v.playbackRate=1.3},{once:true});
-  const skip=()=>reform(1400);
+  const HAND=8.9,RATE=(HAND-.7)/7;                       // the burst (film seconds) where the particles take over; played so the film lasts 7 s
+  v.addEventListener('timeupdate',()=>{if(v.currentTime>=HAND)reform(4200)});
+  v.addEventListener('ended',()=>reform(4200));
+  v.addEventListener('loadedmetadata',()=>{if(v.currentTime<.7)try{v.currentTime=.7}catch(e){}},{once:true});
+  v.addEventListener('playing',()=>{box.classList.add('on');v.playbackRate=RATE},{once:true});
+  const skip=()=>reform(2400);
   box.querySelector('.skip').addEventListener('click',skip);
   addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});
   addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','End','Escape','Enter'].includes(e.key))skip()});
-  const go=()=>{try{v.currentTime=.7}catch(e){}v.playbackRate=1.3;const p=v.play();if(p&&p.catch)p.catch(()=>reform(2000))};   // autoplay blocked (e.g. low-power mode): go straight to the word
+  const go=()=>{v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>reform(2000))};   // autoplay blocked (e.g. low-power mode): go straight to the word
   if(v.readyState>=3)go();else{v.addEventListener('canplay',go,{once:true});setTimeout(()=>{if(v.paused&&!done)reform(2000)},7000)}
 })();
 </script>
