@@ -1542,6 +1542,7 @@ frame();
   const v=document.getElementById('swordv');
   /* the whole frame sits below the nav bar, so the top of the sword is never hidden */
   function fit(){const top=navH();v.style.top=top+'px';v.style.height=(innerHeight-top)+'px'}fit();addEventListener('resize',fit);
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');   // phones only autoplay silent, inline video
   v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4';
   document.documentElement.classList.add('sev-film');
   const HAND=6.12,RATE=1;                                // the burst (film seconds) where the particles take over; natural speed, about 6 s
@@ -1553,7 +1554,11 @@ frame();
   addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});
   addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','End','Escape','Enter'].includes(e.key))skip()});
   const go=()=>{v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>reform(2000))};   // autoplay blocked (e.g. low-power mode): go straight to the word
-  if(v.readyState>=3)go();else{v.addEventListener('canplay',go,{once:true});setTimeout(()=>{if(v.paused&&!done)reform(2000)},7000)}
+  /* ask to play straight away: iPhones don't even start loading a video until play() is called */
+  let playing=false;v.addEventListener('playing',()=>{playing=true},{once:true});
+  v.addEventListener('error',()=>reform(2000));
+  go();
+  setTimeout(()=>{if(!playing&&!done)reform(2000)},4500);   // if the film hasn't started within 4.5 s (slow network, low-power mode), go straight to SEVORA
 })();
 </script>
 <script src="brand.js" defer></script>
