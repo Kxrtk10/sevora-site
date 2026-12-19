@@ -1152,7 +1152,7 @@ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,innerWidth/inne
 const world=new THREE.Group();scene.add(world);
 
 /* --- shapes --- */
-const LITE=(document.getElementById('pg')||document.body).dataset.world==='inner',N=mobile?(LITE?8000:11000):(LITE?15000:22000),R=Math.random,TAU=Math.PI*2;
+const LITE=(document.getElementById('pg')||document.body).dataset.world==='inner',N=mobile?(LITE?11000:15000):(LITE?18000:26000),R=Math.random,TAU=Math.PI*2;
 /* the wordmark: sample the letters of SEVORA from an offscreen canvas */
 try{await Promise.race([document.fonts.load('300 200px Fraunces'),new Promise(r=>setTimeout(r,1800))])}catch(e){}
 const TXT=(()=>{const W=1400,H=300,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
@@ -1206,7 +1206,7 @@ S.forEach((f,k)=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const v=f(i
 const rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();geo.setAttribute('rnd',new THREE.BufferAttribute(rnd,1));
 const pick=Array.from({length:13},(_,k)=>`if(i==${k})return ${k?'s'+k:'position'};`).join('');
 const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
- uniforms:{uScene:{value:0},uGlobe:{value:0},uMouse:{value:new THREE.Vector3(99,99,0)},uRep:{value:0},uA:{value:0},uB:{value:0},uT:{value:0},uTime:{value:0},uColA:{value:new THREE.Color()},uColB:{value:new THREE.Color()},uSize:{value:(mobile?2.4:2.9)*renderer.getPixelRatio()},uAlpha:{value:1}},
+ uniforms:{uScene:{value:0},uGlobe:{value:0},uMouse:{value:new THREE.Vector3(99,99,0)},uRep:{value:0},uA:{value:0},uB:{value:0},uT:{value:0},uTime:{value:0},uColA:{value:new THREE.Color()},uColB:{value:new THREE.Color()},uSize:{value:(mobile?3.4:3.6)*renderer.getPixelRatio()},uAlpha:{value:1}},
  vertexShader:`attribute vec3 s1;attribute vec3 s2;attribute vec3 s3;attribute vec3 s4;attribute vec3 s5;attribute vec3 s6;attribute vec3 s7;attribute vec3 s8;attribute vec3 s9;attribute vec3 s10;attribute vec3 s11;attribute vec3 s12;attribute float rnd;
  uniform float uA,uB,uT,uTime,uSize,uRep,uGlobe,uScene;varying float vBk;uniform vec3 uMouse;varying float vR;varying float vF;
  vec3 shp(float f){int i=int(f+.5);${pick}return position;}
@@ -1217,7 +1217,7 @@ const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:
   vec4 mv=modelViewMatrix*vec4(p,1.);vec4 cc=modelViewMatrix*vec4(0.,0.,0.,1.);vBk=mix(1.,.08+.92*smoothstep(-.35,.3,(mv.z-cc.z)/1.5),uGlobe);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*(1.-.35*uScene)*(.55+rnd*.9)*(7./-mv.z);}`,
  fragmentShader:`uniform vec3 uColA,uColB;uniform float uT,uAlpha;varying float vR;varying float vF;varying float vBk;
  void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,.0,d);vec3 col=mix(uColA,uColB,smoothstep(0.,1.,uT));col=mix(col,vec3(1.,.96,.9),step(.97,vR)*.6);
-  gl_FragColor=vec4(col,a*(.3+vR*.6)*(.75+vF*.5)*uAlpha*vBk);}`});
+  gl_FragColor=vec4(col*1.3,min(1.,a*(.45+vR*.6)*(.75+vF*.5))*uAlpha*vBk);}`});
 const pts=new THREE.Points(geo,pmat);world.add(pts);
 
 /* --- the ascent: a network that grows from a single root as the page is read --- */
@@ -1235,7 +1235,7 @@ edges.forEach(([i,j],k)=>{if(depth[i]>depth[j])[i,j]=[j,i];const a=nodes[i],b=no
 const lgeo=new THREE.BufferGeometry();lgeo.setAttribute('position',new THREE.BufferAttribute(lp,3));lgeo.setAttribute('side',new THREE.BufferAttribute(lsd,1));lgeo.setAttribute('birth',new THREE.BufferAttribute(lbr,1));
 const lmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uQ:{value:0},uG:{value:GROW},uDim:{value:1},uCol:{value:new THREE.Color('#d9a85f')}},
  vertexShader:`attribute float side;attribute float birth;varying float vS;varying float vB;void main(){vS=side;vB=birth;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform float uQ,uG,uDim;uniform vec3 uCol;varying float vS;varying float vB;void main(){float g=clamp((uQ-vB)/uG,0.,1.);if(g<=0.||vS>g)discard;float head=smoothstep(g-.2,g,vS)*(1.-step(.999,g));gl_FragColor=vec4(uCol*(1.+head*1.4),(.26+.6*head)*(.7+.6*uQ)*uDim);}`});
+ fragmentShader:`uniform float uQ,uG,uDim;uniform vec3 uCol;varying float vS;varying float vB;void main(){float g=clamp((uQ-vB)/uG,0.,1.);if(g<=0.||vS>g)discard;float head=smoothstep(g-.2,g,vS)*(1.-step(.999,g));gl_FragColor=vec4(uCol*(1.+head*1.4),(.42+.7*head)*(.7+.6*uQ)*uDim);}`});
 const npos=new Float32Array(NN*3),nbr=new Float32Array(NN);nodes.forEach((n,i)=>{npos.set(n,i*3);nbr[i]=nBirth[i]});
 const ngeo=new THREE.BufferGeometry();ngeo.setAttribute('position',new THREE.BufferAttribute(npos,3));ngeo.setAttribute('birth',new THREE.BufferAttribute(nbr,1));
 const nmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uQ:{value:0},uPR:{value:renderer.getPixelRatio()}},
@@ -1330,7 +1330,8 @@ function frame(){
   if(intro<1){intro=Math.min(1,intro+dt/(introEl?6:2.4));if(introEl&&intro>.8)introEl.classList.add('ready');const e=intro<.5?4*intro*intro*intro:1-Math.pow(-2*intro+2,3)/2;if(fpos<.05){cur={a:introEl?0:8,b:introEl?10:STG[0],t:introEl?e:1-Math.pow(1-intro,2.2)}}else intro=1}
   const u=pmat.uniforms;u.uA.value=cur.a;u.uB.value=cur.b;u.uT.value=Math.max(0,Math.min(1,cur.t));u.uTime.value=reduce?0:t;
   cA.set(COLS[cur.a]);cB.set(COLS[cur.b]);u.uColA.value.copy(cA);u.uColB.value.copy(cB);
-  const dim=(st)=>st===8?.55:1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown);
+  const LIFT=mobile?1.7:1.45;   // overall glow of the background particles
+  const dim=(st)=>st===8?.7:1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown)*LIFT;
   tmp.copy(cA).lerp(cB,cur.t);cmat.uniforms.uCol.value.copy(tmp);cmat.uniforms.uTime.value=t;ringMat.color.copy(tmp);
   // layout: the core sits right of the text on wide screens, centred and higher on phones
   const wide=innerWidth>900,halfW=Math.tan(19*Math.PI/180)*9*cam.aspect,cx=(wide?Math.min(halfW*.52,3.6):0)*(1-cen),cy=(wide?0:1.25)*(1-cen)+cen*.35;
