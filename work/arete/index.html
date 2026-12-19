@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="../../frame-cache.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ARETÉ, Jubilee Hills: a coached strength club in Hyderabad. 12-week programmes, recovery lab, nutrition bar. Claim 3 free days.">
@@ -564,12 +565,19 @@ const $=s=>document.querySelector(s);
 
 /* ---------- film ---------- */
 const film=$('#film'),cv=$('#cv'),ctx=cv.getContext('2d');
-const EMB=window.SEQ_FRAMES||null,PHONE=innerWidth<=900&&!EMB,DIR=PHONE?'frames-m':'frames',N=EMB?EMB.length:(PHONE?136:271);
+const EMB=window.SEQ_FRAMES||null,PHONE=innerWidth<=900&&!EMB,DIR='frames',N=EMB?EMB.length:(PHONE?136:271);
 const frames=new Array(N);let lastDrawn=-1;
-function load(i){if(frames[i]||i<0||i>=N)return;const im=new Image();im.decoding='async';im.src=EMB?EMB[i]:DIR+'/frame-'+String(i+1).padStart(3,'0')+'.webp';im.onload=()=>{frames[i]=im;if(lastDrawn<0||Math.abs(i-want)<Math.abs(lastDrawn-want))lastDrawn=-2};}
-let want=0;
-for(let i=0;i<N;i+=8)load(i);for(let i=0;i<N;i++)load(i);
-function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;lastDrawn=-2}
+/* chapter 1 (the mats, the first tenth of the frames) downloads first, then the rest coarse to fine; 6 at a time */
+const K1=Math.max(1,Math.ceil(N*.1)+1),order=[],queued=new Set();
+const enq=i=>{if(i>=0&&i<N&&!queued.has(i)){queued.add(i);order.push(i)}};
+for(let i=0;i<K1;i++)enq(i);for(let i=0;i<N;i+=8)enq(i);for(let i=0;i<N;i++)enq(i);
+let want=0,at=0;
+function next(){if(at>=order.length)return;const i=order[at++];const im=new Image();im.decoding='async';
+  im.onload=()=>{frames[i]=im;if(lastDrawn<0||Math.abs(i-want)<Math.abs(lastDrawn-want))lastDrawn=-2;next()};im.onerror=next;
+  im.src=EMB?EMB[i]:DIR+'/frame-'+String(PHONE?2*i+1:i+1).padStart(3,'0')+'.webp'}
+for(let k=0;k<6;k++)next();
+if(!EMB&&N&&window.SevFrames)SevFrames.gate({label:'Preparing the film',ready:()=>{let c=0;for(let i=0;i<K1;i++)if(frames[i])c++;return c/K1},images:()=>frames.slice(0,K1)});
+function size(){const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width===w&&cv.height===h)return;cv.width=w;cv.height=h;lastDrawn=-2}
 addEventListener('resize',size);size();
 function nearest(i){for(let d=0;d<N;d++){if(frames[i-d])return i-d;if(frames[i+d])return i+d}return -1}
 function draw(f){want=f;const j=nearest(f);if(j<0||j===lastDrawn)return;lastDrawn=j;const im=frames[j],W=cv.width,H=cv.height,s=Math.max(W/im.width,H/im.height)*1.02,w=im.width*s,h=im.height*s;ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}

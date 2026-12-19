@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="../../frame-cache.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tessera Heights, Kokapet: 2, 3 and 4BHK homes in two towers overlooking Osman Sagar. Watch it rise, tour a sample home, calculate your EMI and book a site visit.">
@@ -65,7 +66,7 @@ nav .btn{padding:11px 20px;font-size:14px}
 
 /* ============ the tour ============ */
 .tour{position:relative;height:calc(1300vh + 170vh);background:#18211C}
-.tour .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.tour .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #tour{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tour .shade{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(15,22,18,.66) 0%,rgba(15,22,18,.3) 34%,rgba(15,22,18,0) 56%),
@@ -461,8 +462,8 @@ const crore=v=>v>=1e7?`₹${(v/1e7).toFixed(2).replace(/\.?0+$/,'')} Cr`:`₹${(
 /* ================= the tour ================= */
 const LEGS=[[0, 68], [69, 142], [143, 211], [212, 277], [278, 349]];
 const EMB=window.SEQ_FRAMES||null,N=EMB?EMB.length:(LEGS.length?LEGS[LEGS.length-1][1]+1:0);
-const DIR=innerWidth<=900?'frames-m':'frames';
-const STEP=(DIR==='frames-m'&&!EMB)?3:1;           // phones load every third frame
+const LITE=innerWidth<=900,DIR='frames';   // phones: same sharp frames as desktop, fewer of them
+const STEP=(LITE&&!EMB)?3:1;           // phones load every third frame
 const frameUrl=i=>EMB?EMB[i]:`${DIR}/frame-${String(i+1).padStart(3,'0')}.webp`;
 const STOPS=['The plot','The towers','Living room','Bedroom','The podium','Arrival'];
 const DWELL=[.06,.09,.09,.08,.08,.06],WALK=[.16,.12,.1,.1,.1];
@@ -481,7 +482,7 @@ const ok=im=>im&&im.complete&&im.naturalWidth>0;
   const total=order.length;let at=0;const next=()=>{if(at>=order.length)return;const i=order[at++];const im=new Image();im.decoding='async';
     im.onload=im.onerror=()=>{frames[i]=im;loaded++;openerProgress();loadEl.textContent=loaded<total?`Loading the film ${Math.round(loaded/total*100)}%`:'';if(loaded>=total)loadEl.hidden=true;next()};im.src=frameUrl(i)};
   for(let k=0;k<6;k++)next();if(!N)loadEl.textContent='Film coming soon'})();
-function size(){const d=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ctx.imageSmoothingQuality='high'}
+function size(){const d=Math.min(devicePixelRatio,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width===w&&cv.height===h)return;cv.width=w;cv.height=h;ctx.imageSmoothingQuality='high'}
 function geom(img){const W=cv.width,H=cv.height,iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(W/iw,H/ih);const wide=W/H>1.1;return {x:wide?(W-iw*s)/2:(W-iw*s)*.45,y:(H-ih*s)/2,w:iw*s,h:ih*s}}
 function nearest(i){if(ok(frames[i]))return frames[i];for(let k=1;k<N;k++){if(ok(frames[i-k]))return frames[i-k];if(ok(frames[i+k]))return frames[i+k]}return null}
 function locate(p){let f=0,stop=-1,o=0,leg=-1,k=0;
@@ -492,7 +493,8 @@ function locate(p){let f=0,stop=-1,o=0,leg=-1,k=0;
   return {f,stop,o:clamp(o),leg,k}}
 const pinNodes={};Object.entries(PINS).forEach(([s,list])=>{pinNodes[s]=list.map(([x,y,t,sub])=>{const d=document.createElement('div');d.className='pin-dot'+(x>.72?' l':'');
   d.innerHTML=`<b></b><span>${t}<small>${sub}</small></span>`;pinsEl.appendChild(d);return {d,x,y}})});
-function draw(L){if(!N)return;const img=nearest(Math.round(L.f));if(!img)return;const g=geom(img);ctx.drawImage(img,g.x,g.y,g.w,g.h);
+let dImg=null,dW=0,dH=0;   // the canvas only repaints when the frame or its size changes
+function draw(L){if(!N)return;const img=nearest(Math.round(L.f));if(!img)return;const g=geom(img);if(img!==dImg||cv.width!==dW||cv.height!==dH){dImg=img;dW=cv.width;dH=cv.height;ctx.drawImage(img,g.x,g.y,g.w,g.h)}
   const dpr=cv.width/Math.max(1,cv.clientWidth);
   Object.entries(pinNodes).forEach(([s,list])=>{const on=+s===L.stop&&L.o>.85;list.forEach(({d,x,y},i)=>{d.style.left=((g.x+x*g.w)/dpr)+'px';d.style.top=((g.y+y*g.h)/dpr)+'px';d.style.transitionDelay=on?(i*.12+.1)+'s':'0s';d.classList.toggle('on',on)})});
   // floors counter while the towers rise
@@ -588,6 +590,9 @@ if(reduce||!('IntersectionObserver' in window)){document.documentElement.classLi
   document.querySelectorAll('.split,.fade,.reveal,.drives').forEach(el=>io.observe(el))}
 
 /* loop */
+/* the first room is ready before the page scrolls (its own % shows in the opener) */
+if(!EMB&&N&&window.SevFrames)(()=>{const [a,b]=LEGS[0],st=STEP,end=a+Math.ceil((b-a)*.25);let tot=0;for(let i=a;i<=end;i+=st)tot++;
+  SevFrames.gate({quiet:true,ready:()=>{let c=0;for(let i=a;i<=end;i+=st)if(frames[i])c++;return c/tot},images:()=>frames.slice(a,end+1).filter(ok)})})();
 (function loop(){{const d=(target-cur)*(reduce?1:.12),MAX=reduce?1:.0028;cur+=Math.max(-MAX,Math.min(MAX,d));if(Math.abs(target-cur)<.0003)cur=target;}const L=locate(cur);draw(L);panels(L);drawOpener(openQ);requestAnimationFrame(loop)})();
 </script>
 </body>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="../../frame-cache.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Kaapi Theory, Jubilee Hills: specialty pour-over and filter kaapi, order ahead for pickup in 10 minutes.">
@@ -55,7 +56,7 @@ nav .edge{display:flex;align-items:center;justify-content:space-between;gap:16px
 
 /* hero: GRIND -> BREW -> KAAPI. giant word behind, object centre, info at the sides */
 .scrolly{position:relative;height:480vh;background:var(--stage)}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--stage)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stage)}
 .words{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .word{grid-area:1/1;font:900 clamp(110px,21vw,360px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:var(--orange);white-space:nowrap;will-change:opacity,transform;user-select:none;translate:0 -10vh}
 .word.ink{color:var(--ink)}
@@ -323,6 +324,7 @@ footer .edge{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 }
 @media (max-width:560px){.facts{grid-template-columns:1fr}.facts div{border-right:0!important;border-bottom:1.5px solid var(--ink)!important;padding:18px 20px}.facts div:last-child{border-bottom:0!important}.facts span{font-size:16px}.fbean.edge-in{display:none}.stats{grid-template-columns:1fr}.stat{border-right:0!important;border-bottom:1.5px solid var(--ink)!important}.stat:last-child{border-bottom:0!important}.facts div{grid-template-columns:1fr}.pair{grid-template-columns:1fr}section{padding-block:72px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.motion .rv{opacity:1;transform:none}}
+html.sev-hold #loading{opacity:0}
 </style>
 </head>
 <body>
@@ -531,7 +533,7 @@ const scrolly=document.querySelector('.scrolly'),seq=document.getElementById('se
 const frames=new Array(N);let loaded=0,target=0,current=0;
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function sizeSeq(){const d=Math.min(devicePixelRatio,2);seq.width=seq.clientWidth*d;seq.height=seq.clientHeight*d}
+function sizeSeq(){const d=Math.min(devicePixelRatio,2),w=Math.round(seq.clientWidth*d),h=Math.round(seq.clientHeight*d);if(seq.width===w&&seq.height===h)return;seq.width=w;seq.height=h}
 function pick(idx,lo,hi){
   if(ok(frames[idx]))return frames[idx];
   for(let k=1;k<=hi-lo;k++){if(idx-k>=lo&&ok(frames[idx-k]))return frames[idx-k];if(idx+k<=hi&&ok(frames[idx+k]))return frames[idx+k]}
@@ -580,7 +582,8 @@ addEventListener('scroll',readProgress,{passive:true});addEventListener('resize'
 if(POSTER.startsWith('data:')){const p=new Image();p.onload=()=>{if(!ok(frames[0]))frames[0]=p};p.src=POSTER}
 function loadRange(lo,hi){const order=[],seen=new Set();[10,3,1].forEach(st=>{for(let i=lo;i<=hi;i+=st)if(!seen.has(i)){seen.add(i);order.push(i)}});
   return order.map(i=>()=>new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>{frames[i]=im;loaded++;loadEl.textContent=loaded<N?`Loading ${Math.round(loaded/N*100)}%`:'';if(loaded===N)loadEl.hidden=true;res()};im.onerror=res;im.src=frameUrl(i+1)}))}
-if(N>0){const q=[...loadRange(0,N1-1),...(N2?loadRange(N1,N-1):[])];let at=0;
+const K1=Math.max(1,Math.ceil(N1*.35));   // chapter 1: the opening of the grind film, downloaded first
+if(N>0){const q=[...loadRange(0,K1-1),...(K1<N1?loadRange(K1,N1-1):[]),...(N2?loadRange(N1,N-1):[])];let at=0;
   const next=()=>{if(at<q.length)q[at++]().then(next)};for(let w=0;w<6;w++)next()}
 else loadEl.textContent='Animation coming soon';
 const beats=[...document.querySelectorAll('.beat')],words=[...document.querySelectorAll('.word')],progEls=[...document.querySelectorAll('#prog span')];
@@ -812,10 +815,12 @@ document.querySelectorAll('.sec-head h2,.visit h2').forEach(h=>{let i=0;
   addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')}),1200))})();
 
 /* ================= main loop ================= */
+let heroKey='';   // the film only repaints when its position, its frames or its size change
+if(!EMB&&N&&window.SevFrames)SevFrames.gate({label:'Preparing the film',ready:()=>{let c=0;for(let i=0;i<K1;i++)if(ok(frames[i]))c++;return c/K1},images:()=>frames.slice(0,K1)});
 let last=performance.now();
 (function loop(now){const dt=Math.min(50,now-last)/1000;last=now;
   current+=(target-current)*(reduce?1:.16);if(Math.abs(target-current)<.0005)current=target;
-  updateBeats(current);drawHero(current);
+  updateBeats(current);{const hk=current.toFixed(4)+'|'+loaded+'|'+seq.width+'|'+seq.height;if(hk!==heroKey){heroKey=hk;drawHero(current)}}
   // plate: spins slowly, eases back to upright on hover, then the callouts draw
   if(!switching&&!pouring){
     if(hover){const tgt=Math.round(spin/360)*360;spin+=(tgt-spin)*.14;stageEl.classList.toggle('show',Math.abs(tgt-spin)<1.5)}

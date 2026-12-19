@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="../../frame-cache.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Atelier Nine, Kokapet: interior design and build for apartments and villas in Hyderabad. Estimate your home and book a free site visit.">
@@ -44,7 +45,7 @@ nav .btn{padding:11px 18px;font-size:14px}
 /* ============ the house tour ============ */
 .tour{position:relative;height:calc(1150vh + var(--open,0vh));background:#1d1814}
 :root{--open:170vh}
-.tour .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.tour .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #tour{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tour .shade{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(20,16,13,.62) 0%,rgba(20,16,13,.28) 34%,rgba(20,16,13,0) 56%),
@@ -412,7 +413,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow
 /* ================= the house tour ================= */
 const LEGS=[[0, 41], [42, 126], [127, 213], [214, 308]];                        // [[firstFrame,lastFrame], ...] one per walk between rooms
 const EMB=window.SEQ_FRAMES||null,N=EMB?EMB.length:(LEGS.length?LEGS[LEGS.length-1][1]+1:0);
-const DIR=innerWidth<=900?'frames-m':'frames';
+const LITE=innerWidth<=900,DIR='frames';   // phones: same sharp frames as desktop, fewer of them
 const frameUrl=i=>EMB?EMB[i]:`${DIR}/frame-${String(i+1).padStart(3,'0')}.webp`;
 const STOPS=['Sketch','Living room','Dining and kitchen','Bedroom','Balcony'];
 // scroll timeline: dwell at a stop, walk a leg, dwell at the next stop...
@@ -431,12 +432,12 @@ const frames=new Array(N);let target=0,cur=0,loaded=0;
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
 // load leg by leg, coarse to fine, so the first room is ready almost immediately
 (function(){const order=[];const seen=new Set();
-  const SKIP=DIR==='frames-m'&&!EMB;                  // phones load every other frame (the lighter set)
+  const SKIP=LITE&&!EMB;                  // phones load every other frame (the lighter set)
   LEGS.forEach(([a,b])=>[6,2,1].forEach(st=>{for(let i=a;i<=b;i+=st)if(!seen.has(i)&&!(SKIP&&i%2)){seen.add(i);order.push(i)}}));
   let at=0;const next=()=>{if(at>=order.length)return;const i=order[at++];const im=new Image();im.decoding='async';
     im.onload=im.onerror=()=>{frames[i]=im;loaded++;openerProgress();loadEl.textContent=loaded<N?`Loading the tour ${Math.round(loaded/N*100)}%`:'';if(loaded>=N)loadEl.hidden=true;next()};im.src=frameUrl(i)};
   for(let k=0;k<6;k++)next();if(!N)loadEl.textContent='Tour coming soon'})();
-function size(){const d=Math.min(devicePixelRatio,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
+function size(){const d=Math.min(devicePixelRatio,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width===w&&cv.height===h)return;cv.width=w;cv.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
 function geom(img){const W=cv.width,H=cv.height,iw=img.naturalWidth,ih=img.naturalHeight,s=Math.max(W/iw,H/ih);
   const wide=W/H>1.1;const dx=wide?(W-iw*s)/2:(W-iw*s)*.42;return {x:dx,y:(H-ih*s)/2,w:iw*s,h:ih*s}}
 function nearest(i){if(ok(frames[i]))return frames[i];for(let k=1;k<N;k++){if(ok(frames[i-k]))return frames[i-k];if(ok(frames[i+k]))return frames[i+k]}return null}
@@ -447,7 +448,8 @@ function locate(p){let f=0,stop=-1,o=0;
     else{const [a,b]=LEGS[seg.leg];f=a+ease(k)*(b-a)}break}}
   if(p>=1){stop=STOPS.length-1;o=1;f=N-1}
   return {f,stop,o:clamp(o)}}
-function draw(L){if(!N)return;const img=nearest(Math.round(L.f));if(!img)return;const g=geom(img);ctx.drawImage(img,g.x,g.y,g.w,g.h);placePins(L,g)}
+let dImg=null,dW=0,dH=0;   // the canvas only repaints when the frame or its size changes
+function draw(L){if(!N)return;const img=nearest(Math.round(L.f));if(!img)return;const g=geom(img);if(img!==dImg||cv.width!==dW||cv.height!==dH){dImg=img;dW=cv.width;dH=cv.height;ctx.drawImage(img,g.x,g.y,g.w,g.h)}placePins(L,g)}
 // pins
 const pinNodes={};Object.entries(PINS).forEach(([s,list])=>{pinNodes[s]=list.map(([x,y,t,sub])=>{const d=document.createElement('div');d.className='pin-dot'+(x>.7?' l':'');
   d.innerHTML=`<button type="button" aria-label="${t}: ${sub}"></button><span>${t}<small>${sub}</small></span>`;pinsEl.appendChild(d);return {d,x,y}})});
@@ -530,7 +532,7 @@ const halves=opener.querySelectorAll('.half');
 // split the wordmark into letters; "Nine" in italic gold
 omark.innerHTML=[...'Atelier Nine'].map((c,i)=>c===' '?'<span class="sp"></span>':`<span class="ch${i>7?' it':''}">${c}</span>`).join('');
 const letters=[...omark.querySelectorAll('.ch')];
-function firstLegLoaded(){if(!LEGS.length)return 1;const [a,b]=LEGS[0],st=(DIR==='frames-m'&&!EMB)?2:1;let c=0,t=0;for(let i=a;i<=b;i+=st){t++;if(frames[i])c++}return c/t}
+function firstLegLoaded(){if(!LEGS.length)return 1;const [a,b]=LEGS[0],st=(LITE&&!EMB)?2:1;let c=0,t=0;for(let i=a;i<=b;i+=st){t++;if(frames[i])c++}return c/t}
 function openerProgress(){const k=firstLegLoaded();obar.parentElement.style.setProperty('--p',k.toFixed(3));opct.textContent=k<1?`Preparing the tour · ${Math.round(k*100)}%`:'Tour ready'}
 // q: 0 at the top of the page, 1 when the opener has fully split open
 function drawOpener(q){if(reduce){opener.classList.add('off');return}
@@ -559,6 +561,9 @@ if(reduce||!('IntersectionObserver' in window)){document.documentElement.classLi
     if(e.target.classList.contains('facts'))e.target.querySelectorAll('b').forEach(countUp)}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.split,.fade,.reveal,.rule').forEach(el=>io.observe(el))}
 
+/* the first room is ready before the page scrolls (its own % shows in the opener) */
+if(!EMB&&N&&window.SevFrames)(()=>{const [a,b]=LEGS[0],st=(LITE&&!EMB)?2:1,end=a+Math.ceil((b-a)*.25);let tot=0;for(let i=a;i<=end;i+=st)tot++;
+  SevFrames.gate({quiet:true,ready:()=>{let c=0;for(let i=a;i<=end;i+=st)if(frames[i])c++;return c/tot},images:()=>frames.slice(a,end+1).filter(ok)})})();
 /* loop */
 (function loop(){{const d=(target-cur)*(reduce?1:.12),MAX=reduce?1:.0028;cur+=Math.max(-MAX,Math.min(MAX,d));if(Math.abs(target-cur)<.0003)cur=target;}const L=locate(cur);draw(L);panels(L);drawOpener(openQ);requestAnimationFrame(loop)})();
 </script>

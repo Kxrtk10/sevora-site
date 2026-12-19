@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="../../frame-cache.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Halcyon H1 wireless noise-cancelling headphones. Beryllium drivers, 60-hour battery, every part replaceable.">
-<link rel="preload" as="image" href="frames/ezgif-frame-001.jpg">
+<link rel="preload" as="image" href="frames/frame-001.webp">
 <script>window.SEVORA_LIVE=true;</script>
 <title>Halcyon H1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +43,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 
 /* scroll stage */
 .scrolly{position:relative;height:520vh;background:var(--stage)}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--stage)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stage)}
 .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #gl{display:none}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.65) 100%)}
@@ -85,7 +86,7 @@ nav.solid{background:rgba(10,10,11,.72);-webkit-backdrop-filter:blur(16px) satur
 .scrolly,.silence,section,footer,.band{position:relative;z-index:1}
 /* silence (ANC) */
 .silence{height:320vh;background:#000}
-.s-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.s-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #anc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .s-copy{position:relative;padding-top:max(96px,13vh);pointer-events:none}
 .s-copy h2{font-size:clamp(44px,7vw,104px);margin:14px 0 16px}
@@ -206,6 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 }
 @media (max-width:560px){form{grid-template-columns:1fr}.spec-grid{grid-template-columns:1fr}.spec .v{font-size:30px}section{padding-block:84px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i{animation:none}*{transition:none!important}}
+html.sev-hold #status{opacity:0}
 </style>
 </head>
 <body>
@@ -358,7 +360,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 const EMB=window.HALCYON_FRAMES||null;
 const CONFIG={
   frameCount:EMB?EMB.length:180,
-  frame:i=>EMB?EMB[i-1]:`frames/ezgif-frame-${String(i).padStart(3,'0')}.jpg`,
+  frame:i=>EMB?EMB[i-1]:`frames/frame-${String(i).padStart(3,'0')}.webp`,
   smoothing:.16 // 0.05 = floaty, 0.3 = snappy
 };
 /* Frame 1 is embedded so the real product always shows, even before (or without) the frames */
@@ -387,11 +389,14 @@ const N=CONFIG.frameCount;
 const seq=document.getElementById('seq'),ctx=seq.getContext('2d');
 const frames=new Array(N);let loaded=0,failed=0;
 const ok=im=>im&&im.complete&&im.naturalWidth>0;
-function sizeSeq(){const d=Math.min(devicePixelRatio,2);seq.width=seq.clientWidth*d;seq.height=seq.clientHeight*d}
+function sizeSeq(){const d=Math.min(devicePixelRatio,2),w=Math.round(seq.clientWidth*d),h=Math.round(seq.clientHeight*d);if(seq.width===w&&seq.height===h)return;seq.width=w;seq.height=h}
+let dImg=null,dW=0,dH=0;
 function drawFrame(idx){
   let img=frames[idx];
   if(!ok(img)){img=null;for(let k=1;k<N;k++){const a=frames[idx-k],b=frames[idx+k];if(ok(a)){img=a;break}if(ok(b)){img=b;break}}}
   if(!img)return;
+  if(img===dImg&&seq.width===dW&&seq.height===dH)return;   // same frame, same size: nothing to redraw
+  dImg=img;dW=seq.width;dH=seq.height;
   const W=seq.width,H=seq.height,iw=img.naturalWidth,ih=img.naturalHeight;
   // landscape screens: cover; portrait: fit the width so the whole exploded view stays visible
   const s=W/H>=1.1?Math.max(W/iw,H/ih):W/iw*1.08;
@@ -402,16 +407,19 @@ seq.style.display='block';sizeSeq();
 addEventListener('resize',()=>{sizeSeq();drawFrame(Math.round(current*(N-1)))});
 /* poster first: the assembled headphones appear instantly */
 (function(){const p=new Image();p.onload=()=>{if(!ok(frames[0]))frames[0]=p};p.src=POSTER})();
-/* load order: a coarse pass first so scrubbing works early, then fill the gaps */
-const order=[];const seen=new Set();
-[12,4,1].forEach(step=>{for(let i=0;i<N;i+=step)if(!seen.has(i)){seen.add(i);order.push(i)}});
-order.forEach(i=>{const im=new Image();im.decoding='async';
-  im.onload=()=>{frames[i]=im;loaded++;const n=loaded+failed;
-    statusT.textContent=n<N?`Loading ${Math.round(n/N*100)}%`:'Ready';statusB.style.width=(n/N*100)+'%';
-    if(n===N)setTimeout(()=>statusEl.hidden=true,800)};
-  im.onerror=()=>{failed++;if(failed===N||(loaded===0&&failed>8)){statusT.textContent='Animation unavailable';
-    console.warn('Halcyon: frames could not be loaded. Keep the frames/ folder next to index.html, or share the single-file build.')}};
-  im.src=CONFIG.frame(i+1)});
+{
+  /* chapter 1 (first quarter of the film) downloads first, frame by frame; then the rest coarse to fine; 6 at a time */
+  const K1=Math.max(1,Math.ceil(N*.25)),order=[],seen=new Set();
+  for(let i=0;i<K1;i++){seen.add(i);order.push(i)}
+  [12,4,1].forEach(st=>{for(let i=0;i<N;i+=st)if(!seen.has(i)){seen.add(i);order.push(i)}});
+  let at=0;const next=()=>{if(at>=order.length)return;const i=order[at++];const im=new Image();im.decoding='async';
+    im.onload=()=>{frames[i]=im;loaded++;const n=loaded+failed;statusT.textContent=n<N?`Loading ${Math.round(n/N*100)}%`:'Ready';statusB.style.width=(n/N*100)+'%';if(n===N)setTimeout(()=>statusEl.hidden=true,800);next()};
+    im.onerror=()=>{failed++;if(failed===N||(loaded===0&&failed>8)){statusT.textContent='Animation unavailable';console.warn('Halcyon: frames could not be loaded. Keep the frames/ folder next to index.html, or share the single-file build.')}next()};
+    im.src=CONFIG.frame(i+1)};
+  for(let k=0;k<6;k++)next();
+  if(!EMB&&window.SevFrames)SevFrames.gate({label:'Preparing the film',
+    ready:()=>{let c=0;for(let i=0;i<K1;i++)if(ok(frames[i]))c++;return c/K1},images:()=>frames.slice(0,K1)});
+}
 
 /* main loop */
 let setFinish3D=null;
@@ -492,7 +500,7 @@ pickFin(0);
   const field=document.getElementById('field'),fx=field.getContext('2d');
   const toned=[...document.querySelectorAll('[data-tone]')];
   let tone=[203,181,146],fW=0,fH=0;
-  function sizeField(){fW=field.clientWidth;fH=field.clientHeight;field.width=fW*DPR;field.height=fH*DPR;fx.setTransform(DPR,0,0,DPR,0,0)}
+  function sizeField(){if(field.width===Math.round(field.clientWidth*DPR)&&field.height===Math.round(field.clientHeight*DPR))return;fW=field.clientWidth;fH=field.clientHeight;field.width=fW*DPR;field.height=fH*DPR;fx.setTransform(DPR,0,0,DPR,0,0)}
   addEventListener('resize',sizeField);sizeField();
   function drawField(t){
     let target=null;const mid=innerHeight*.5;
@@ -525,7 +533,7 @@ pickFin(0);
   const dbEl=document.getElementById('s-db'),whereEl=document.getElementById('s-where'),stepEl=document.getElementById('s-step');
   const STEPS=[[0,'Four microphones on each cup hear the train before you do.'],[.34,'The ANC chip builds a mirror image of that sound, 48,000 times a second.'],[.68,'Played together, the two waves cancel. What is left is your music.']];
   let aW=0,aH=0,kShown=0,lastStep=-1;
-  function sizeAnc(){aW=anc.clientWidth;aH=anc.clientHeight;anc.width=aW*DPR;anc.height=aH*DPR;ax.setTransform(DPR,0,0,DPR,0,0)}
+  function sizeAnc(){if(anc.width===Math.round(anc.clientWidth*DPR)&&anc.height===Math.round(anc.clientHeight*DPR))return;aW=anc.clientWidth;aH=anc.clientHeight;anc.width=aW*DPR;anc.height=aH*DPR;ax.setTransform(DPR,0,0,DPR,0,0)}
   addEventListener('resize',sizeAnc);sizeAnc();
   function noise(x,t){return Math.sin(x*.011+t*2.2)*.55+Math.sin(x*.027-t*3.1)*.3+Math.sin(x*.063+t*5.3)*.18+Math.sin(x*.149-t*7.7)*.09}
   function drawAnc(t){
