@@ -781,7 +781,7 @@ renderCart();
       <div style="display:grid;gap:10px"><div class="meter">Roast<i style="--v:${b.roast}%"></i></div><div class="meter">Acidity<i style="--v:${b.acid}%"></i></div></div>
       <div class="foot"><span class="price">${inr(b.p)} <small>/ 250 g</small></span><button class="btn" type="button"><span>Add bag +</span></button></div>`;
     c.querySelector('button').onclick=e=>addToCart(b.id,null);
-    const pic=new Image();pic.className='pic';pic.alt='';pic.onload=()=>{c.classList.add('has-pic');c.prepend(pic)};pic.src=(window.BAG_IMGS||{})[b.id]||`img/${b.id}.webp`;
+    const pic=new Image();pic.className='pic';pic.alt='';pic.onload=()=>{c.classList.add('has-pic');c.prepend(pic)};const bsrc=(window.BAG_IMGS||{})[b.id];if(bsrc)pic.src=bsrc;   // only real bag photos; the coloured card is the design otherwise
     if(!reduce&&matchMedia('(hover:hover)').matches){c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')}
     el.appendChild(c)})})();
 
@@ -824,6 +824,12 @@ let last=performance.now();
   }
   stageEl.querySelectorAll('.clabel').forEach(l=>l.style.opacity=stageEl.classList.contains('show')?1:0);
   requestAnimationFrame(loop)})(last);
+</script>
+<script>
+/* keep the giant chapter words (GRIND, BREW, KAAPI) inside the screen on every phone, whatever the font */
+(()=>{let lastW=0;function fit(){if(innerWidth===lastW)return;lastW=innerWidth;const max=innerWidth*.92;
+  document.querySelectorAll('.word').forEach(e=>{e.style.fontSize='';const fs=parseFloat(getComputedStyle(e).fontSize),w=e.scrollWidth;if(w>max)e.style.fontSize=(fs*max/w).toFixed(1)+'px'})}
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('resize',fit);fit()})();
 </script>
 </body>
 </html>
