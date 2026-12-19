@@ -57,7 +57,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-ins
 nav.solid{background:rgba(11,10,9,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--sans);font-weight:600;letter-spacing:.32em;font-size:14px}
-.logo svg{width:26px;height:26px}
+.logo svg{width:26px;height:26px}.logo img{height:37px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(217,168,95,.25))}
 .nl{display:flex;gap:30px;font-size:14px;color:var(--mute)}
 .nl a{text-decoration:none;transition:color .25s}.nl a:hover{color:var(--bone)}
 nav .btn{padding:10px 18px;font-size:14px}
@@ -722,16 +722,32 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 .hs-pin.hs-off [data-hscroll]{overflow-x:auto!important;scroll-snap-type:x mandatory!important;transform:none!important}
 @media(max-width:760px){.lv-chat .wa-m,.lv-voice .vc-m{flex:1 1 auto;height:auto;min-height:200px}}
 </style>
+<style>
+/* ===== The SEVORA sword: an opening film that plays once (frames painted with the family pattern 13 . 9 . 1 . 23 . 10), then hands over to the particles that form SEVORA ===== */
+#sword{position:fixed;inset:0;z-index:10;background:#000;transition:opacity .9s ease;cursor:pointer}
+#sword video{position:absolute;left:50%;width:auto;max-width:none;transform:translateX(-50%)}
+#sword::before,#sword::after{content:"";position:absolute;top:0;bottom:0;width:calc((100vw - (100vh - 72px)*16/9)/2 + 12vw);z-index:1;pointer-events:none;display:none}
+@media (min-aspect-ratio:16/8){#sword::before,#sword::after{display:block}}
+#sword::before{left:0;background:linear-gradient(90deg,#000,transparent)}#sword::after{right:0;background:linear-gradient(270deg,#000,transparent)}
+#sword.out{opacity:0;pointer-events:none}
+html.sev-film{overflow:hidden}
+@media (prefers-reduced-motion:reduce){#sword{display:none}}
+</style>
+<style>/* no visible scrollbar anywhere on the site (scrolling still works); also stops the page shifting when the intro film ends */html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style>
+<link rel="icon" type="image/png" sizes="32x32" href="media/brand/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="media/brand/favicon-64.png"><link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
 </head>
 <body data-world="home">
 
 <span hidden id="pg" data-world="home"></span><canvas id="world" aria-hidden="true"></canvas>
 <div class="vig" aria-hidden="true"></div>
-<nav id="nav"><div class="wrap"><a class="logo" href="index.html" aria-label="SEVORA home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.5" fill="#efe9df"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="#d9a85f" stroke-width="1.3" transform="rotate(-24 16 16)"/></svg>SEVORA</a>
+<nav id="nav"><div class="wrap"><a class="logo" href="index.html" aria-label="SEVORA home"><img src="media/brand/sevora-mark.webp" alt="" width="30" height="37" decoding="async">SEVORA</a>
 <div class="nl"><a href="ai-for-business.html">AI for business</a><a href="products.html">Products</a><a href="automations.html">Automations</a><a href="custom.html">Custom</a><a href="websites.html">Websites</a><a href="work.html">Work</a><a href="about.html">About</a></div><div class="navr"><a class="btn" href="contact.html">Start a project</a><button id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button></div></div></nav>
 <div id="menu" hidden><a href="ai-for-business.html">AI for business<small>What AI can do for your kind of business</small></a><a href="products.html">Products<small>ClinicFlow, Astra, FuelFlow and the lab</small></a><a href="automations.html">Automations<small>Agents and workflows that save hours</small></a><a href="custom.html">Custom<small>Systems built around how you work</small></a><a href="websites.html">Websites<small>Immersive sites people remember</small></a><a href="work.html">Work<small>What we have built for others</small></a><a href="about.html">About<small>Mission, principles and how we think</small></a><a href="contact.html">Contact<small>Start a conversation</small></a></div>
 <main>
 
+<div id="sword" aria-label="SEVORA opening film">
+  <video id="swordv" muted playsinline preload="auto" aria-hidden="true"></video>
+</div>
 <section id="intro" data-stage="10" data-core="0" data-center="1" aria-label="SEVORA">
   <h1 class="sr">SEVORA</h1>
   <p class="intro-line d">Your constant in an <em>evolving</em> world.</p>
@@ -972,7 +988,7 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
       <h2 class="d reveal" style="margin-top:16px">Let's build what's <em>next.</em></h2>
       <p class="lede reveal" style="margin-top:22px">Tell us what you're trying to fix or launch. We reply within one working day with honest thoughts and a clear next step, even if that step isn't us.</p>
       <div class="direct reveal">
-        <div><span class="label">Email</span><span class="v" id="em">hello@sevora.ai</span><button class="copy" data-copy="em">Copy</button></div>
+        <div><span class="label">Email</span><span class="v" id="em">sevora.build@gmail.com</span><button class="copy" data-copy="em">Copy</button></div>
         <div><span class="label">WhatsApp</span><span class="v" id="wa">+91 00000 00000</span><button class="copy" data-copy="wa">Copy</button></div>
         <div><span class="label">Studio</span><span class="v">Founded in Hyderabad · working with teams worldwide</span></div>
       </div>
@@ -1004,11 +1020,11 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 </main>
 <footer><div class="wrap">
 <div class="ft">
-<div class="col"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.5" fill="#efe9df"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="#d9a85f" stroke-width="1.3" transform="rotate(-24 16 16)"/></svg>SEVORA</a><span style="max-width:30ch">Building AI that transforms how people work, learn and live.</span></div>
+<div class="col"><a class="logo" href="index.html"><img src="media/brand/sevora-mark.webp" alt="" width="30" height="37" decoding="async">SEVORA</a><span style="max-width:30ch">Building AI that transforms how people work, learn and live.</span></div>
 <div class="col"><span class="label">Understand</span><a href="ai-for-business.html">AI for your business</a><a href="about.html">About SEVORA</a><a href="about.html#principles">Our principles</a></div>
 <div class="col"><span class="label">Solutions</span><a href="automations.html">Automations &amp; agents</a><a href="custom.html">Custom systems</a><a href="websites.html">Immersive websites</a></div>
 <div class="col"><span class="label">Built by us</span><a href="products.html">Our products</a><a href="work.html">Work for clients</a></div>
-<div class="col"><span class="label">Contact</span><a href="contact.html">Start a conversation</a><span>hello@sevora.ai</span><span>Hyderabad · worldwide</span></div>
+<div class="col"><span class="label">Contact</span><a href="contact.html">Start a conversation</a><span>sevora.build@gmail.com</span><span>Hyderabad · worldwide</span></div>
 </div>
 <div class="mark" aria-hidden="true">SEVORA</div>
 <p class="motto">Your constant in an evolving world.</p>
@@ -1302,9 +1318,9 @@ const world=new THREE.Group();scene.add(world);
 /* --- shapes --- */
 const LITE=(document.getElementById('pg')||document.body).dataset.world==='inner',N=mobile?(LITE?8000:11000):(LITE?15000:22000),R=Math.random,TAU=Math.PI*2;
 /* the wordmark: sample the letters of SEVORA from an offscreen canvas */
-try{await Promise.race([document.fonts.load('300 200px Fraunces'),new Promise(r=>setTimeout(r,1800))])}catch(e){}
+try{await Promise.race([document.fonts.load('600 200px Fraunces'),new Promise(r=>setTimeout(r,1800))])}catch(e){}
 const TXT=(()=>{const W=1400,H=300,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
-  g.font='300 230px Fraunces, Georgia, serif';g.letterSpacing='18px';g.fillText('SEVORA',W/2,H/2+8);const d=g.getImageData(0,0,W,H).data,pts=[];
+  g.font='600 230px Fraunces, Georgia, serif';g.letterSpacing='12px';g.fillText('SEVORA',W/2,H/2+8);const d=g.getImageData(0,0,W,H).data,pts=[];
   for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>140)pts.push([x/W-.5,.5-y/H]);return pts})();
 const TW=()=>Math.min(Math.tan(19*Math.PI/180)*9*(innerWidth/innerHeight)*2*(innerWidth<=900?1.18:.9),11.5);
 const gauss=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v)};
@@ -1347,11 +1363,14 @@ const S=[
  i=>{const p=TXT[(R()*TXT.length)|0],w=TW();return [p[0]*w+(R()-.5)*.012*w,p[1]*w*(300/1400)+(R()-.5)*.012,gauss()*.03]},
  // 11 the globe: continents in gold points, oceans as a faint shell
  i=>{if(R()<.9){const k=(R()*NL)|0;return ll2v(LANDI[k*2]/90+(R()-.5)*.6,LANDI[k*2+1]/90+(R()-.5)*.6,GR*(1+gauss()*.003))}return shell(GR*.99,.003)},
- // 12 the page's scene as a constellation
- i=>SC?SC.pick():shell(2.4,.3)];
+ // 12 the sword's burst (homepage film handover; this page has no scene constellation, so slot 12 holds it). The first 56 points are the family dots 13·9·1·23·10, leaving their five hexagons
+ (()=>{const HH=Math.tan(19*Math.PI/180)*9,asp=innerWidth/innerHeight,F=window.SEV_FIT||{top:0},sc=(innerHeight-F.top)/720,toW=px=>(px*sc+F.top/2)*2*HH/innerHeight;
+   const HY=[303.5,361.3,418.3,476,534],CNT=[13,9,1,23,10],FAM=[];HY.forEach((y,h)=>{for(let k=0;k<CNT[h];k++){const a=TAU*R(),d=.25+R()*.9;FAM.push([Math.cos(a)*d*1.4,-toW(y-360)+Math.sin(a)*d,gauss()*.4])}});
+   const cy=-toW(418-360),mx=HH*asp*1.25;
+   return i=>{if(i<FAM.length)return FAM[i];const a=TAU*R(),ray=(i%64)/64*TAU;const ang=R()<.45?ray+gauss()*.04:a,rr=Math.pow(R(),.85)*mx*.8;return [Math.cos(ang)*rr,cy+Math.sin(ang)*rr*.8,gauss()*.9+.5]}})()];
 const geo=new THREE.BufferGeometry();
 S.forEach((f,k)=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const v=f(i);a[i*3]=v[0];a[i*3+1]=v[1];a[i*3+2]=v[2]}geo.setAttribute(k?'s'+k:'position',new THREE.BufferAttribute(a,3))});
-const rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=R();geo.setAttribute('rnd',new THREE.BufferAttribute(rnd,1));
+const rnd=new Float32Array(N);for(let i=0;i<N;i++)rnd[i]=i<56?1:R()*.999;   // rnd 1 marks the 56 family dotsgeo.setAttribute('rnd',new THREE.BufferAttribute(rnd,1));
 const pick=Array.from({length:13},(_,k)=>`if(i==${k})return ${k?'s'+k:'position'};`).join('');
 const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
  uniforms:{uScene:{value:0},uGlobe:{value:0},uMouse:{value:new THREE.Vector3(99,99,0)},uRep:{value:0},uA:{value:0},uB:{value:0},uT:{value:0},uTime:{value:0},uColA:{value:new THREE.Color()},uColB:{value:new THREE.Color()},uSize:{value:(mobile?2.4:2.9)*renderer.getPixelRatio()},uAlpha:{value:1}},
@@ -1362,10 +1381,10 @@ const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:
   float w=sin(t*3.14159);p+=normalize(p+.001)*w*(.35+rnd*.6);
   p+=vec3(sin(uTime*.5+rnd*40.),cos(uTime*.43+rnd*31.),sin(uTime*.37+rnd*23.))*.035*(1.-.85*uScene);
   vF=sin(p.x*1.4-uTime*1.6+rnd*2.)*.5+.5;
-  vec4 mv=modelViewMatrix*vec4(p,1.);vec4 cc=modelViewMatrix*vec4(0.,0.,0.,1.);vBk=mix(1.,.08+.92*smoothstep(-.35,.3,(mv.z-cc.z)/1.5),uGlobe);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*(1.-.35*uScene)*(.55+rnd*.9)*(7./-mv.z);}`,
+  vec4 mv=modelViewMatrix*vec4(p,1.);vec4 cc=modelViewMatrix*vec4(0.,0.,0.,1.);vBk=mix(1.,.08+.92*smoothstep(-.35,.3,(mv.z-cc.z)/1.5),uGlobe);gl_Position=projectionMatrix*mv;gl_PointSize=uSize*(1.-.35*uScene)*(.55+rnd*.9)*(7./-mv.z)*(rnd>.9995?2.1:1.);}`,
  fragmentShader:`uniform vec3 uColA,uColB;uniform float uT,uAlpha;varying float vR;varying float vF;varying float vBk;
- void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,.0,d);vec3 col=mix(uColA,uColB,smoothstep(0.,1.,uT));col=mix(col,vec3(1.,.96,.9),step(.97,vR)*.6);
-  gl_FragColor=vec4(col,a*(.3+vR*.6)*(.75+vF*.5)*uAlpha*vBk);}`});
+ void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;float a=smoothstep(.5,.0,d);vec3 col=mix(uColA,uColB,smoothstep(0.,1.,uT));col=mix(col,vec3(1.,.96,.9),step(.97,vR)*.6);float fam=step(.9995,vR);col=mix(col,vec3(1.,.8,.42)*1.25,fam);
+  gl_FragColor=vec4(col,min(1.,a*(.3+vR*.6)*(.75+vF*.5)*(1.+fam*.8))*uAlpha*vBk);}`});
 const pts=new THREE.Points(geo,pmat);world.add(pts);
 
 /* --- the ascent: a network that grows from a single root as the page is read --- */
@@ -1457,7 +1476,7 @@ const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=25
 const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.8}));glow.scale.set(5.2,5.2,1);glow.position.z=-.4;core.add(glow);
 
 /* --- chapters drive the world --- */
-const COLS={12:'#efc98e',11:'#f0c987',10:'#f3e6cf',0:'#d9a85f',1:'#e8d3ad',2:'#d9a85f',3:'#8fbfa6',4:'#9a9cf5',5:'#f2895a',6:'#d9a85f',7:'#f0c987',8:'#bfb6a8',9:'#f0c987'};
+const COLS={12:'#e9bf7c',11:'#f0c987',10:'#ffe3ad',0:'#d9a85f',1:'#e8d3ad',2:'#d9a85f',3:'#8fbfa6',4:'#9a9cf5',5:'#f2895a',6:'#d9a85f',7:'#f0c987',8:'#bfb6a8',9:'#f0c987'};
 const secs0=[...document.querySelectorAll('[data-stage]')],ENT=[];
 secs0.forEach(el=>{const pin=el.classList.contains('earth')||el.classList.contains('origin');if(pin){ENT.push({el,pos:'start'});ENT.push({el,pos:'end'})}else ENT.push({el,pos:'mid'})});
 const secs=ENT.map(e=>e.el);
@@ -1470,15 +1489,15 @@ let pmx=-9,pmy=-9,lastMove=-9;addEventListener('pointermove',e=>{tmx=e.clientX/i
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3(),ndc=new THREE.Vector2();
 function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 const cA=new THREE.Color(),cB=new THREE.Color(),tmp=new THREE.Color();
-const clock=new THREE.Clock();let shown=0;
+const clock=new THREE.Clock();let shown=0,SB=0;const SZ0=pmat.uniforms.uSize.value;
 function frame(){
   const t=clock.getElapsedTime(),target=posAt();refreshStages(t);
   const dt=Math.min(.1,t-(frame.last||t));frame.last=t;fpos+=reduce?target-fpos:Math.max(-3*dt,Math.min(3*dt,(target-fpos)*(1-Math.exp(-dt*4.5))));
   const i0=Math.floor(fpos),i1=Math.min(STG.length-1,i0+1),fr=fpos-i0;cur={a:STG[i0],b:STG[i1],t:i0===i1?0:fr};{const d=fr<.5?i0:i1,sc=SCH[d];if(sc&&(fr<.2||fr>.8)){const k=Math.min(1,(t-sc.t0)/1.4);if(k<1){const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cur={a:sc.from,b:STG[d],t:e}}else SCH[d]=null}}const ff=i0===i1?0:fr,coreS=CORE[i0]+(CORE[i1]-CORE[i0])*ff,cen=CEN[i0]+(CEN[i1]-CEN[i0])*ff;
-  if(intro<1){intro=Math.min(1,intro+dt/(introEl?6:2.4));if(introEl&&intro>.8)introEl.classList.add('ready');const e=intro<.5?4*intro*intro*intro:1-Math.pow(-2*intro+2,3)/2;if(fpos<.05){cur={a:introEl?0:8,b:introEl?10:STG[0],t:introEl?e:1-Math.pow(1-intro,2.2)}}else intro=1}
+  if(window.SEV_REFORM!=null&&fpos<.05){const r=window.SEV_REFORM;cur={a:12,b:10,t:r};intro=1;shown=1;SB+=(1-SB)*.08;if(introEl)introEl.classList.toggle('ready',r>.92)}else{SB*=.92;if(intro<1){intro=Math.min(1,intro+dt/(introEl?6:2.4));if(introEl&&intro>.8)introEl.classList.add('ready');const e=intro<.5?4*intro*intro*intro:1-Math.pow(-2*intro+2,3)/2;if(fpos<.05){cur={a:introEl?0:8,b:introEl?10:STG[0],t:introEl?e:1-Math.pow(1-intro,2.2)}}else intro=1}}
   const u=pmat.uniforms;u.uA.value=cur.a;u.uB.value=cur.b;u.uT.value=Math.max(0,Math.min(1,cur.t));u.uTime.value=reduce?0:t;
   cA.set(COLS[cur.a]);cB.set(COLS[cur.b]);u.uColA.value.copy(cA);u.uColB.value.copy(cB);
-  const dim=(st)=>st===8?.55:1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown);
+  const dim=(st)=>st===8?.55:1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown)*(1+1.4*SB);{const rr=window.SEV_REFORM||0;u.uSize.value=SZ0*(1+SB*(.7+1.4*(1-rr)*(1-rr)))}
   tmp.copy(cA).lerp(cB,cur.t);cmat.uniforms.uCol.value.copy(tmp);cmat.uniforms.uTime.value=t;ringMat.color.copy(tmp);
   // layout: the core sits right of the text on wide screens, centred and higher on phones
   const wide=innerWidth>900,halfW=Math.tan(19*Math.PI/180)*9*cam.aspect,cx=(wide?Math.min(halfW*.52,3.6):0)*(1-cen),cy=(wide?0:1.25)*(1-cen)+cen*.35;
@@ -1493,7 +1512,7 @@ function frame(){
   {const u=pmat.uniforms,act=(performance.now()-lastMove)<1600&&!reduce;u.uRep.value+=((act?1:0)-u.uRep.value)*.06;
    if(act){ndc.set(pmx/innerWidth*2-1,-(pmy/innerHeight)*2+1);ray.setFromCamera(ndc,cam);world.updateMatrixWorld();const inv=world.matrixWorld.clone().invert();ray.ray.applyMatrix4(inv);plane.set(new THREE.Vector3(0,0,1),0);
      if(ray.ray.intersectPlane(plane,hit)){u.uMouse.value.lerp(hit,.25)}}}
-  {const wS=(cur.a===12?1-cur.t:0)+(cur.b===12?cur.t:0);pmat.uniforms.uScene.value=wS;if(sthr){sthr.m.uniforms.uW.value=wS*wS;sthr.m.uniforms.uT.value=t}
+  {const wS=SC?(cur.a===12?1-cur.t:0)+(cur.b===12?cur.t:0):0;pmat.uniforms.uScene.value=wS;if(sthr){sthr.m.uniforms.uW.value=wS*wS;sthr.m.uniforms.uT.value=t}
    if(wS>0){world.rotation.y=world.rotation.y*(1-wS)+(reduce?0:Math.sin(t*.15)*.06)*wS;world.rotation.x=world.rotation.x*(1-wS)}}
   {const wG=(cur.a===11?1-cur.t:0)+(cur.b===11?cur.t:0);let gp=0;if(horizonEl){const r=horizonEl.getBoundingClientRect(),sp=horizonEl.offsetHeight-innerHeight;gp=sp>1?Math.max(0,Math.min(1,-r.top/sp)):0;if(ecapEl)ecapEl.classList.toggle('on',gp>.7&&wG>.5)}
    lmat.uniforms.uDim.value=1-wG*.75;pmat.uniforms.uGlobe.value=wG;amat.uniforms.uP.value=gp*1.05;amat.uniforms.uW.value=wG;cmat2.uniforms.uP.value=gp*1.05;cmat2.uniforms.uW.value=wG;cmat2.uniforms.uT.value=t;
@@ -1505,6 +1524,37 @@ function frame(){
   renderer.render(scene,cam);requestAnimationFrame(frame)}
 frame();
 }}
+</script>
+<script>
+/* SEVORA sword film: plays once on arrival, then its burst hands over to the live particles, which gather into SEVORA.
+   Scrolling, a key or the Skip button jumps straight to the word. */
+(()=>{
+  const box=document.getElementById('sword');if(!box)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.SEV_REFORM=0;                                   // 0 = sparks apart, 1 = SEVORA formed (read by the particle world)
+  const navEl=document.getElementById('nav'),navH=()=>navEl?Math.max(0,navEl.getBoundingClientRect().bottom):0;
+  const phone=matchMedia('(max-width:760px)').matches,FW=phone?432:1280;
+  window.SEV_FIT={FW,top:navH()};
+  let t0=-1,done=false;
+  function reform(dur){if(done)return;done=true;t0=performance.now();box.classList.add('out');document.documentElement.classList.remove('sev-film');
+    (function step(){const k=Math.min(1,(performance.now()-t0)/dur);window.SEV_REFORM=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;if(k<1)requestAnimationFrame(step);else box.remove()})()}
+  if(reduce||scrollY>innerHeight*.5||location.hash){window.SEV_REFORM=1;box.remove();return}
+  const v=document.getElementById('swordv');
+  /* the whole frame sits below the nav bar, so the top of the sword is never hidden */
+  function fit(){const top=navH();v.style.top=top+'px';v.style.height=(innerHeight-top)+'px'}fit();addEventListener('resize',fit);
+  v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4';
+  document.documentElement.classList.add('sev-film');
+  const HAND=6.12,RATE=1;                                // the burst (film seconds) where the particles take over; natural speed, about 6 s
+  v.addEventListener('timeupdate',()=>{if(v.currentTime>=HAND)reform(4200)});
+  v.addEventListener('ended',()=>reform(4200));
+  v.addEventListener('playing',()=>{box.classList.add('on');v.playbackRate=RATE},{once:true});
+  const skip=()=>reform(2400);
+  box.addEventListener('pointerdown',skip);              // a tap or click anywhere skips to the word
+  addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});
+  addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','End','Escape','Enter'].includes(e.key))skip()});
+  const go=()=>{v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>reform(2000))};   // autoplay blocked (e.g. low-power mode): go straight to the word
+  if(v.readyState>=3)go();else{v.addEventListener('canplay',go,{once:true});setTimeout(()=>{if(v.paused&&!done)reform(2000)},7000)}
+})();
 </script>
 </body>
 </html>

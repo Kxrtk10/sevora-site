@@ -57,7 +57,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-ins
 nav.solid{background:rgba(11,10,9,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--sans);font-weight:600;letter-spacing:.32em;font-size:14px}
-.logo svg{width:26px;height:26px}
+.logo svg{width:26px;height:26px}.logo img{height:37px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(217,168,95,.25))}
 .nl{display:flex;gap:30px;font-size:14px;color:var(--mute)}
 .nl a{text-decoration:none;transition:color .25s}.nl a:hover{color:var(--bone)}
 nav .btn{padding:10px 18px;font-size:14px}
@@ -722,12 +722,14 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 .hs-pin.hs-off [data-hscroll]{overflow-x:auto!important;scroll-snap-type:x mandatory!important;transform:none!important}
 @media(max-width:760px){.lv-chat .wa-m,.lv-voice .vc-m{flex:1 1 auto;height:auto;min-height:200px}}
 </style>
+<style>/* no visible scrollbar anywhere on the site (scrolling still works); also stops the page shifting when the intro film ends */html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style>
+<link rel="icon" type="image/png" sizes="32x32" href="media/brand/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="media/brand/favicon-64.png"><link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
 </head>
 <body data-world="inner">
 
 <span hidden id="pg" data-world="inner"></span><canvas id="world" aria-hidden="true"></canvas>
 <div class="vig" aria-hidden="true"></div>
-<nav id="nav"><div class="wrap"><a class="logo" href="index.html" aria-label="SEVORA home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.5" fill="#efe9df"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="#d9a85f" stroke-width="1.3" transform="rotate(-24 16 16)"/></svg>SEVORA</a>
+<nav id="nav"><div class="wrap"><a class="logo" href="index.html" aria-label="SEVORA home"><img src="media/brand/sevora-mark.webp" alt="" width="30" height="37" decoding="async">SEVORA</a>
 <div class="nl"><a href="ai-for-business.html">AI for business</a><a href="products.html">Products</a><a href="automations.html">Automations</a><a href="custom.html">Custom</a><a href="websites.html" aria-current="page">Websites</a><a href="work.html">Work</a><a href="about.html">About</a></div><div class="navr"><a class="btn" href="contact.html">Start a project</a><button id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button></div></div></nav>
 <div id="menu" hidden><a href="ai-for-business.html">AI for business<small>What AI can do for your kind of business</small></a><a href="products.html">Products<small>ClinicFlow, Astra, FuelFlow and the lab</small></a><a href="automations.html">Automations<small>Agents and workflows that save hours</small></a><a href="custom.html">Custom<small>Systems built around how you work</small></a><a href="websites.html">Websites<small>Immersive sites people remember</small></a><a href="work.html">Work<small>What we have built for others</small></a><a href="about.html">About<small>Mission, principles and how we think</small></a><a href="contact.html">Contact<small>Start a conversation</small></a></div>
 <main>
@@ -793,11 +795,11 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 </main>
 <footer><div class="wrap">
 <div class="ft">
-<div class="col"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.5" fill="#efe9df"/><ellipse cx="16" cy="16" rx="14" ry="5.2" fill="none" stroke="#d9a85f" stroke-width="1.3" transform="rotate(-24 16 16)"/></svg>SEVORA</a><span style="max-width:30ch">Building AI that transforms how people work, learn and live.</span></div>
+<div class="col"><a class="logo" href="index.html"><img src="media/brand/sevora-mark.webp" alt="" width="30" height="37" decoding="async">SEVORA</a><span style="max-width:30ch">Building AI that transforms how people work, learn and live.</span></div>
 <div class="col"><span class="label">Understand</span><a href="ai-for-business.html">AI for your business</a><a href="about.html">About SEVORA</a><a href="about.html#principles">Our principles</a></div>
 <div class="col"><span class="label">Solutions</span><a href="automations.html">Automations &amp; agents</a><a href="custom.html">Custom systems</a><a href="websites.html">Immersive websites</a></div>
 <div class="col"><span class="label">Built by us</span><a href="products.html">Our products</a><a href="work.html">Work for clients</a></div>
-<div class="col"><span class="label">Contact</span><a href="contact.html">Start a conversation</a><span>hello@sevora.ai</span><span>Hyderabad · worldwide</span></div>
+<div class="col"><span class="label">Contact</span><a href="contact.html">Start a conversation</a><span>sevora.build@gmail.com</span><span>Hyderabad · worldwide</span></div>
 </div>
 <div class="mark" aria-hidden="true">SEVORA</div>
 <p class="motto">Your constant in an evolving world.</p>
