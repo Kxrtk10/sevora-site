@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09">
 <script>var SEVORA_WA="";</script>
+<script src="ai-web.js"></script>
 </head>
 <body>
 <title>Order Desk — SEVORA</title>
@@ -781,7 +782,7 @@ function define(factory){M=factory(K);DEF={brand:JSON.parse(JSON.stringify(M.bra
   renderPage();wire();calc();
   let applied=false;try{const h=location.hash.slice(1);if(h.startsWith('c')&&h.length>4){const cfg=JSON.parse(b64d(h.slice(1)));if(cfg&&cfg.m)applied=applyCfg(cfg)}}catch(e){}
   if(!applied)reset();setMode();
-  (async()=>{try{st.sample=window.claude?await window.claude.use('sample'):null;if(st.sample){const lim=await st.sample.limits().catch(()=>null);st.live=!!(lim&&lim.tools)}}catch(e){st.live=false}setMode()})()}
+  (async()=>{try{st.sample=window.claude?await window.claude.use('sample'):(window.SevAI||null);if(st.sample){const lim=await st.sample.limits().catch(()=>null);st.live=!!(lim&&lim.tools)}}catch(e){st.live=false}setMode()})()}
 
 return {define,K};
 })();
