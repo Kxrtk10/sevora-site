@@ -1568,7 +1568,7 @@ frame();
   function fit(){const top=navH();v.style.top=top+'px';v.style.height=(innerHeight-top)+'px'}fit();addEventListener('resize',fit);
   v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4';
   document.documentElement.classList.add('sev-film');
-  const HAND=7.42,RATE=HAND/7;                           // the burst (film seconds) where the particles take over; film lasts about 7 s
+  const HAND=6.12,RATE=1;                                // the burst (film seconds) where the particles take over; natural speed, about 6 s
   v.addEventListener('timeupdate',()=>{if(v.currentTime>=HAND)reform(4200)});
   v.addEventListener('ended',()=>reform(4200));
   v.addEventListener('playing',()=>{box.classList.add('on');v.playbackRate=RATE},{once:true});
