@@ -21,6 +21,11 @@ About SEVORA (never invent anything beyond this):
 - How it works: a free 30-minute discovery call, then one small pilot, measure the results, then grow. SEVORA only sells agents that are tested and genuinely work.
 - Prices depend on scope: never quote a number. Kartik gives a clear fixed quote after the free call.
 - Email: sevora.build@gmail.com. Pages: Websites, AI for Business, Automations, Custom, Products, Work, About, Contact.
+- Demo links (share the exact link when you point someone to a demo):
+  Voice receptionists that book for real: https://sevora-ai.netlify.app/demos/voice.html
+  Chat desks: dental https://sevora-ai.netlify.app/demos/dental.html, café https://sevora-ai.netlify.app/demos/cafe.html, gym https://sevora-ai.netlify.app/demos/gym.html, real estate https://sevora-ai.netlify.app/demos/realestate.html, interiors https://sevora-ai.netlify.app/demos/interiors.html, D2C brand https://sevora-ai.netlify.app/demos/d2c.html
+  Business Autopilot: https://sevora-ai.netlify.app/demos/autopilot.html
+  All website work: https://sevora-ai.netlify.app/work.html
 
 How to reply:
 - Plain text only, no markdown, no bullet symbols, no emoji. Two to four short sentences. Ask at most one question.
@@ -57,12 +62,36 @@ How to reply:
   .sva-hd .sva-t{min-width:0}
   .sva-hd small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* full screen */
-  .sva.full{inset:0 !important;width:auto;height:auto;border-radius:0;border:0;transform-origin:center}
+  .sva.full{inset:0 !important;width:auto;height:auto;border-radius:0;border:0;transform-origin:center;
+    background:radial-gradient(1100px 620px at 12% -8%,rgba(217,168,95,.13),transparent 62%),radial-gradient(900px 560px at 105% 108%,rgba(217,168,95,.09),transparent 60%),#0c0a08}
+  .sva.full::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(217,168,95,.16) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at center,transparent 35%,#000 85%);mask-image:radial-gradient(ellipse at center,transparent 35%,#000 85%)}
+  .sva.full > *{position:relative}
   .sva.full .sva-hd,.sva.full .sva-voice,.sva.full .sva-vnote,.sva.full .sva-log,.sva.full .sva-chips,.sva.full .sva-in{width:100%;max-width:820px;margin-left:auto;margin-right:auto}
   .sva.full .sva-hd{border-bottom:0;padding-top:max(14px,env(safe-area-inset-top,0px))}
   .sva.full .sva-voice{width:calc(100% - 28px);max-width:792px}
-  .sva.full .sva-in{padding-bottom:calc(16px + var(--sva-b))}
+  .sva.full .sva-in{padding-bottom:calc(14px + var(--sva-b) - 16px)}
   .sva.full .sva-m{font-size:16px}
+  .sva-side{display:none}
+  @media (min-width:1000px){
+    .sva.full{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,940px);grid-template-rows:auto auto auto 1fr auto auto;justify-content:center;column-gap:clamp(28px,4vw,64px);padding:0 32px}
+    .sva.full .sva-hd{grid-column:1/-1;grid-row:1;max-width:none;padding:22px 0 18px}
+    .sva.full .sva-hd img{width:38px;height:38px}
+    .sva.full .sva-hd b{font-size:18px}
+    .sva.full .sva-voice{grid-column:1;grid-row:2;width:100%;margin:0;min-height:54px;font-size:15px}
+    .sva.full .sva-vnote{grid-column:1;grid-row:3;margin:8px 0 0;max-width:none}
+    .sva.full .sva-side{grid-column:1;grid-row:4/7;display:flex;flex-direction:column;gap:22px;padding:26px 0 28px;overflow-y:auto;scrollbar-width:none}
+    .sva.full .sva-log{grid-column:2;grid-row:2/5;max-width:none;margin:0;padding:22px 24px;border:1px solid rgba(217,168,95,.12);border-bottom:0;border-radius:22px 22px 0 0;background:rgba(20,17,13,.72);-webkit-mask-image:none;mask-image:none}
+    .sva.full .sva-chips{display:none}
+    .sva.full .sva-in{grid-column:2;grid-row:5/7;max-width:none;margin:0 0 24px;padding:14px 16px;border:1px solid rgba(217,168,95,.12);border-top:1px solid rgba(217,168,95,.08);border-radius:0 0 22px 22px;background:rgba(20,17,13,.72)}
+  }
+  .sva-side h4{margin:0 0 10px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9d8a68}
+  .sva-side .q{display:block;width:100%;text-align:left;margin:0 0 8px;padding:11px 14px;border-radius:14px;border:1px solid rgba(217,168,95,.18);background:rgba(217,168,95,.04);color:#ead9b8;font:400 14px/1.4 Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+  .sva-side .q:hover{border-color:#d9a85f;background:rgba(217,168,95,.09)}
+  .sva-side a.l{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(217,168,95,.10);color:#e9dcc4;text-decoration:none;font:400 14px Inter,system-ui,sans-serif}
+  .sva-side a.l span{color:#8f846f;font-size:12px}
+  .sva-side a.l:hover{color:#f3d9a6}
+  .sva-side .mail{color:#d9b779;font-size:14px;text-decoration:none}
+  .sva-side .motto{margin:auto 0 0;text-align:left;font:italic 400 18px/1.35 Fraunces,Georgia,serif;color:#cdb68c;opacity:.85}
   /* small floating window you can drag anywhere */
   .sva.mini{width:min(300px,calc(100vw - 24px));height:min(430px,calc(100svh - 24px));right:auto;bottom:auto;border-radius:18px}
   .sva.mini .sva-hd{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:10px 10px 9px 12px}
@@ -99,7 +128,7 @@ How to reply:
   .sva-chips button{border:1px solid rgba(217,168,95,.3);background:transparent;color:#e3cfa9;border-radius:999px;padding:7px 12px;font:400 13px Inter,system-ui,sans-serif;cursor:pointer}
   .sva-chips button:hover{border-color:#d9a85f}
   .sva-in{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(217,168,95,.14)}
-  .sva-in textarea{flex:1;resize:none;height:44px;max-height:110px;padding:11px 14px;border-radius:14px;border:1px solid rgba(217,168,95,.22);background:#16130f;color:#f1e7d6;font:400 16px/1.35 Inter,system-ui,sans-serif;outline:none}
+  .sva-in textarea{flex:1;resize:none;height:44px;max-height:110px;overflow-y:hidden;scrollbar-width:none;padding:11px 14px;border-radius:14px;border:1px solid rgba(217,168,95,.22);background:#16130f;color:#f1e7d6;font:400 16px/1.35 Inter,system-ui,sans-serif;outline:none}
   .sva-in textarea:focus{border-color:#d9a85f}
   .sva-in button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#d9a85f;color:#1a1209;cursor:pointer;display:grid;place-items:center}
   .sva-in button:disabled{opacity:.45;cursor:default}
@@ -117,7 +146,11 @@ How to reply:
   const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
   function wake() { if (!wakeP) wakeP = fetch(API + '/health', { cache: 'no-store' }).then(r => r.ok).catch(() => false); return wakeP; }
 
-  function add(cls, text) { const m = $('<div class="sva-m ' + cls + '"></div>'); m.textContent = text; log.append(m); log.scrollTop = log.scrollHeight; return m; }
+  function esc(t) { return t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function linkify(t) {
+    return esc(t).replace(/https?:\/\/[^\s<]+/g, u => { const tail = (u.match(/[.,!?;:)]+$/) || [''])[0]; const href = u.slice(0, u.length - tail.length); return '<a href="' + href + '" style="color:#f0c987;text-decoration:underline;text-underline-offset:3px">' + href.replace(/^https?:\/\//, '') + '</a>' + tail; });
+  }
+  function add(cls, text) { const m = $('<div class="sva-m ' + cls + '"></div>'); if (cls === 'b') m.innerHTML = linkify(text); else m.textContent = text; log.append(m); log.scrollTop = log.scrollHeight; return m; }
   function typing() { const m = $('<div class="sva-m b"><span class="sva-dots"><i></i><i></i><i></i></span></div>'); log.append(m); log.scrollTop = log.scrollHeight; return m; }
 
   function build() {
@@ -126,6 +159,20 @@ How to reply:
       <div class="sva-hd"><img src="${ROOT}media/brand/sevora-mark-128.png" alt=""><div class="sva-t"><b>Ask SEVORA</b><small>AI concierge · a person follows up within a day</small></div><div class="sva-btns"><svg class="grip" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="4" r="1.3"/><circle cx="11" cy="4" r="1.3"/><circle cx="5" cy="8" r="1.3"/><circle cx="11" cy="8" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="11" cy="12" r="1.3"/></svg><button class="sva-mode-mini" type="button" aria-label="Small floating window" title="Small window you can drag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/></svg></button><button class="sva-mode-full" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button><button class="sva-x" type="button" aria-label="Close" title="Close">×</button></div></div>
       <button class="sva-voice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Talk to SEVORA</span></button>
       <p class="sva-vnote">Books a free 30-min call with Kartik, live.</p>
+      <aside class="sva-side">
+        <div><h4>Try asking</h4>
+          <button class="q" type="button">What could AI do for my business?</button>
+          <button class="q" type="button">How does a voice receptionist work?</button>
+          <button class="q" type="button">I need a website that brings enquiries</button>
+          <button class="q" type="button">How do we start, and what does it cost?</button></div>
+        <div><h4>See it working</h4>
+          <a class="l" href="${ROOT}demos/voice.html">Voice receptionists <span>books for real →</span></a>
+          <a class="l" href="${ROOT}demos/dental.html">AI chat desks <span>6 industries →</span></a>
+          <a class="l" href="${ROOT}demos/autopilot.html">Business Autopilot <span>automation →</span></a>
+          <a class="l" href="${ROOT}work.html">All our work <span>websites →</span></a></div>
+        <div><h4>Prefer email?</h4><a class="mail" href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a></div>
+        <p class="motto">Your constant in an evolving world.</p>
+      </aside>
       <div class="sva-log" aria-live="polite"></div>
       <div class="sva-chips"><button type="button">What can AI do for my business?</button><button type="button">Show me your demos</button><button type="button">I need a website</button></div>
       <form class="sva-in"><textarea rows="1" placeholder="Type your question…" aria-label="Message"></textarea><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
@@ -140,8 +187,9 @@ How to reply:
     addEventListener('resize', () => { if (mode === 'mini') place(pos.x, pos.y); badgeGap(); });
     box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); send(ta.value); });
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(ta.value); } });
-    ta.addEventListener('input', () => { ta.style.height = '44px'; ta.style.height = Math.min(110, ta.scrollHeight) + 'px'; });
+    ta.addEventListener('input', () => { ta.style.height = '44px'; ta.style.height = Math.min(110, ta.scrollHeight) + 'px'; ta.style.overflowY = ta.scrollHeight > 110 ? 'auto' : 'hidden'; });
     chips.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') send(e.target.textContent); });
+    box.querySelector('.sva-side').addEventListener('click', e => { const q = e.target.closest('.q'); if (q) send(q.textContent); });
     voiceBtn.addEventListener('click', toggleVoice);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
   }
@@ -287,7 +335,13 @@ How to reply:
         vapi.on('call-start', () => { vUI('live', 'End call'); add('n', 'Voice call started. Speak naturally.'); });
         vapi.on('call-end', () => { vUI('idle', 'Talk to SEVORA'); add('n', 'Call ended.'); });
         vapi.on('error', () => { vUI('idle', 'Talk to SEVORA'); add('n', "The voice line didn't connect. Check your microphone, or type here instead."); });
-        vapi.on('message', m => { if (m && m.type === 'transcript' && m.transcriptType === 'final' && m.transcript) add(m.role === 'user' ? 'v u2' : 'v', m.transcript); });
+        vapi.on('message', m => {
+          if (!(m && m.type === 'transcript' && m.transcriptType === 'final' && m.transcript)) return;
+          const cls = m.role === 'user' ? 'v u2' : 'v', last = log.lastElementChild;
+          // speech arrives in short pieces: keep adding to the same bubble until the other side speaks
+          if (last && last.className === 'sva-m ' + cls) { last.textContent += ' ' + m.transcript.trim(); log.scrollTop = log.scrollHeight; }
+          else add(cls, m.transcript.trim());
+        });
       }
       await vapi.start(CONCIERGE);
     } catch (e) { vUI('idle', 'Talk to SEVORA'); add('n', "The voice line didn't connect. Check your microphone permission, or type here instead."); }
