@@ -1507,7 +1507,7 @@ const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=25
 const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.8}));glow.scale.set(5.2,5.2,1);glow.position.z=-.4;core.add(glow);
 
 /* --- chapters drive the world --- */
-const COLS={12:'#e9bf7c',11:'#f0c987',10:'#ffe3ad',0:'#d9a85f',1:'#e8d3ad',2:'#d9a85f',3:'#8fbfa6',4:'#9a9cf5',5:'#f2895a',6:'#d9a85f',7:'#f0c987',8:'#bfb6a8',9:'#f0c987'};
+const COLS={12:'#e9bf7c',11:'#f0c987',10:'#ffcf73',0:'#d9a85f',1:'#e8d3ad',2:'#d9a85f',3:'#8fbfa6',4:'#9a9cf5',5:'#f2895a',6:'#d9a85f',7:'#f0c987',8:'#bfb6a8',9:'#f0c987'};
 const secs0=[...document.querySelectorAll('[data-stage]')],ENT=[];
 secs0.forEach(el=>{const pin=el.classList.contains('earth')||el.classList.contains('origin');if(pin){ENT.push({el,pos:'start'});ENT.push({el,pos:'end'})}else ENT.push({el,pos:'mid'})});
 const secs=ENT.map(e=>e.el);
@@ -1529,7 +1529,7 @@ function frame(){
   const u=pmat.uniforms;u.uA.value=cur.a;u.uB.value=cur.b;u.uT.value=Math.max(0,Math.min(1,cur.t));u.uTime.value=reduce?0:t;
   cA.set(COLS[cur.a]);cB.set(COLS[cur.b]);u.uColA.value.copy(cA);u.uColB.value.copy(cB);
   const LIFT=mobile?1.7:1.45;   // overall glow of the background particles
-  const dim=(st)=>st===8?.7:st===10?(mobile?.62:1.25):1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown)*LIFT*(1+.2*SB);{const rr=window.SEV_REFORM||0;u.uSize.value=SZ0*(1+(mobile?-.22:.28)*SB*rr+SB*1.3*(1-rr)*(1-rr))}
+  const dim=(st)=>st===8?.7:st===10?(mobile?.62:1.25):1;u.uAlpha.value=(dim(cur.a)*(1-cur.t)+dim(cur.b)*cur.t)*Math.min(1,shown)*LIFT*(1+.2*SB);{const rr=window.SEV_REFORM||0;u.uSize.value=SZ0*(1+(mobile?-.22:.95)*SB*rr+SB*1.3*(1-rr)*(1-rr))}
   tmp.copy(cA).lerp(cB,cur.t);cmat.uniforms.uCol.value.copy(tmp);cmat.uniforms.uTime.value=t;ringMat.color.copy(tmp);ring.material.color.copy(tmp);
   // layout: the core sits right of the text on wide screens, centred and higher on phones
   const wide=innerWidth>900,halfW=Math.tan(19*Math.PI/180)*9*cam.aspect,cx=(wide?Math.min(halfW*.52,3.6):0)*(1-cen),cy=(wide?0:2.6)*(1-cen)+cen*.35;
@@ -1595,12 +1595,12 @@ frame();
   box.addEventListener('pointerdown',skip);              // a tap or click anywhere skips to the word
   addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});
   addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','End','Escape','Enter'].includes(e.key))skip()});
-  const go=()=>{v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>reform(2000))};   // autoplay blocked (e.g. low-power mode): go straight to the word
+  const go=()=>{v.playbackRate=RATE;const p=v.play();if(p&&p.catch)p.catch(()=>reform(4200))};   // autoplay blocked (e.g. low-power mode): go straight to the word
   /* ask to play straight away: iPhones don't even start loading a video until play() is called */
   let playing=false;v.addEventListener('playing',()=>{playing=true},{once:true});
-  v.addEventListener('error',()=>reform(2000));
+  v.addEventListener('error',()=>reform(4200));
   go();
-  setTimeout(()=>{if(!playing&&!done)reform(2000)},4500);   // if the film hasn't started within 4.5 s (slow network, low-power mode), go straight to SEVORA
+  setTimeout(()=>{if(!playing&&!done)reform(4200)},4500);   // if the film hasn't started within 4.5 s (slow network, low-power mode), go straight to SEVORA
 })();
 </script>
 <script src="brand.js" defer></script>
