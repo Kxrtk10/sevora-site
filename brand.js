@@ -147,7 +147,7 @@
 
   function wire() {
     document.querySelectorAll('img[src*="sevora-mark"]').forEach(img => {
-      if (img.closest('.sv-story') || img.dataset.svMark !== undefined) return;
+      if (img.closest('.sv-story, .ask, .sva') || img.dataset.svMark !== undefined) return;
       img.setAttribute('data-sv-mark', '');
       img.setAttribute('title', 'What our mark means');
       img.addEventListener('click', open);

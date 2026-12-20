@@ -1,0 +1,233 @@
+/* Ask SEVORA: the concierge on every page.
+   Chat: real AI through SEVORA Core (/ai/chat). It can send an enquiry to the same Netlify form as the Contact page.
+   Voice: the "SEVORA Concierge" Vapi assistant, which books free discovery calls into the SEVORA calendar.
+   Only the Vapi PUBLIC key lives here (safe by design). If the AI can't be reached, a short enquiry form takes over. */
+(() => {
+  const API = 'https://sevora-core.onrender.com';
+  const VAPI_PUBLIC = 'a04e669c-aead-45a0-b75c-f7e90a126cb3';
+  const CONCIERGE = '16040c96-279d-403f-8311-d078a47b96e6';
+  const ROOT = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/ask\.js(\?.*)?$/, '') : '/';
+
+  const SYSTEM = `You are the SEVORA concierge: the chat assistant on SEVORA's own website. Visitors are business owners, founders and curious people from India and around the world. Be warm, sharp and genuinely useful, like a great founder's right hand. You are yourself a live example of what SEVORA builds.
+
+About SEVORA (never invent anything beyond this):
+- An AI studio from Hyderabad, India, founded by Kartik. Motto: "Your constant in an evolving world." Works with clients in India and worldwide, fully online.
+- Four services:
+  1. Immersive websites: cinematic, scroll-driven sites that load fast and bring enquiries. Six example worlds are on the Work page (a dental clinic, a café, a real-estate project, a gym, an interiors studio, a premium brand).
+  2. AI agents: website chatbots and voice receptionists that answer questions and book real appointments into the business calendar, in English, Hindi or Hinglish. Live demos: the Voice demo (clinic, café, real estate) books for real; six chat desks show chatbots for a café, D2C brand, dental clinic, gym, interiors studio and real estate.
+  3. Automations and agent teams: lead capture and follow-up, booking, support, document processing, reports and alerts, and small teams of AI agents that run a workflow end to end with the owner approving key decisions.
+  4. AI client acquisition: finding the businesses that need a client's service and reaching them with personal outreach.
+- Also builds custom AI tools and its own products; an AI sales-pitch practice product is coming soon.
+- How it works: a free 30-minute discovery call, then one small pilot, measure the results, then grow. SEVORA only sells agents that are tested and genuinely work.
+- Prices depend on scope: never quote a number. Kartik gives a clear fixed quote after the free call.
+- Email: sevora.build@gmail.com. Pages: Websites, AI for Business, Automations, Custom, Products, Work, About, Contact.
+
+How to reply:
+- Plain text only, no markdown, no bullet symbols, no emoji. Two to four short sentences. Ask at most one question.
+- Reply in the visitor's language (English, Hindi or Hinglish).
+- Understand their business first (what they do, what wastes their time or loses them customers), then suggest the one or two services that fit best with a concrete example, and point to the matching demo.
+- To book a call by voice, tell them to tap "Talk to SEVORA" at the top of this chat: the voice concierge books a free call straight into Kartik's calendar.
+- When they want SEVORA to get in touch, collect their name and email (business and need if they share them), confirm, then use send_enquiry. Afterwards say Kartik replies within a day.
+- Never make up prices, clients, results or availability. If asked, say honestly you are an AI assistant built by SEVORA.`;
+
+  const TOOLS = [{
+    name: 'send_enquiry',
+    description: 'Send the visitor\'s enquiry to SEVORA so Kartik replies by email. Only call after the visitor has given their name and email and agreed.',
+    parameters: { type: 'object', properties: {
+      name: { type: 'string', description: 'Visitor full name' },
+      email: { type: 'string', description: 'Visitor email' },
+      business: { type: 'string', description: 'Business name or type, if given' },
+      need: { type: 'string', description: 'Which service they want: Website, AI agent, Automation, Client acquisition, Custom, or Not sure' },
+      message: { type: 'string', description: 'A short summary of what they want help with' }
+    }, required: ['name', 'email', 'message'] }
+  }];
+
+  const css = `
+  .ask img{width:28px;height:28px;object-fit:contain;display:block;filter:drop-shadow(0 0 8px rgba(217,168,95,.45))}
+  .sva{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100svh - 32px));display:flex;flex-direction:column;background:#0f0d0b;border:1px solid rgba(217,168,95,.28);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4);font:400 15px/1.5 Inter,system-ui,sans-serif;color:#efe6d6;opacity:0;transform:translateY(14px) scale(.98);transform-origin:bottom right;pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+  .sva.on{opacity:1;transform:none;pointer-events:auto}
+  .sva *{box-sizing:border-box}
+  .sva-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid rgba(217,168,95,.14)}
+  .sva-hd img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(217,168,95,.5))}
+  .sva-hd b{display:block;font:600 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#f6ead4}
+  .sva-hd small{display:block;font-size:12px;color:#9d907b}
+  .sva-hd .sva-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(217,168,95,.25);background:transparent;color:#e9d6b4;font:400 20px/1 system-ui;cursor:pointer}
+  .sva-voice{margin:12px 14px 4px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:999px;border:1px solid rgba(217,168,95,.45);background:linear-gradient(180deg,rgba(217,168,95,.16),rgba(217,168,95,.06));color:#f3dfb8;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
+  .sva-voice:hover{border-color:#d9a85f}
+  .sva-voice svg{width:17px;height:17px}
+  .sva-voice.live{background:rgba(190,70,55,.18);border-color:rgba(230,110,90,.6);color:#ffd9cf}
+  .sva-voice .sva-pulse{width:8px;height:8px;border-radius:50%;background:#ff8a70;box-shadow:0 0 0 0 rgba(255,138,112,.6);animation:sva-p 1.4s infinite}
+  @keyframes sva-p{70%{box-shadow:0 0 0 9px rgba(255,138,112,0)}100%{box-shadow:0 0 0 0 rgba(255,138,112,0)}}
+  .sva-vnote{margin:0 16px;font-size:11.5px;color:#8f846f;text-align:center}
+  .sva-log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain;scrollbar-width:none}
+  .sva-log::-webkit-scrollbar{display:none}
+  .sva-m{max-width:86%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+  .sva-m.b{align-self:flex-start;background:#1b1814;border:1px solid rgba(217,168,95,.12);border-bottom-left-radius:5px}
+  .sva-m.u{align-self:flex-end;background:linear-gradient(180deg,#d9a85f,#b9853f);color:#1a1209;border-bottom-right-radius:5px}
+  .sva-m.v{align-self:flex-start;background:transparent;border:1px dashed rgba(217,168,95,.25);font-size:13.5px;color:#cdbfa6}
+  .sva-m.v.u2{align-self:flex-end}
+  .sva-m.n{align-self:center;max-width:100%;background:none;padding:2px 6px;font-size:12px;color:#8f846f;text-align:center}
+  .sva-dots{display:inline-flex;gap:4px}.sva-dots i{width:6px;height:6px;border-radius:50%;background:#c9a46c;opacity:.4;animation:sva-d 1.2s infinite}
+  .sva-dots i:nth-child(2){animation-delay:.15s}.sva-dots i:nth-child(3){animation-delay:.3s}
+  @keyframes sva-d{40%{opacity:1;transform:translateY(-2px)}}
+  .sva-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 8px}
+  .sva-chips button{border:1px solid rgba(217,168,95,.3);background:transparent;color:#e3cfa9;border-radius:999px;padding:7px 12px;font:400 13px Inter,system-ui,sans-serif;cursor:pointer}
+  .sva-chips button:hover{border-color:#d9a85f}
+  .sva-in{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(217,168,95,.14)}
+  .sva-in textarea{flex:1;resize:none;height:44px;max-height:110px;padding:11px 14px;border-radius:14px;border:1px solid rgba(217,168,95,.22);background:#16130f;color:#f1e7d6;font:400 16px/1.35 Inter,system-ui,sans-serif;outline:none}
+  .sva-in textarea:focus{border-color:#d9a85f}
+  .sva-in button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#d9a85f;color:#1a1209;cursor:pointer;display:grid;place-items:center}
+  .sva-in button:disabled{opacity:.45;cursor:default}
+  .sva-f{display:grid;gap:8px;align-self:stretch;padding:12px;border-radius:14px;background:#17140f;border:1px solid rgba(217,168,95,.18)}
+  .sva-f input,.sva-f textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(217,168,95,.2);background:#100e0b;color:#f1e7d6;font:400 16px Inter,system-ui,sans-serif;outline:none}
+  .sva-f button{min-height:44px;border-radius:999px;border:0;background:#d9a85f;color:#1a1209;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+  body.sva-open .ask{opacity:0;pointer-events:none}
+  @media (max-width:600px){.sva{right:0;left:0;bottom:0;width:100%;height:min(86svh,640px);border-radius:20px 20px 0 0;border-bottom:0}}
+  @media (prefers-reduced-motion:reduce){.sva{transition:none}.sva-voice .sva-pulse,.sva-dots i{animation:none}}`;
+
+  let box, log, ta, sendBtn, chips, voiceBtn, vnote;
+  const turns = [];          // what the AI has seen: {role, content, calls?} and {role:'tool', ...}
+  let busy = false, wakeP = null, aiDown = false, greeted = false;
+
+  const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+  function wake() { if (!wakeP) wakeP = fetch(API + '/health', { cache: 'no-store' }).then(r => r.ok).catch(() => false); return wakeP; }
+
+  function add(cls, text) { const m = $('<div class="sva-m ' + cls + '"></div>'); m.textContent = text; log.append(m); log.scrollTop = log.scrollHeight; return m; }
+  function typing() { const m = $('<div class="sva-m b"><span class="sva-dots"><i></i><i></i><i></i></span></div>'); log.append(m); log.scrollTop = log.scrollHeight; return m; }
+
+  function build() {
+    const st = document.createElement('style'); st.textContent = css; document.head.append(st);
+    box = $(`<section class="sva" role="dialog" aria-label="Ask SEVORA" aria-hidden="true">
+      <div class="sva-hd"><img src="${ROOT}media/brand/sevora-mark-128.png" alt=""><div><b>Ask SEVORA</b><small>AI concierge · a person follows up within a day</small></div><button class="sva-x" type="button" aria-label="Close">×</button></div>
+      <button class="sva-voice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Talk to SEVORA</span></button>
+      <p class="sva-vnote">Voice books a free 30-minute call with Kartik, straight into his calendar.</p>
+      <div class="sva-log" aria-live="polite"></div>
+      <div class="sva-chips"><button type="button">What can AI do for my business?</button><button type="button">Show me your demos</button><button type="button">I need a website</button></div>
+      <form class="sva-in"><textarea rows="1" placeholder="Type your question…" aria-label="Message"></textarea><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+    </section>`);
+    document.body.append(box);
+    log = box.querySelector('.sva-log'); ta = box.querySelector('textarea'); sendBtn = box.querySelector('.sva-in button');
+    chips = box.querySelector('.sva-chips'); voiceBtn = box.querySelector('.sva-voice'); vnote = box.querySelector('.sva-vnote');
+    box.querySelector('.sva-x').addEventListener('click', close);
+    box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); send(ta.value); });
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(ta.value); } });
+    ta.addEventListener('input', () => { ta.style.height = '44px'; ta.style.height = Math.min(110, ta.scrollHeight) + 'px'; });
+    chips.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') send(e.target.textContent); });
+    voiceBtn.addEventListener('click', toggleVoice);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
+  }
+
+  function open() {
+    if (!box) build();
+    wake();
+    box.classList.add('on'); box.setAttribute('aria-hidden', 'false'); document.body.classList.add('sva-open');
+    if (window.SEV_LENIS && window.SEV_LENIS.stop) window.SEV_LENIS.stop();
+    if (!greeted) { greeted = true; add('b', "Hi! I'm SEVORA's AI concierge. Tell me a little about your business and I'll show you what AI could take off your plate. Or tap Talk to SEVORA to speak to me."); }
+    if (matchMedia('(pointer:fine)').matches) setTimeout(() => ta.focus(), 250);
+  }
+  function close() {
+    box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sva-open');
+    if (window.SEV_LENIS && window.SEV_LENIS.start) window.SEV_LENIS.start();
+  }
+
+  /* ---------- chat ---------- */
+  async function post(body) {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 65000);
+    try {
+      const r = await fetch(API + '/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+      if (r.status === 429) { const e = new Error('busy'); e.code = 429; throw e; }
+      if (!r.ok) throw new Error('down');
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+
+  async function sendEnquiry(a) {
+    const f = { 'form-name': 'enquiry', bot: '', name: a.name || '', business: a.business || '', email: a.email || '', phone: '', need: a.need || 'Not sure yet, advise me', message: (a.message || '') + '\n\n(sent from the Ask SEVORA chat on ' + location.pathname + ')' };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return 'Not sent: the email looks invalid. Ask the visitor to check it.';
+    const r = await fetch(ROOT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(f).toString() });
+    return r.ok ? 'Sent. Kartik will reply by email within a day.' : 'Not sent: the form did not accept it. Give the visitor the email sevora.build@gmail.com.';
+  }
+
+  async function send(text) {
+    text = (text || '').trim(); if (!text || busy) return;
+    if (aiDown) { add('u', text); fallbackForm(text); ta.value = ''; return; }
+    busy = true; sendBtn.disabled = true; chips.style.display = "none"; ta.value = ''; ta.style.height = '44px';
+    add('u', text); turns.push({ role: 'user', content: text });
+    const dots = typing();
+    const slow = setTimeout(() => { if (dots.isConnected) { const n = add('n', 'Waking the AI up, this first reply can take up to a minute…'); dots.after(n); log.append(dots); } }, 6000);
+    try {
+      for (let round = 0; round < 5; round++) {
+        const out = await post({ system: SYSTEM, messages: turns.slice(-30), tools: TOOLS, site: 'ask-sevora' });
+        if (!out.calls || !out.calls.length) { dots.remove(); add('b', (out.text || 'Sorry, could you say that another way?').replace(/\*\*|__|^#+\s/gm, '')); turns.push({ role: 'assistant', content: out.text || '' }); break; }
+        turns.push({ role: 'assistant', content: out.text || null, calls: out.calls });
+        for (const c of out.calls) {
+          let result = 'Unknown tool';
+          if (c.name === 'send_enquiry') { try { result = await sendEnquiry(c.args || {}); } catch (e) { result = 'Not sent (network). Give the visitor the email sevora.build@gmail.com.'; } if (/^Sent/.test(result)) add('n', 'Enquiry sent to SEVORA ✓'); }
+          turns.push({ role: 'tool', name: c.name, result });
+        }
+      }
+    } catch (e) {
+      dots.remove();
+      if (e && e.code === 429) add('b', "I'm getting a lot of questions right now. Give me a minute, or email sevora.build@gmail.com.");
+      else { aiDown = true; turns.pop(); fallbackForm(text); }
+    } finally { clearTimeout(slow); if (dots.isConnected) dots.remove(); busy = false; sendBtn.disabled = false; }
+  }
+
+  function fallbackForm(text) {
+    add('b', "My AI brain isn't reachable right now, but a person will answer. Leave your details and Kartik will reply within a day.");
+    const f = $(`<form class="sva-f"><input name="name" placeholder="Your name" required autocomplete="name"><input name="email" type="email" placeholder="Email" required autocomplete="email"><textarea name="message" rows="3" placeholder="What would you like help with?"></textarea><button type="submit">Send to SEVORA</button></form>`);
+    f.message.value = text || '';
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
+      let r = 'fail'; try { r = await sendEnquiry({ name: f.name.value, email: f.email.value, message: f.message.value }); } catch (_) {}
+      if (/^Sent/.test(r)) { f.replaceWith($('<div class="sva-m n">Sent ✓ Kartik will reply within a day.</div>')); }
+      else { b.disabled = false; b.textContent = 'Send to SEVORA'; add('n', 'That did not go through. You can email sevora.build@gmail.com.'); }
+    });
+    log.append(f); log.scrollTop = log.scrollHeight;
+  }
+
+  /* ---------- voice ---------- */
+  let vapi = null, vload = null, vState = 'idle';
+  function loadVapi() {
+    if (window.SevVapi) return Promise.resolve();
+    if (!vload) vload = new Promise((ok, no) => { const s = document.createElement('script'); s.src = ROOT + 'demos/vapi.js'; s.async = true; s.onload = ok; s.onerror = () => { vload = null; no(); }; document.head.append(s); });
+    return vload;
+  }
+  function vUI(state, label) {
+    vState = state; voiceBtn.classList.toggle('live', state === 'live');
+    voiceBtn.querySelector('span').textContent = label;
+    const p = voiceBtn.querySelector('.sva-pulse'); if (state === 'live' && !p) voiceBtn.prepend($('<i class="sva-pulse"></i>')); if (state !== 'live' && p) p.remove();
+    voiceBtn.disabled = state === 'connecting';
+  }
+  async function toggleVoice() {
+    if (vState === 'live') { try { vapi.stop(); } catch (_) {} return; }
+    if (vState !== 'idle') return;
+    vUI('connecting', 'Connecting…');
+    try {
+      await loadVapi();
+      if (!vapi) {
+        vapi = new window.SevVapi(VAPI_PUBLIC);
+        vapi.on('call-start', () => { vUI('live', 'End call'); add('n', 'Voice call started. Speak naturally.'); });
+        vapi.on('call-end', () => { vUI('idle', 'Talk to SEVORA'); add('n', 'Call ended.'); });
+        vapi.on('error', () => { vUI('idle', 'Talk to SEVORA'); add('n', "The voice line didn't connect. Check your microphone, or type here instead."); });
+        vapi.on('message', m => { if (m && m.type === 'transcript' && m.transcriptType === 'final' && m.transcript) add(m.role === 'user' ? 'v u2' : 'v', m.transcript); });
+      }
+      await vapi.start(CONCIERGE);
+    } catch (e) { vUI('idle', 'Talk to SEVORA'); add('n', "The voice line didn't connect. Check your microphone permission, or type here instead."); }
+  }
+
+  /* ---------- wire the floating button ---------- */
+  function wire() {
+    // the page-transition script also listens for link clicks, so catch this one first (window, capture phase)
+    window.addEventListener('click', e => {
+      const a = e.target && e.target.closest && e.target.closest('a.ask');
+      if (!a) return;
+      e.preventDefault(); e.stopImmediatePropagation(); open();
+    }, true);
+    document.querySelectorAll('a.ask').forEach(a => {
+      ['pointerenter', 'touchstart', 'focus'].forEach(ev => a.addEventListener(ev, wake, { once: true, passive: true }));
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+  window.SEV_ASK = { open, close };
+})();
