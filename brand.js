@@ -49,12 +49,17 @@
   .sv-story .dots i.on{background:#e9bf7c}
   .sv-story .hint{margin-top:10px;font:400 12px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#8d7f69;text-transform:uppercase}
   [data-sv-mark]{cursor:pointer}
+  @keyframes sv-breathe{0%,100%{filter:drop-shadow(0 0 3px rgba(217,168,95,.25)) brightness(1)}50%{filter:drop-shadow(0 0 5px rgba(247,205,130,.9)) drop-shadow(0 0 14px rgba(233,170,80,.6)) brightness(1.3) saturate(1.15)}}
+  html body img.sv-breathe{animation:sv-breathe 3.6s ease-in-out infinite !important}
+  @media (prefers-reduced-motion:reduce){html body img.sv-breathe{animation:none !important;filter:drop-shadow(0 0 12px rgba(255,205,120,.8)) brightness(1.2)}}
   @media (prefers-reduced-motion:reduce){.sv-story,.sv-story *{transition:none!important}}`;
 
   let box = null, step = 0, timer = 0, lastFocus = null;
+  let cssOn = false;
+  function addCss() { if (cssOn) return; cssOn = true; const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st); }
 
   function build() {
-    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    addCss();
     box = document.createElement('div');
     box.className = 'sv-story'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'The meaning of the SEVORA mark');
     let glows = '';
@@ -86,8 +91,16 @@
 
   function next() { if (!box) return; if (step >= STORY.length - 1) close(); else show(step + 1); }
 
+  const SEEN = 'sev-story-seen';
+  function seen() { try { return localStorage.getItem(SEEN) === '1'; } catch (e) { return false; } }
+  function markSeen() {
+    try { localStorage.setItem(SEEN, '1'); } catch (e) {}
+    document.querySelectorAll('img.sv-breathe').forEach(i => i.classList.remove('sv-breathe'));
+  }
+
   function open(e) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
+    markSeen();
     lastFocus = document.activeElement;
     if (!box) build();
     box.style.display = 'grid';
@@ -113,6 +126,21 @@
   });
 
   /* every SEVORA mark on the page opens the story; the word SEVORA next to it still goes home */
+  /* the menu-bar mark breathes gently until the visitor has opened the story once;
+     on the homepage it waits for the opening film to finish first */
+  function breathe() {
+    if (seen()) return;
+    addCss();
+    const go = () => { if (!seen()) document.querySelectorAll('nav img[data-sv-mark], header img[data-sv-mark]').forEach(i => i.classList.add('sv-breathe')); };
+    const film = document.getElementById('sword');
+    if (!film) { setTimeout(go, 1200); return; }
+    const t0 = Date.now();
+    (function wait() {
+      const done = !document.getElementById('sword') && (window.SEV_REFORM === undefined || window.SEV_REFORM >= 1);
+      if (done || Date.now() - t0 > 25000) setTimeout(go, 800); else setTimeout(wait, 400);
+    })();
+  }
+
   function wire() {
     document.querySelectorAll('img[src*="sevora-mark"]').forEach(img => {
       if (img.closest('.sv-story') || img.dataset.svMark !== undefined) return;
@@ -120,6 +148,7 @@
       img.setAttribute('title', 'What our mark means');
       img.addEventListener('click', open);
     });
+    breathe();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
   window.SevoraStory = { open };
