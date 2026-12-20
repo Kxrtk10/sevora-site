@@ -64,8 +64,18 @@ How to reply:
   /* full screen */
   .sva.full{inset:0 !important;width:auto;height:auto;border-radius:0;border:0;transform-origin:center;
     background:radial-gradient(1100px 620px at 12% -8%,rgba(217,168,95,.13),transparent 62%),radial-gradient(900px 560px at 105% 108%,rgba(217,168,95,.09),transparent 60%),#0c0a08}
-  .sva.full::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(217,168,95,.16) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at center,transparent 35%,#000 85%);mask-image:radial-gradient(ellipse at center,transparent 35%,#000 85%)}
-  .sva.full > *{position:relative}
+  .sva.full::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(217,168,95,.16) 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at center,transparent 45%,#000 95%);mask-image:radial-gradient(ellipse at center,transparent 45%,#000 95%)}
+  .sva.full > *{position:relative;z-index:1}
+  /* the logo's honeycomb, only at the far edges, fading toward the conversation */
+  .sva.full::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 98' fill='none' stroke='%23d9a85f' stroke-opacity='.34' stroke-width='1'/%3E%3Ccircle cx='28' cy='0' r='1.6' fill='%23f0c987' fill-opacity='.55'/%3E%3Ccircle cx='0' cy='50' r='1.3' fill='%23f0c987' fill-opacity='.4'/%3E%3C/svg%3E");
+    background-size:56px 98px;animation:sva-drift 90s linear infinite;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.75) 6%,transparent 19%,transparent 81%,rgba(0,0,0,.75) 94%,#000 100%);
+    mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.75) 6%,transparent 19%,transparent 81%,rgba(0,0,0,.75) 94%,#000 100%)}
+  @keyframes sva-drift{to{background-position:56px -196px}}
+  @media (max-width:999px){.sva.full::after{display:none}}
+  @media (max-width:1700px){.sva.full::after{-webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 2.5%,transparent 6%,transparent 94%,rgba(0,0,0,.6) 97.5%,#000 100%);mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 2.5%,transparent 6%,transparent 94%,rgba(0,0,0,.6) 97.5%,#000 100%)}}
+  @media (prefers-reduced-motion:reduce){.sva.full::after{animation:none}}
   .sva.full .sva-hd,.sva.full .sva-voice,.sva.full .sva-vnote,.sva.full .sva-log,.sva.full .sva-chips,.sva.full .sva-in{width:100%;max-width:820px;margin-left:auto;margin-right:auto}
   .sva.full .sva-hd{border-bottom:0;padding-top:max(14px,env(safe-area-inset-top,0px))}
   .sva.full .sva-voice{width:calc(100% - 28px);max-width:792px}
