@@ -43,23 +43,48 @@ How to reply:
   }];
 
   const css = `
-  .ask img{width:28px;height:28px;object-fit:contain;display:block;filter:drop-shadow(0 0 8px rgba(217,168,95,.45))}
-  .sva{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100svh - 32px));display:flex;flex-direction:column;background:#0f0d0b;border:1px solid rgba(217,168,95,.28);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4);font:400 15px/1.5 Inter,system-ui,sans-serif;color:#efe6d6;opacity:0;transform:translateY(14px) scale(.98);transform-origin:bottom right;pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+  .sva{--sva-b:16px;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(var(--sva-b),env(safe-area-inset-bottom,0px));z-index:60;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100svh - var(--sva-b) - 16px));display:flex;flex-direction:column;background:#0f0d0b;border:1px solid rgba(217,168,95,.28);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4);font:400 15px/1.5 Inter,system-ui,sans-serif;color:#efe6d6;opacity:0;transform:translateY(14px) scale(.98);transform-origin:bottom right;pointer-events:none;transition:opacity .28s ease,transform .28s ease}
   .sva.on{opacity:1;transform:none;pointer-events:auto}
   .sva *{box-sizing:border-box}
   .sva-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid rgba(217,168,95,.14)}
   .sva-hd img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(217,168,95,.5))}
   .sva-hd b{display:block;font:600 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#f6ead4}
   .sva-hd small{display:block;font-size:12px;color:#9d907b}
-  .sva-hd .sva-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(217,168,95,.25);background:transparent;color:#e9d6b4;font:400 20px/1 system-ui;cursor:pointer}
+  .sva-hd .sva-btns{margin-left:auto;display:flex;gap:6px}
+  .sva-hd .sva-btns button{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(217,168,95,.25);background:transparent;color:#e9d6b4;font:400 19px/1 system-ui;cursor:pointer;transition:border-color .2s,background .2s}
+  .sva-hd .sva-btns button:hover{border-color:#d9a85f;background:rgba(217,168,95,.08)}
+  .sva-hd .sva-btns svg{width:15px;height:15px}
+  .sva-hd .sva-t{min-width:0}
+  .sva-hd small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* full screen */
+  .sva.full{inset:0 !important;width:auto;height:auto;border-radius:0;border:0;transform-origin:center}
+  .sva.full .sva-hd,.sva.full .sva-voice,.sva.full .sva-vnote,.sva.full .sva-log,.sva.full .sva-chips,.sva.full .sva-in{width:100%;max-width:820px;margin-left:auto;margin-right:auto}
+  .sva.full .sva-hd{border-bottom:0;padding-top:max(14px,env(safe-area-inset-top,0px))}
+  .sva.full .sva-voice{width:calc(100% - 28px);max-width:792px}
+  .sva.full .sva-in{padding-bottom:calc(16px + var(--sva-b))}
+  .sva.full .sva-m{font-size:16px}
+  /* small floating window you can drag anywhere */
+  .sva.mini{width:min(300px,calc(100vw - 24px));height:min(430px,calc(100svh - 24px));right:auto;bottom:auto;border-radius:18px}
+  .sva.mini .sva-hd{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:10px 10px 9px 12px}
+  .sva.mini.drag .sva-hd{cursor:grabbing}
+  .sva.mini.drag{transition:none}
+  .sva.mini .sva-hd small,.sva.mini .sva-vnote{display:none}
+  .sva.mini .sva-hd img{width:24px;height:24px}
+  .sva.mini .sva-voice{min-height:38px;margin:8px 10px 2px;font-size:13px}
+  .sva.mini .sva-m{font-size:13.5px;padding:7px 11px}
+  .sva.mini .sva-chips{display:none}
+  .sva.mini .sva-in{padding:8px 8px 10px}
+  .sva.mini .sva-in textarea,.sva.mini .sva-in button{height:40px}.sva.mini .sva-in button{width:40px}
+  .sva .grip{display:none;width:16px;height:16px;color:#8f846f}
+  .sva.mini .grip{display:block}
   .sva-voice{margin:12px 14px 4px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:999px;border:1px solid rgba(217,168,95,.45);background:linear-gradient(180deg,rgba(217,168,95,.16),rgba(217,168,95,.06));color:#f3dfb8;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
   .sva-voice:hover{border-color:#d9a85f}
   .sva-voice svg{width:17px;height:17px}
   .sva-voice.live{background:rgba(190,70,55,.18);border-color:rgba(230,110,90,.6);color:#ffd9cf}
   .sva-voice .sva-pulse{width:8px;height:8px;border-radius:50%;background:#ff8a70;box-shadow:0 0 0 0 rgba(255,138,112,.6);animation:sva-p 1.4s infinite}
   @keyframes sva-p{70%{box-shadow:0 0 0 9px rgba(255,138,112,0)}100%{box-shadow:0 0 0 0 rgba(255,138,112,0)}}
-  .sva-vnote{margin:0 16px;font-size:11.5px;color:#8f846f;text-align:center}
-  .sva-log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain;scrollbar-width:none}
+  .sva-vnote{flex:none;margin:2px 16px 0;font-size:11.5px;line-height:1.4;color:#8f846f;text-align:center}
+  .sva-log{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 12px;-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px);display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain;scrollbar-width:none}
   .sva-log::-webkit-scrollbar{display:none}
   .sva-m{max-width:86%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
   .sva-m.b{align-self:flex-start;background:#1b1814;border:1px solid rgba(217,168,95,.12);border-bottom-left-radius:5px}
@@ -82,7 +107,7 @@ How to reply:
   .sva-f input,.sva-f textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(217,168,95,.2);background:#100e0b;color:#f1e7d6;font:400 16px Inter,system-ui,sans-serif;outline:none}
   .sva-f button{min-height:44px;border-radius:999px;border:0;background:#d9a85f;color:#1a1209;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
   body.sva-open .ask{opacity:0;pointer-events:none}
-  @media (max-width:600px){.sva{right:0;left:0;bottom:0;width:100%;height:min(86svh,640px);border-radius:20px 20px 0 0;border-bottom:0}}
+  @media (max-width:600px){.sva:not(.full):not(.mini){right:0;left:0;bottom:var(--sheet-b,0px);width:100%;height:min(calc(86svh - var(--sheet-b,0px)),640px);border-radius:20px 20px 0 0;border-bottom:0}}
   @media (prefers-reduced-motion:reduce){.sva{transition:none}.sva-voice .sva-pulse,.sva-dots i{animation:none}}`;
 
   let box, log, ta, sendBtn, chips, voiceBtn, vnote;
@@ -98,9 +123,9 @@ How to reply:
   function build() {
     const st = document.createElement('style'); st.textContent = css; document.head.append(st);
     box = $(`<section class="sva" role="dialog" aria-label="Ask SEVORA" aria-hidden="true">
-      <div class="sva-hd"><img src="${ROOT}media/brand/sevora-mark-128.png" alt=""><div><b>Ask SEVORA</b><small>AI concierge · a person follows up within a day</small></div><button class="sva-x" type="button" aria-label="Close">×</button></div>
+      <div class="sva-hd"><img src="${ROOT}media/brand/sevora-mark-128.png" alt=""><div class="sva-t"><b>Ask SEVORA</b><small>AI concierge · a person follows up within a day</small></div><div class="sva-btns"><svg class="grip" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="4" r="1.3"/><circle cx="11" cy="4" r="1.3"/><circle cx="5" cy="8" r="1.3"/><circle cx="11" cy="8" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="11" cy="12" r="1.3"/></svg><button class="sva-mode-mini" type="button" aria-label="Small floating window" title="Small window you can drag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/></svg></button><button class="sva-mode-full" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button><button class="sva-x" type="button" aria-label="Close" title="Close">×</button></div></div>
       <button class="sva-voice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Talk to SEVORA</span></button>
-      <p class="sva-vnote">Voice books a free 30-minute call with Kartik, straight into his calendar.</p>
+      <p class="sva-vnote">Books a free 30-min call with Kartik, live.</p>
       <div class="sva-log" aria-live="polite"></div>
       <div class="sva-chips"><button type="button">What can AI do for my business?</button><button type="button">Show me your demos</button><button type="button">I need a website</button></div>
       <form class="sva-in"><textarea rows="1" placeholder="Type your question…" aria-label="Message"></textarea><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
@@ -109,6 +134,10 @@ How to reply:
     log = box.querySelector('.sva-log'); ta = box.querySelector('textarea'); sendBtn = box.querySelector('.sva-in button');
     chips = box.querySelector('.sva-chips'); voiceBtn = box.querySelector('.sva-voice'); vnote = box.querySelector('.sva-vnote');
     box.querySelector('.sva-x').addEventListener('click', close);
+    box.querySelector('.sva-mode-full').addEventListener('click', () => setMode(mode === 'full' ? 'dock' : 'full'));
+    box.querySelector('.sva-mode-mini').addEventListener('click', () => setMode(mode === 'mini' ? 'dock' : 'mini'));
+    dragSetup(box.querySelector('.sva-hd'));
+    addEventListener('resize', () => { if (mode === 'mini') place(pos.x, pos.y); badgeGap(); });
     box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); send(ta.value); });
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(ta.value); } });
     ta.addEventListener('input', () => { ta.style.height = '44px'; ta.style.height = Math.min(110, ta.scrollHeight) + 'px'; });
@@ -120,14 +149,62 @@ How to reply:
   function open() {
     if (!box) build();
     wake();
+    badgeGap(); setMode(mode, true);
     box.classList.add('on'); box.setAttribute('aria-hidden', 'false'); document.body.classList.add('sva-open');
     if (window.SEV_LENIS && window.SEV_LENIS.stop) window.SEV_LENIS.stop();
     if (!greeted) { greeted = true; add('b', "Hi! I'm SEVORA's AI concierge. Tell me a little about your business and I'll show you what AI could take off your plate. Or tap Talk to SEVORA to speak to me."); }
     if (matchMedia('(pointer:fine)').matches) setTimeout(() => ta.focus(), 250);
   }
   function close() {
+    document.documentElement.style.overflow = '';
     box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sva-open');
     if (window.SEV_LENIS && window.SEV_LENIS.start) window.SEV_LENIS.start();
+  }
+
+  /* ---------- window modes: docked, full screen, small draggable ---------- */
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let mode = store.get('sva-mode') || 'dock';
+  let pos = (() => { try { return JSON.parse(store.get('sva-pos')) || null; } catch (e) { return null; } })() || { x: null, y: null };
+
+  function badgeGap() {
+    // keep the button and panel clear of Netlify's free-plan badge in the bottom-right corner, if the page has one
+    const b = document.getElementById('nl-badge-frame');
+    let gap = 0;
+    if (b) { const r = b.getBoundingClientRect(); if (r.height && r.right > innerWidth - 400 && r.bottom > innerHeight - 120) gap = innerHeight - r.top + 10; }
+    document.documentElement.style.setProperty('--ask-b', Math.max(20, gap) + 'px');
+    if (box) { box.style.setProperty('--sva-b', Math.max(16, gap) + 'px'); box.style.setProperty('--sheet-b', gap + 'px'); }
+  }
+  function place(x, y) {
+    const w = box.offsetWidth || 300, h = box.offsetHeight || 430, m = 8;
+    if (x == null || y == null) { x = innerWidth - w - 24; y = innerHeight - h - 24 - (parseFloat(box.style.getPropertyValue('--sva-b')) || 16); }
+    x = Math.min(Math.max(m, x), innerWidth - w - m);
+    y = Math.min(Math.max(m, y), innerHeight - h - m);
+    pos = { x, y }; box.style.left = x + 'px'; box.style.top = y + 'px';
+  }
+  function setMode(m, quiet) {
+    mode = m; store.set('sva-mode', m);
+    box.classList.toggle('full', m === 'full'); box.classList.toggle('mini', m === 'mini');
+    if (m === 'mini') place(pos.x, pos.y); else { box.style.left = ''; box.style.top = ''; }
+    document.documentElement.style.overflow = m === 'full' ? 'hidden' : '';
+    const fb = box.querySelector('.sva-mode-full'), mb = box.querySelector('.sva-mode-mini');
+    fb.setAttribute('aria-label', m === 'full' ? 'Exit full screen' : 'Full screen'); fb.title = fb.getAttribute('aria-label');
+    fb.innerHTML = m === 'full'
+      ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4"/></svg>'
+      : '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>';
+    mb.title = m === 'mini' ? 'Back to normal size' : 'Small window you can drag';
+    if (!quiet && log) log.scrollTop = log.scrollHeight;
+  }
+  function dragSetup(handle) {
+    let sx = 0, sy = 0, ox = 0, oy = 0, on = false;
+    handle.addEventListener('pointerdown', e => {
+      if (mode !== 'mini' || e.target.closest('button')) return;
+      on = true; sx = e.clientX; sy = e.clientY; ox = pos.x; oy = pos.y;
+      box.classList.add('drag'); handle.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    handle.addEventListener('pointermove', e => { if (on) place(ox + e.clientX - sx, oy + e.clientY - sy); });
+    const end = () => { if (!on) return; on = false; box.classList.remove('drag'); store.set('sva-pos', JSON.stringify(pos)); };
+    handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+    handle.addEventListener('dblclick', e => { if (mode === 'mini' && !e.target.closest('button')) setMode('dock'); });
   }
 
   /* ---------- chat ---------- */
@@ -218,6 +295,11 @@ How to reply:
 
   /* ---------- wire the floating button ---------- */
   function wire() {
+    // button styles load with the page (the panel's styles load on first open)
+    const bs = document.createElement('style');
+    bs.textContent = '.ask{bottom:max(var(--ask-b,20px),env(safe-area-inset-bottom,0px)) !important;transition:bottom .3s ease,opacity .25s,transform .3s,border-color .3s}.ask img{width:28px;height:28px;object-fit:contain;display:block;filter:drop-shadow(0 0 8px rgba(217,168,95,.45))}';
+    document.head.append(bs);
+    badgeGap();
     // the page-transition script also listens for link clicks, so catch this one first (window, capture phase)
     window.addEventListener('click', e => {
       const a = e.target && e.target.closest && e.target.closest('a.ask');
@@ -229,5 +311,8 @@ How to reply:
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+  // the badge is added by Netlify a moment after load: watch for it
+  try { new MutationObserver(() => badgeGap()).observe(document.body, { childList: true }); } catch (e) {}
+  addEventListener('resize', badgeGap); addEventListener('load', badgeGap); setTimeout(badgeGap, 1500); setTimeout(badgeGap, 4000);
   window.SEV_ASK = { open, close };
 })();
