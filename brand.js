@@ -49,9 +49,13 @@
   .sv-story .dots i.on{background:#e9bf7c}
   .sv-story .hint{margin-top:10px;font:400 12px Inter,system-ui,sans-serif;letter-spacing:.12em;color:#8d7f69;text-transform:uppercase}
   [data-sv-mark]{cursor:pointer}
-  @keyframes sv-breathe{0%,100%{filter:drop-shadow(0 0 3px rgba(217,168,95,.25)) brightness(1)}50%{filter:drop-shadow(0 0 5px rgba(247,205,130,.9)) drop-shadow(0 0 14px rgba(233,170,80,.6)) brightness(1.3) saturate(1.15)}}
-  html body img.sv-breathe{animation:sv-breathe 3.6s ease-in-out infinite !important}
-  @media (prefers-reduced-motion:reduce){html body img.sv-breathe{animation:none !important;filter:drop-shadow(0 0 12px rgba(255,205,120,.8)) brightness(1.2)}}
+  @keyframes sv-halo{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.85)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+  html body .sv-breathe{position:relative}
+  html body .sv-breathe img{position:relative;z-index:1}
+  html body .sv-breathe::before{content:'';position:absolute;left:15px;top:50%;width:64px;height:64px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;
+    background:radial-gradient(circle,rgba(240,190,110,.42) 0%,rgba(233,175,90,.2) 38%,rgba(217,168,95,.07) 58%,rgba(217,168,95,0) 72%);
+    transform:translate(-50%,-50%);animation:sv-halo 5.5s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){html body .sv-breathe::before{animation:none;opacity:.7}}
   @media (prefers-reduced-motion:reduce){.sv-story,.sv-story *{transition:none!important}}`;
 
   let box = null, step = 0, timer = 0, lastFocus = null;
@@ -95,7 +99,7 @@
   function seen() { try { return localStorage.getItem(SEEN) === '1'; } catch (e) { return false; } }
   function markSeen() {
     try { localStorage.setItem(SEEN, '1'); } catch (e) {}
-    document.querySelectorAll('img.sv-breathe').forEach(i => i.classList.remove('sv-breathe'));
+    document.querySelectorAll('.sv-breathe').forEach(i => i.classList.remove('sv-breathe'));
   }
 
   function open(e) {
@@ -131,7 +135,7 @@
   function breathe() {
     if (seen()) return;
     addCss();
-    const go = () => { if (!seen()) document.querySelectorAll('nav img[data-sv-mark], header img[data-sv-mark]').forEach(i => i.classList.add('sv-breathe')); };
+    const go = () => { if (!seen()) document.querySelectorAll('nav img[data-sv-mark], header img[data-sv-mark]').forEach(i => (i.closest('a') || i.parentElement).classList.add('sv-breathe')); };
     const film = document.getElementById('sword');
     if (!film) { setTimeout(go, 1200); return; }
     const t0 = Date.now();
