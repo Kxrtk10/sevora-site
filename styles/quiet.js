@@ -1,103 +1,103 @@
-/* QUIET. The whole page is six sentences. You scroll into each full stop: the words fly past you in depth, and the next sentence is inside the dot. */
-import { WORK, enquiry, clamp, ease, span, progress, glide } from './core.js';
+/* QUIET. The journey of one dot. It is a full stop you dive into, a door at the end of a hallway, a voice on a phone line,
+   the corner of a box, a ball on the stairs, and at last a full stop again. Six rooms, one colour each. */
+import { WORK, PRODUCTS, STEPS, BASE, enquiry, clamp, lerp, ease, span, show } from './core.js';
 export const fonts = ['500 40px "Instrument Sans"', '400 17px "Instrument Sans"'];
+export const len = [1350, 1250];
+export const tailTone = { bar: '#16211d' };
+export const tail = () => `<section class="q-talk" id="talk">${enquiry('quiet')}<div><p>Or write to <a href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a></p><p><a href="https://wa.me/919849013025" target="_blank" rel="noopener">WhatsApp +91 98490 13025</a></p></div></section>`;
 
-const w = Object.fromEntries(WORK.map(x => [x.s, x]));
-const site = (s, word) => `<a href="${w[s].href}"><img src="${w[s].img}" alt="">${word}</a>`;
-const LAYERS = [
-  { b: '#f1f3f2', i: '#16211d', t: `SEVORA helps any business work better with technology. We make <a href="#" data-to="1">websites people remember,</a> <a href="#" data-to="2">AI helpers that answer your customers,</a> and <a href="#" data-to="3">products of our own</a>` },
-  { b: '#d93a1e', i: '#ffffff', t: `Our websites feel like places. Walk through a ${site('arete', 'gym,')} a ${site('tessera', 'tower,')} a ${site('atelier', 'home,')} a ${site('kaapi', 'café,')} a ${site('aligna', 'clinic')} or a pair of ${site('halcyon', 'headphones')}` },
-  { b: '#0f463a', i: '#e8f4ee', t: `Our AI helpers work the hours you can’t. Try one that <a href="demos/voice.html">answers the phone,</a> one that <a href="demos/cafe.html">takes café orders,</a> or eight that <a href="demos/autopilot.html">run a whole day together</a>` },
-  { b: '#bcd5f0', i: '#12263e', t: `We build our own products too. <a href="demos/pitch.html">Pitch Practice</a> is ready to try. <a href="products.html">ClinicFlow, Astra and FuelFlow</a> are on the way` },
-  { b: '#f4c64e', i: '#2a1d06', t: `It’s simple to start. You tell us the problem in your own words. We suggest the smallest thing that fixes it, build it, and stay to make it better` },
-  { b: '#f1f3f2', i: '#16211d', t: `So, tell us what’s slowing you down`, last: true }
-];
+const CALL = [['me', 'Hello? Are you still open?'], ['ai', 'Always. I’m the clinic’s AI helper. What’s wrong?'], ['me', 'My tooth hurts. A lot.'], ['ai', 'The dentist can see you at 9:30. Shall I book it?']];
+const FACE = ['#d93a1e', '#0f463a', '#12263e', '#f4c64e'];
 
-/* every word becomes its own little card, so each can sit at a different depth */
-function words(p) {
-  const all = [];
-  (function walk(n) {
-    [...n.childNodes].forEach(c => {
-      if (c.nodeType === 1) { if (c.tagName !== 'IMG' && !c.classList.contains('stop')) walk(c); return; }
-      const f = document.createDocumentFragment();
-      if (/^\s/.test(c.textContent)) f.append(' ');
-      (c.textContent.match(/\S+\s*/g) || []).forEach(x => { const s = document.createElement('span'); s.className = 'w'; s.textContent = x; f.append(s); all.push(s); });
-      c.replaceWith(f);
-    });
-  })(p);
-  const last = all[all.length - 1]; last.append(p.querySelector('.stop'));       // the full stop travels with the last word
-  p.querySelectorAll('a img').forEach(im => im.nextElementSibling.prepend(im));  // and each picture with its own word
-  return all.map((el, i) => ({ el, d: el === last ? 0 : .35 + ((i * 7919) % 97) / 97 }));
-}
+/* a sentence whose words can fly apart */
+export function sentence(html) { return html.split(' ').map(w => `<span class="wd">${w} </span>`).join(''); }
 
-export function mount(root, { calm }) {
-  const N = LAYERS.length;
-  root.innerHTML = `<h1 class="sr">SEVORA, a product studio in Hyderabad</h1>
-  <section class="q" style="${calm ? '' : `height:${N * 175 - 60}vh`}"><div class="stage">${LAYERS.map((l, i) =>
-    `<div class="q-l${l.last ? ' fin' : ''}" style="--lb:${l.b};--li:${l.i};--dot:${(LAYERS[i + 1] || l).b === l.b ? l.i : (LAYERS[i + 1] || { b: l.i }).b}"><p class="q-t">${l.t}<i class="stop"></i></p>${l.s ? `<p class="q-small">${l.s}</p>` : ''}${i ? '' : '<p class="q-hint">Scroll into the full stop</p>'}</div>`).join('')}</div></section>
-  <section class="q-talk" id="talk">${enquiry('quiet')}<div><p>Or write to <a href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a></p><p><a href="https://wa.me/919849013025" target="_blank" rel="noopener">WhatsApp +91 98490 13025</a></p></div></section>`;
-  const box = root.querySelector('.q'), ls = [...root.querySelectorAll('.q-l')], txt = ls.map(l => l.querySelector('.q-t')), hint = root.querySelector('.q-hint');
-  const bar = document.querySelector('.bar'), home = document.querySelector('.home'), talkY = () => root.querySelector('#talk').getBoundingClientRect().top + scrollY - innerHeight * .45;
-  const deep = txt.map(words);
-  let dots = [], s = 0, mx = 0, my = 0, tx = 0, ty = 0;
-  const aim = e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; };
-  if (!calm) addEventListener('pointermove', aim);
-  const was = [];
-  const HOLD = .42;                                   // each sentence rests, then the zoom begins
-  const at = i => box.offsetTop + (box.offsetHeight - innerHeight) * (i / (N - 1)) + (i ? 2 : 0);
+export function scene(el, { small }) {
+  el.innerHTML = `
+  <div class="q-l"><p class="q-t">${sentence('SEVORA helps any business work better with technology. This is the story of one small')}<span class="wd last">dot<i class="stop"></i></span></p><p class="q-hint">Scroll into it</p></div>
+  <div class="hall"><div>${[0, 1, 2, 3, 4, 5, 6, 7].map(() => '<i class="jamb"></i>').join('')}<p class="q-t">Our websites feel like places. Walk in.</p>${WORK.map(w => `<a class="pic" href="${w.href}"><img src="${w.img}" alt="">${w.n}</a>`).join('')}<i class="enddoor"></i></div></div>
+  <div class="call"><canvas></canvas><p class="me">Our AI helpers answer when you can’t.</p>${CALL.map(c => `<p class="${c[0]}">${c[1]}</p>`).join('')}<a href="${BASE}demos/voice.html">Talk to it yourself</a></div>
+  <div class="box"><p class="q-t">We build our own products too.</p><div class="cube">${PRODUCTS.map((x, i) => `<a href="${x[2]}" style="background:${FACE[i]};${i === 3 ? 'color:#2a1d06' : ''}"><b>${x[0]}</b><span>${x[1]}</span></a>`).join('')}</div></div>
+  <div class="stairs"><div class="flight">${STEPS.map((x, i) => `<div class="stair" style="background:${['#2a1d06', '#6b4a08', '#a97712'][i]};color:#fff4d2"><span>${x}</span></div>`).join('')}<div class="stair fin" style="background:#f1f3f2;color:#16211d"><p class="q-t">So, tell us what’s slowing you down<i class="stop" style="visibility:hidden"></i></p></div><i class="ball"></i></div></div>`;
+  const [dive, hall, call, box, stairs] = el.children;
+  const q = (s, r = el) => r.querySelector(s), qa = (s, r = el) => [...r.querySelectorAll(s)];
+  const txt = q('.q-t', dive), hint = q('.q-hint'), wds = qa('.wd', dive).map((e, i) => ({ e, d: e.classList.contains('last') ? 0 : .35 + ((i * 7919) % 97) / 97 }));
+  const run = q('.hall>div'), jambs = qa('.jamb'), pics = qa('.pic'), door = q('.enddoor'), hallT = q('.q-t', hall);
+  const cv = q('canvas'), g = cv.getContext('2d'), lines = qa('.call p'), callA = q('.call a');
+  const cube = q('.cube'), faces = qa('.cube a'), boxT = q('.q-t', box);
+  const flight = q('.flight'), treads = qa('.stair'), ball = q('.ball'), fin = q('.fin .stop');
+  let W = 1, H = 1, dot = { x: 0, y: 0, r: 5, R: 1000, now: 0 }, P = 900, GAP = 640, first = 950, S = 300, SX, SY, dpr = 1, end = { x: 0, y: 0 };
 
-  root.addEventListener('click', e => {
-    const a = e.target.closest('[data-to]'); if (!a) return;
-    e.preventDefault(); calm ? ls[+a.dataset.to].scrollIntoView() : glide(at(+a.dataset.to));
-  });
-
-  function resize() {
-    if (calm) return;
-    ls.forEach(l => { l.style.clipPath = 'none'; l.style.display = ''; });
-    txt.forEach(t => { t.style.transform = ''; t.style.opacity = ''; });
-    was.length = 0; deep.forEach(g => g.forEach(w => { w.el.style.transform = ''; w.el.style.opacity = ''; }));
-    dots = ls.map((l, i) => {
-      const d = l.querySelector('.stop').getBoundingClientRect(), t = txt[i].getBoundingClientRect(), o = l.getBoundingClientRect();
-      const x = d.left + d.width / 2 - o.left, y = d.top + d.height / 2 - o.top, r = d.width / 2;
-      deep[i].forEach(w => { const c = w.el.getBoundingClientRect(); w.x = c.left + c.width / 2 - o.left - x; w.y = c.top + c.height / 2 - o.top - y; });
-      txt[i].style.transformOrigin = `${x - (t.left - o.left)}px ${y - (t.top - o.top)}px`;
-      return { x, y, r, R: Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4 };
-    });
+  function resize(w, h) {
+    W = w; H = h; const all = [dive, stairs]; all.forEach(x => { x.style.display = ''; });
+    dive.style.clipPath = ''; txt.style.transform = ''; flight.style.transform = ''; wds.forEach(o => { o.e.style.cssText = ''; });
+    const o = el.getBoundingClientRect(), d = q('.stop', dive).getBoundingClientRect(), t = txt.getBoundingClientRect();
+    const x = d.left + d.width / 2 - o.left, y = d.top + d.height / 2 - o.top;
+    dot = { x, y, r: d.width / 2, R: Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 4, now: 0 };
+    txt.style.transformOrigin = `${x - (t.left - o.left)}px ${y - (t.top - o.top)}px`;
+    wds.forEach(o2 => { const c = o2.e.getBoundingClientRect(); o2.x = c.left + c.width / 2 - o.left - x; o2.y = c.top + c.height / 2 - o.top - y; });
+    P = small ? 620 : 900; hall.style.perspective = P + 'px'; const pw = Math.min(W * (small ? .72 : .5), H * .85); pics.forEach(p => { p.style.width = pw + 'px'; p.style.margin = `${-pw * .34}px 0 0 ${-pw / 2}px`; });
+    dpr = Math.min(devicePixelRatio, 2); cv.width = W * dpr; cv.height = H * dpr;
+    S = Math.min(W * .72, H * .5); cube.style.setProperty('--s', S + 'px');
+    SX = small ? W * .8 : W * .52; SY = H * .42;
+    treads.forEach((s, i) => { s.style.cssText += `;left:${W * .1 + i * SX}px;top:${H * .48 + i * SY}px;width:${W * 4}px;height:${H * 3}px;--sw:${SX * (small ? 1 : .92)}px`; });
+    const F = treads[3]; F.style.left = '0px'; F.style.width = W * 9 + 'px'; F.style.padding = `0 0 0 ${3 * SX + (small ? 22 : W * .09)}px`; q('.q-t', F).style.cssText = `position:absolute;top:${H * .62}px;width:${W * (small ? .88 : .82)}px`;
+    const fo = flight.getBoundingClientRect(), fd = fin.getBoundingClientRect(); end = { x: fd.left + fd.width / 2 - fo.left, y: fd.bottom - fo.top, d: fd.width };
   }
-  // at rest every word sits exactly in its line; as you dive, near words rush past faster than far ones
-  function burst(i, rush) {
-    if (was[i] === rush) return; was[i] = rush;
-    deep[i].forEach(w => {
-      if (!w.d) return;
-      const f = 1 / (1 - Math.min(.9, rush * w.d * .82));
-      w.el.style.transform = rush ? `translate(${w.x * (f - 1)}px,${w.y * (f - 1)}px) scale(${f})` : '';
-      w.el.style.opacity = rush ? clamp(1.7 - rush * (1 + w.d)) : '';
-    });
+
+  const A = [0, .12, .37, .57, .74, 1];               // where each room begins
+  function set(p, t, dt, _, opt = {}) {
+    let tone = '#16211d';
+    // 1. the dive
+    if (show(dive, p < A[1])) {
+      const z = ease(span(p, A[1] * .3, A[1])), grow = Math.pow(dot.R / dot.r, z), rush = Math.min(1, z * 2.6); dot.now = z ? dot.r * grow : 0;
+      txt.style.transform = `scale(${Math.min(grow, 14)})`; txt.style.opacity = clamp(1.25 - grow / 11); hint.style.opacity = 1 - span(p, 0, .02);
+      wds.forEach(w => { if (!w.d) return; const f = 1 / (1 - Math.min(.9, rush * w.d * .82)); w.e.style.transform = rush ? `translate(${w.x * (f - 1)}px,${w.y * (f - 1)}px) scale(${f})` : ''; w.e.style.opacity = rush ? clamp(1.7 - rush * (1 + w.d)) : ''; });
+    } else dot.now = dot.R;
+    // 2. the hallway
+    if (show(hall, !opt.solo && p > A[1] * .3 && p < A[2])) {
+      hall.style.clipPath = p < A[1] ? `circle(${dot.now}px at ${dot.x}px ${dot.y}px)` : 'none'; hall.style.zIndex = 1;
+      const u = span(p, A[1] * .82, A[2]), L = first + 6 * GAP + 300, cam = Math.pow(u, 1.12) * L - (1 - span(p, A[1] * .3, A[1])) * 900;
+      run.style.transform = `rotateZ(${Math.sin(u * 9) * 1.6}deg) translateX(${Math.sin(u * 7) * W * .035}px)`;
+      const put = (e, x, z, r) => { const d = cam + z; if (show(e, d < P * .93)) { e.style.transform = `translate3d(${x}px,0,${d}px) rotateY(${r}deg)`; e.style.opacity = Math.min(span(d, -3000, -2100), 1 - span(d, P * .7, P * .93)); } };
+      jambs.forEach((j, i) => put(j, 0, -i * GAP - 100, 0));
+      pics.forEach((x, i) => { const k = i % 2 ? 1 : -1, near = span(cam - first - i * GAP, -900, 60); put(x, k * W * (small ? .2 : .3), -first - i * GAP, -k * lerp(66, small ? 24 : 34, near)); });
+      put(hallT, 0, 0, 0); hallT.style.opacity = 1 - span(cam, 60, 520);
+      if (show(door, cam - L > -3000)) { door.style.transform = `translateZ(${Math.min(0, cam - L)}px)`; door.style.opacity = 1; }
+      if (p > A[1] * .7) tone = '#fff'; if (u > .985) tone = '#e8f4ee';
+    }
+    // 3. the call: the dot becomes a voice
+    if (show(call, p >= A[2] && p < A[3])) {
+      const u = span(p, A[2], A[3]), n = u < .16 ? -1 : Math.min(3, Math.floor((u - .16) / .175)), v = span(u, .16 + n * .175, .16 + (n + 1) * .175);
+      lines.forEach((l, i) => { const at = .16 + (i - 1) * .175, a = i ? span(u, at, at + .04) : 1, b = i === 4 ? span(u, .86, .9) : span(u, i ? at + .30 : .15, i ? at + .33 : .19); l.style.opacity = Math.min(a, 1 - b); l.style.transform = `translateY(${(1 - ease(a)) * 40 - b * 30}px)`; });
+      callA.style.opacity = Math.min(span(u, .68, .72), 1 - span(u, .86, .9)); callA.style.pointerEvents = u > .7 && u < .88 ? '' : 'none';
+      const open = ease(span(u, .88, 1)), mid = H * .5, who = n < 0 ? .5 : n % 2 ? .72 : .28, loud = n < 0 ? .18 : Math.sin(v * Math.PI) * .9 + .12;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      const y = x => { const f = x / W; return mid + Math.sin(f * 26 - t * 9) * Math.sin(f * 61 + t * 13) * H * .17 * loud * Math.exp(-Math.pow((f - who) * 3.4, 2)) * (1 - open) + Math.sin(f * 7 + t * 1.6) * 5 * (1 - open); };
+      g.beginPath(); for (let x = 0; x <= W; x += 3) g[x ? 'lineTo' : 'moveTo'](x, y(x)); g.lineWidth = lerp(small ? 4 : 6, H * 1.1, open * open); g.strokeStyle = open > .02 ? '#bcd5f0' : '#e8f4ee'; g.lineJoin = 'round'; g.stroke();
+      if (open < .3) { const x = W * clamp(u * 1.12); g.beginPath(); g.arc(x, y(x), small ? 11 : 17, 0, 7); g.fillStyle = '#ff5a3c'; g.fill(); }
+      tone = '#e8f4ee'; if (open > .93) tone = '#12263e';
+    }
+    // 4. the box of products
+    if (show(box, p >= A[3] && p < A[4])) {
+      const u = span(p, A[3], A[4]), k = Math.min(2.999, span(u, .1, .82) * 3), i = Math.floor(k), rot = (i + ease(span(k - i, .4, 1))) * 90, go = ease(span(u, .85, 1)), inn = ease(span(u, 0, .12));
+      cube.style.transform = `translateY(${(1 - inn) * H * .9 - go * H * .1}px) translateZ(${-S / 2 + go * 1100}px) rotateX(${(1 - go) * (-14 + Math.sin(k * 3.1) * 7)}deg) rotateY(${-rot - (1 - inn) * 160}deg) scale(${1 + go * 1.6})`;
+      faces.forEach((f, n) => { f.style.transform = `rotateY(${n * 90}deg) translateZ(${S / 2}px)`; f.style.pointerEvents = Math.round(rot / 90) === n ? '' : 'none'; if (n === 3) [...f.children].forEach(c => { c.style.opacity = 1 - span(go, 0, .3); }); });
+      boxT.style.opacity = Math.min(inn, 1 - go * 2); box.style.background = go > .75 ? '#f4c64e' : '#bcd5f0'; tone = '#12263e';
+    }
+    // 5 and 6. the stairs, and home
+    if (show(stairs, p >= A[4])) {
+      const u = span(p, A[4], .985), L = [[W * .1 + SX * .42, H * .48], [W * .1 + SX * 1.42, H * .48 + SY], [W * .1 + SX * 2.42, H * .48 + SY * 2], [end.x, end.y]];
+      const k = u * 4, i = Math.min(3, Math.floor(k)), f = k - i, from = i ? L[i - 1] : [L[0][0] - SX * .5, -H * .3], to = L[i], air = span(f, i ? .46 : 0, 1);
+      const x = lerp(from[0], to[0], air), y = i ? lerp(from[1], to[1], air * air) - Math.sin(air * Math.PI) * H * .26 : lerp(from[1], to[1], air * air);
+      const hit = i && f < .34 ? Math.sin(Math.min(1, f / .2) * Math.PI) * .38 : 0, base = small ? 58 : 84, d = i === 3 ? lerp(base, end.d, ease(span(air, .3, 1))) : base;
+      const cam = i ? i - 1 + ease(span(f, .46, 1)) : 0, cx = cam < 2 ? cam * SX : lerp(2 * SX, 3 * SX, cam - 2), cy = cam < 2 ? cam * SY : lerp(2 * SY, H * .48 + 3 * SY + H * .06, cam - 2);
+      flight.style.transform = `translate(${-cx}px,${-cy}px)`;
+      ball.style.setProperty('--d', d + 'px'); ball.style.transform = `translate(${x}px,${y}px) scale(${1 + hit * .6},${1 - hit})`;
+      treads.forEach((s, n) => { if (n < 3) s.firstElementChild.style.opacity = span(k, n + .72, n + .98); });
+      tone = cam > 2.6 ? '#16211d' : '#2a1d06';
+    }
+    return { bar: tone };
   }
-  function frame() {
-    if (calm || !dots.length) return;
-    const goal = progress(box) * (N - 1);
-    s += (goal - s) * .16; if (Math.abs(goal - s) < .0004) s = goal;
-    const k = Math.min(N - 2, Math.floor(s)), z = ease(span(s - k, HOLD, 1)), d = dots[k];
-    const grow = Math.pow(d.R / d.r, z);             // steady zoom: every instant multiplies the size
-    ls.forEach((l, i) => { l.style.display = i === k || i === k + 1 ? '' : 'none'; });
-    ls[k].style.clipPath = 'none';
-    mx += (tx - mx) * .07; my += (ty - my) * .07;
-    const tilt = `perspective(1100px) rotateY(${mx * 9}deg) rotateX(${-my * 7}deg)`;
-    // the last word grows with its full stop; every other word rushes past at its own speed
-    txt[k].style.transform = `${z ? `scale(${Math.min(grow, 14)})` : tilt}`;
-    const rush = Math.min(1, z * 2.6);
-    burst(k, rush); burst(k + 1, 0);
-    txt[k].style.opacity = clamp(1.25 - grow / 11);
-    const n = ls[k + 1];
-    n.style.clipPath = z >= 1 ? 'none' : `circle(${z ? d.r * grow : 0}px at ${d.x}px ${d.y}px)`;
-    n.style.pointerEvents = z > .9 ? '' : 'none';
-    txt[k + 1].style.opacity = z < 1 ? span(z, .55, .85) : 1; txt[k + 1].style.transform = z < 1 ? `perspective(1100px) translateZ(${-900 * (1 - ease(span(z, .45, 1)))}px)` : tilt;
-    const sm = ls[k].querySelector('.q-small'); if (sm) sm.style.opacity = 1 - span(z, 0, .15);
-    home.style.opacity = z > .06 && z < .8 ? 0 : 1;          // big letters pass under the bar: let them
-    hint.style.opacity = s > .08 ? 0 : 1;
-    const y = 36, homeIn = z && Math.hypot(d.x - 40, d.y - y) < d.r * grow;
-    bar.style.setProperty('--bar', LAYERS[homeIn || z >= 1 ? k + 1 : k].i);
-  }
-  return { frame, resize, talk: () => glide(talkY()), destroy: () => { removeEventListener('pointermove', aim); bar.style.removeProperty('--bar'); home.style.opacity = ''; } };
+  return { set, resize, dot: () => dot };
 }

@@ -1,43 +1,40 @@
-/* LOUD. A hand-painted Indian truck drives through the page, turns round, throws its doors open and delivers the work. It honks. */
-import { WORK, enquiry, clamp, lerp, ease, span, progress, glide, visit } from './core.js';
+/* LOUD. A hand-painted Indian truck with a job to do: arrive, smash through boring websites, unload, work the night shift, do a front flip, and drive straight at you. */
+import { WORK, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
 export const fonts = ['400 80px "Modak"', '650 20px "Anek Latin"'];
 export const needs3D = true;
+export const len = [1450, 1350];
+export const tailTone = { bar: '#1a1160', ctabg: '#1a1160', ctaink: '#fff' };
 
-const C = { ink: '#1a1160', pink: '#ff3f8e', sun: '#ffc21a', leaf: '#19c37d', sky: '#37b6ff', white: '#ffffff', red: '#ff5a2b' };
+const C = { ink: '#1a1160', pink: '#ff3f8e', sun: '#ffc21a', leaf: '#19c37d', sky: '#37b6ff', white: '#ffffff', red: '#ff5a2b', day: '#a9dbf5', night: '#1f1579' };
 const CHAPS = [
-  { w: 'SEVORA', wc: C.pink, a: -1, b: .15, t: 'We make websites and AI helpers for any business that’s tired of being boring.', btn: '<button type="button" class="lbtn" data-honk>Honk</button>' },
-  { w: '2014?', wc: C.sun, a: .16, b: .32, t: 'If your website looks like everyone else’s, people scroll past it. We make the kind they screenshot.', btn: '<a class="lbtn" href="websites.html">How we do it</a>' },
-  { w: 'FRESH', wc: C.white, a: .36, b: .69, t: '', id: 'pick3', btn: '<a class="lbtn" id="openit" href="work.html">Open it</a>' },
-  { w: '2 AM', wc: C.sky, cc: '#fff', a: .74, b: .87, t: 'A customer calls. Our AI helper answers. You stay asleep.', btn: '<a class="lbtn" href="demos/voice.html">Hear the call</a>' },
-  { w: 'EASY!', wc: C.sun, a: .905, b: 2, t: 'Tell us the problem. We build the fix. Then we stay and make it better.', btn: '<a class="lbtn" href="#talk" data-talk>Tell us</a>' }
+  { w: 'SEVORA', wc: C.pink, a: -1, b: .11, t: 'We make websites and AI helpers for any business that’s tired of being boring.', btn: '<button type="button" class="lbtn" data-honk>Honk</button>' },
+  { w: 'BORING', wc: C.white, a: .15, b: .305, t: 'Most websites look the same. People scroll right past them. So we don’t make those.', btn: `<a class="lbtn" href="${BASE}websites.html">How we do it</a>` },
+  { w: 'FRESH', wc: C.white, a: .345, b: .53, t: '', id: 1, btn: `<a class="lbtn openit" href="${BASE}work.html">Open it</a>` },
+  { w: '2 AM', wc: C.sky, cc: '#fff', a: .575, b: .715, t: 'A customer calls. Our AI helper answers. You stay asleep.', btn: `<a class="lbtn" href="${BASE}demos/voice.html">Hear the call</a>` },
+  { w: 'EASY!', wc: C.pink, a: .755, b: .895, t: 'Tell us the problem. We build the fix. Then we stay and make it better.', btn: '' },
+  { w: 'BEEP!', wc: C.sun, a: .925, b: .985, t: 'That’s us, coming your way.', btn: '' }
 ];
 const STICKERS = [
   ['round', C.sun, '11<small>AI demos to try</small>', 4, 6, -8], ['', C.leaf, 'HORN OK<br>PLEASE', 26, 2, 5], ['', C.sky, 'No<br>templates', 53, 8, -6],
   ['hex', '', '<img src="media/brand/sevora-icon-512.png" alt="SEVORA" width="132" height="132" style="border-radius:28px" loading="lazy">', 77, 3, 9],
-  ['', C.white, 'ClinicFlow<small>for clinics, in the making</small>', 6, 46, 6], ['', C.sun, 'Astra<small>for students, in the making</small>', 36, 40, -4], ['', C.red, 'FuelFlow<small>for food and mood, in the making</small>', 58, 50, 4],
+  ['', C.white, 'ClinicFlow<small>for clinics, on the way</small>', 6, 46, 6], ['', C.sun, 'Astra<small>for students, on the way</small>', 36, 40, -4], ['', C.red, 'FuelFlow<small>for food and mood, on the way</small>', 58, 50, 4],
   ['round', C.leaf, 'Made in<br>Hyderabad', 78, 58, -10], ['', C.sky, 'Runs on<br>chai', 24, 74, -7]
 ];
 
 const SPOTS = [[2, 0], [44, 3], [50, 17], [8, 27], [40, 34], [2, 52], [46, 55], [4, 74], [58, 80]];   // where the stickers sit on a phone
 
-export function mount(root, { THREE, calm, small }) {
-  root.innerHTML = `<h1 class="sr">SEVORA, a product studio in Hyderabad</h1><section class="lo"><div class="stage">
-    ${CHAPS.map(c => `<div class="word" aria-hidden="true" style="--wc:${c.wc};--n:${c.w.length}">${c.w}</div>`).join('')}
-    <canvas></canvas>
-    <div class="chat" aria-label="Example of a call">${['Hi, my tooth is killing me. Are you open?', 'I’m the clinic’s assistant, I’m always up. Is there any swelling or fever?', 'No, just pain.', 'The dentist can see you at 9:30. Shall I book it?'].map(x => `<p>${x}</p>`).join('')}</div>
-    ${CHAPS.map(c => `<div class="cap" ${c.cc ? `style="--cc:${c.cc}"` : ''}><p ${c.id ? `id="${c.id}"` : ''}>${c.t || 'Six sites, six moods. All open to walk through.'}</p>${c.btn}</div>`).join('')}
-  </div></section>
-  <section class="wall"><h2>Peel one.<br>Throw it.</h2><div class="board">${STICKERS.map(([k, bg, t, x, y, r], i) => { if (small) [x, y] = SPOTS[i]; return `<div class="stk ${k}" data-r="${r}" style="left:${x}%;top:${y}%;${bg ? `background:${bg}` : ''}">${t.includes('<img') ? t : `<div>${t}</div>`}</div>`; }).join('')}</div>
-    <div class="lform" id="talk"><div><h3>Your turn</h3><p>Tell us what you need, in your own words. A person replies within one working day.</p><p><a href="https://wa.me/919849013025?text=Honk%20honk.%20I%20saw%20the%20Loud%20SEVORA%20site." target="_blank" rel="noopener">Or honk at us on WhatsApp</a></p></div>${enquiry('loud', 'Send it')}</div></section>`;
+export function tail({ small }) { return `<section class="wall"><h2>Peel one.<br>Throw it.</h2><div class="board">${STICKERS.map(([k, bg, t, x, y, r], i) => { if (small) [x, y] = SPOTS[i]; return `<div class="stk ${k}" data-r="${r}" style="left:${x}%;top:${y}%;${bg ? `background:${bg}` : ''}">${t.includes('<img') ? t : `<div>${t}</div>`}</div>`; }).join('')}</div>
+    <div class="lform" id="talk"><div><h3>Your turn</h3><p>Tell us what you need, in your own words. A person replies within one working day.</p><p><a href="https://wa.me/919849013025?text=Honk%20honk.%20I%20saw%20the%20Loud%20SEVORA%20site." target="_blank" rel="noopener">Or honk at us on WhatsApp</a></p></div>${enquiry('loud', 'Send it')}</div></section>`; }
+export const wire = root => stickers(root);
 
-  const sec = root.querySelector('.lo'), stage = root.querySelector('.stage'), cv = root.querySelector('canvas');
-  const words = [...root.querySelectorAll('.word')], caps = [...root.querySelectorAll('.cap')], msgs = [...root.querySelectorAll('.chat p')];
-  const pickT = root.querySelector('#pick3'), openit = root.querySelector('#openit');
-  const talk = () => glide(root.querySelector('#talk').getBoundingClientRect().top + scrollY - 90);
-  const undo = stickers(root);
+export function scene(el, { THREE, small }) {
+  el.innerHTML = `<div class="lsky"></div>${CHAPS.map(c => `<div class="word" aria-hidden="true" style="--wc:${c.wc};--n:${c.w.length}">${c.w}</div>`).join('')}<canvas class="lcv"></canvas>
+    <div class="chat" aria-label="Example of a call">${['Hi, my tooth is killing me. Are you open?', 'I’m the clinic’s AI helper, I’m always up. Is there any swelling or fever?', 'No, just pain.', 'The dentist can see you at 9:30. Shall I book it?'].map(x => `<p>${x}</p>`).join('')}</div>
+    ${CHAPS.map(c => `<div class="cap" ${c.cc ? `style="--cc:${c.cc}"` : ''}><p ${c.id ? 'class="pick3"' : ''}>${c.t || 'Six sites, six moods. All open to walk through.'}</p>${c.btn}</div>`).join('')}`;
+  const cv = el.querySelector('.lcv'), sky = el.querySelector('.lsky'), words = [...el.querySelectorAll('.word')], caps = [...el.querySelectorAll('.cap')], msgs = [...el.querySelectorAll('.chat p')], pickT = el.querySelector('.pick3'), openit = el.querySelector('.openit');
 
   /* the horn: a five-note highway tune, made on the spot, only ever on a tap */
-  let ac, bump = 0;
+  let ac;
   function honk() {
     bump = 1;
     try {
@@ -49,8 +46,7 @@ export function mount(root, { THREE, calm, small }) {
       }));
     } catch (e) {}
   }
-  root.addEventListener('click', e => { if (e.target.closest('[data-honk]')) honk(); if (e.target.closest('[data-talk]')) { e.preventDefault(); talk(); } });
-  if (calm) return { talk, destroy: undo };
+  el.addEventListener('click', e => { if (e.target.closest('[data-honk]')) honk(); });
 
   /* ---------- paint shop: every panel is drawn here, no image files ---------- */
   const paint = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -84,7 +80,7 @@ export function mount(root, { THREE, calm, small }) {
   sc.add(new THREE.HemisphereLight('#ffffff', '#ffd9b0', 2.35)); const sun = new THREE.DirectionalLight('#ffffff', 1.5); sun.position.set(4, 9, 9); sc.add(sun);
   const lam = (o) => new THREE.MeshLambertMaterial(typeof o === 'string' ? { color: o } : { map: o });
   const inkM = new THREE.MeshBasicMaterial({ color: C.ink, side: THREE.BackSide });
-  const truck = new THREE.Group(), body = new THREE.Group(); truck.add(body); sc.add(truck);
+  const truck = new THREE.Group(), body = new THREE.Group(); truck.add(body); 
   function box(w, h, d, mats, x, y, z, parent = body, line = .07) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), Array.isArray(mats) ? mats : lam(mats)); m.position.set(x, y, z); parent.add(m);
     if (line) { const o = new THREE.Mesh(new THREE.BoxGeometry(w + line, h + line, d + line), inkM); m.add(o); } return m;
@@ -124,78 +120,93 @@ export function mount(root, { THREE, calm, small }) {
     m.add(new THREE.Mesh(new THREE.BoxGeometry(3.14, 2.04, .2), inkM)); m.userData.i = i; ring.add(m); return m;
   });
 
-  let base = 11, W = 1, H = 1, s = 0, drive = 0, vel = 0, front = -1, t0 = null, drag = 0, dragV = 0, held = null;
-  function resize() {
-    W = innerWidth; H = stage.clientHeight; const a = W / H;
-    r.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 1.75)); r.setSize(W, H, false);
-    cam.aspect = a; base = Math.max(12, 3.55 / (Math.tan(16 * Math.PI / 180) * a)); cam.updateProjectionMatrix();
-  }
+
+  /* ---------- set pieces ---------- */
+  const road = new THREE.Group(); sc.add(road);
+  // forty-eight identical, boring websites
+  const dull = paint(256, 200, (g, w, h) => { g.fillStyle = '#e4e6ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#b9bdc6'; g.fillRect(0, 0, w, 30); g.fillRect(24, 56, 208, 62); g.fillRect(24, 134, 60, 42); g.fillRect(98, 134, 60, 42); g.fillRect(172, 134, 60, 42); g.strokeStyle = '#70758a'; g.lineWidth = 10; g.strokeRect(0, 0, w, h); });
+  const NB = small ? 42 : 70, dg = new THREE.BoxGeometry(.5, .84, 1.06), dm = [lam(dull), lam(dull), ...Array(4).fill(lam('#c9ccd4'))], bricks = new THREE.InstancedMesh(dg, dm, NB); bricks.frustumCulled = false; road.add(bricks);
+  const rnd = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }, B = [...Array(NB).keys()].map(i => { const c = NB / 7; return { y: .44 + Math.floor(i / c) * .87, z: (i % c - (c - 1) / 2) * 1.09, a: rnd(i), b: rnd(i + 90), c: rnd(i + 200) }; });
+  const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), V1 = new THREE.Vector3(1, 1, 1);
+  // a night city, with Charminar in it
+  const city = new THREE.Group(); sc.add(city);
+  const win = paint(128, 256, (g, w, h) => { g.fillStyle = '#120c52'; g.fillRect(0, 0, w, h); for (let y = 0; y < 10; y++) for (let x = 0; x < 5; x++) { g.fillStyle = rnd(y * 9 + x) > .45 ? C.sun : '#2a2390'; g.fillRect(10 + x * 23, 12 + y * 24, 14, 14); } });
+  const houses = [...Array(18).keys()].map(i => { const h = 3 + rnd(i) * 5.5, m = new THREE.Mesh(new THREE.BoxGeometry(2.1 + rnd(i + 5), h, 1.6), [0, 1, 2, 3, 4, 5].map(f => f === 4 ? new THREE.MeshBasicMaterial({ map: win }) : new THREE.MeshBasicMaterial({ color: ['#2c1f96', '#39259e', '#241a80'][i % 3] }))); m.position.set(0, h / 2, -6.5 - (i % 3) * 1.5); city.add(m); return m; });
+  const char = new THREE.Group(), gold = new THREE.MeshBasicMaterial({ color: '#ffb52e' }), glow = new THREE.MeshBasicMaterial({ color: C.pink }), add = (g, m, x, y, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); char.add(o); return o; };
+  { const arch = new THREE.Shape(); arch.moveTo(-2, 0); arch.lineTo(-2, 3.4); arch.lineTo(2, 3.4); arch.lineTo(2, 0); arch.lineTo(1.05, 0); arch.lineTo(1.05, 1.3); arch.quadraticCurveTo(1.05, 2.2, 0, 2.75); arch.quadraticCurveTo(-1.05, 2.2, -1.05, 1.3); arch.lineTo(-1.05, 0);
+    add(new THREE.ExtrudeGeometry(arch, { depth: 1.4, bevelEnabled: false }), gold, 0, 0, -.7); add(new THREE.BoxGeometry(4.3, .3, 1.8), glow, 0, 3.5); add(new THREE.BoxGeometry(3.4, .8, 1.3), gold, 0, 4.05);
+    for (const x of [-2.05, 2.05]) { add(new THREE.CylinderGeometry(.27, .36, 6.3, 12), gold, x, 3.15, .3); for (const y of [3.5, 4.7, 5.8]) add(new THREE.CylinderGeometry(.44, .44, .16, 12), glow, x, y, .3); add(new THREE.SphereGeometry(.38, 14, 10), gold, x, 6.5, .3); add(new THREE.ConeGeometry(.09, .7, 8), glow, x, 7.1, .3); } }
+  char.position.z = -4.6; city.add(char);
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(1.15, 40), new THREE.MeshBasicMaterial({ color: '#fff3c4' })); moon.position.set(small ? 1.8 : 5.4, 8.2, -14); city.add(moon);
+  // the ramp and the confetti
+  const rs = new THREE.Shape(); rs.moveTo(-3.4, 0); rs.quadraticCurveTo(-.4, .15, 1.2, 1.9); rs.lineTo(1.2, 0); const ramp = new THREE.Mesh(new THREE.ExtrudeGeometry(rs, { depth: 2.6, bevelEnabled: false }), [lam(C.sun), lam(C.pink)]); ramp.geometry.translate(0, 0, -1.3); road.add(ramp);
+  const NC = small ? 90 : 170, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(.2, .3), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), NC); conf.frustumCulled = false; sc.add(conf); for (let i = 0; i < NC; i++) conf.setColorAt(i, new THREE.Color([C.pink, C.sun, C.leaf, C.red, C.white][i % 5]));
+  const flip = new THREE.Group(); sc.add(flip); flip.add(truck); // turns the truck around its own middle
+
+  let base = 11, W = 1, H = 1, drive = 0, vel = 0, front = -1, last = 0, drag = 0, dragV = 0, held = null, bump = 0;
+  function resize(w, h) { W = w; H = h; const a = W / H; r.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 1.75)); r.setSize(W, H, false); cam.aspect = a; base = Math.max(12, 3.55 / (Math.tan(16 * Math.PI / 180) * a)); cam.updateProjectionMatrix(); }
   const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-  const BG = [[0, C.sun], [.14, C.sun], [.2, C.sky], [.33, C.sky], [.4, C.leaf], [.68, C.leaf], [.74, '#1f1579'], [.87, '#1f1579'], [.92, C.pink], [1, C.pink]];
   const row = (rows, p) => { let i = 0; while (i < rows.length - 2 && p > rows[i + 1][0]) i++; const a = rows[i], b = rows[i + 1], k = ease(span(p, a[0], b[0])); return a.slice(1).map((v, n) => typeof v === 'string' ? mix(v, b[n + 1], k) : lerp(v, b[n + 1], k)); };
-  //            at   turn   x     z    closer  doors
-  const MOVE = [[0, -.42, 0, 0, 0, 0], [.13, -.32, 0, 0, 0, 0], [.21, .5, 0, 0, .06, 0], [.32, .75, 0, 0, .06, 0], [.39, Math.PI / 2, 0, -1, 0, 0], [.43, Math.PI / 2, 0, -3.2, 0, 1], [.67, Math.PI / 2, 0, -3.2, 0, 1], [.7, Math.PI / 2, 0, -1, 0, 0], [.76, Math.PI * 2 - .45, small ? 0 : -1.5, 0, 0, 0], [.86, Math.PI * 2 - .4, small ? 0 : -1.5, 0, 0, 0], [.93, Math.PI * 4 - .5, 0, 0, 0, 0], [1, Math.PI * 4 - .15, 0, 0, .04, 0]];
+  const PI = Math.PI, SKY = [[0, C.sun], [.11, C.sun], [.16, C.sky], [.3, C.sky], [.35, C.leaf], [.52, C.leaf], [.57, C.night], [.71, C.night], [.755, C.day], [.89, C.day], [.93, C.pink], [1, C.pink]];
+  //            at   turn        x                   z     doors
+  const MOVE = [[0, -.42, 0, 0, 0], [.1, -.32, 0, 0, 0], [.17, .62, small ? -.3 : -1.6, 0, 0], [.29, .5, small ? -.3 : -1, 0, 0], [.335, PI / 2, 0, -1, 0], [.37, PI / 2, 0, -3.2, 1], [.505, PI / 2, 0, -3.2, 1], [.53, PI / 2, 0, -1, 0], [.585, PI * 2 - .5, small ? 0 : -1.4, 0, 0], [.7, PI * 2 - .22, small ? 0 : -1.4, 0, 0], [.75, PI * 2, 0, 0, 0], [.89, PI * 2, 0, 0, 0], [.925, PI * 1.5 + .2, 0, -5, 0], [1, PI * 1.5, 0, 8, 0]];
+  //           at   height look  distance side
+  const CAM = [[0, 2.5, 1.62, 1, 0], [.14, 2.5, 1.62, 1, 0], [.19, 3.1, 1.7, 1.12, -1.2], [.3, 2.4, 1.7, 1.12, 1.2], [.35, 2.5, 1.62, 1, 0], [.53, 2.5, 1.62, 1, 0], [.6, 1.1, 2.4, 1.1, -1], [.71, 1.3, 2.3, 1.1, 1.5], [.76, 2.8, 2.5, 1.32, 0], [.88, 2.8, 2.5, 1.32, 0], [.93, 1.2, 1.7, 1, 0], [1, 1.2, 1.7, 1, 0]];
 
-  function frame(t, dt) {
-    if (sec.getBoundingClientRect().bottom < -40) return;     // the truck has left: stop drawing
-    if (t0 === null) t0 = t;
-    const p0 = progress(sec), ds = (p0 - s) * (1 - Math.exp(-dt * 6.5)); s += ds; vel = lerp(vel, ds * 60, .1);
-    const arrive = 1 - Math.pow(1 - clamp((t - t0) / 1.5), 3);
-    const [turn, x, z, near, open] = row(MOVE, s);
-    drive += dt * 3 * (1 - arrive) + ds * 60 + dt * .9;
-    truck.position.set(x + (arrive - 1) * 15, 0, z); truck.rotation.y = turn;
+  function set(p, t, dt, _, opt = {}) {
+    const ds = p - last; last = p; vel = lerp(vel, dt ? ds / dt : 0, .1); drive += dt * 1.1 + Math.abs(ds) * 95;
+    const enter = opt.enter ?? (t0 === null ? (t0 = t, 0) : 1 - Math.pow(1 - clamp((t - t0) / 1.5), 3));
+    const [turn, x, z, open] = row(MOVE, p), [ch, cl, cd, cx] = row(CAM, p);
     bump *= Math.pow(.02, dt);
-    body.position.y = Math.sin(t * 11) * .012 + Math.abs(Math.sin(bump * 9)) * bump * .35; body.rotation.z = Math.sin(t * 5.5) * .004 - clamp(vel, -.4, .4) * .1 + Math.sin(bump * 14) * bump * .05;
-    body.scale.set(1 + bump * .03, 1 - bump * .05, 1);
-    wheels.forEach(w => w.rotation.z = -drive * 1.6);
+    // the flip
+    const j = span(p, .775, .872), air = Math.sin(PI * j), spinA = -2 * PI * ease(span(j, .08, .92)), land = span(p, .872, .885) * (1 - span(p, .885, .9));
+    flip.position.set(x + (enter - 1) * 15, 1.7 + air * (small ? 3.1 : 2.5) + (opt.drop || 0), z); flip.rotation.set(0, 0, spinA + (j > 0 && j < .12 ? j * 2.5 : 0) + (opt.nose || 0)); truck.position.set(0, -1.7, 0); truck.rotation.y = turn;
+    body.position.y = Math.sin(t * 11) * .012 + Math.abs(Math.sin(bump * 9)) * bump * .35 - land * .22; body.rotation.z = Math.sin(t * 5.5) * .004 - clamp(vel * 2, -.05, .05) + Math.sin(bump * 14) * bump * .05; body.scale.set(1 + bump * .03 + land * .05, 1 - bump * .05 - land * .1, 1);
+    wheels.forEach(w => w.rotation.z = -drive * 1.6); shadow.material.opacity = .28 * (1 - air * .7); shadow.visible = air < .05;
     doors.forEach(d => { d.p.rotation.y = d.k * -open * 1.95; });
-    dashes.forEach((d, i) => { d.position.x = ((i * 2.4 - drive * 1.3) % 33.6 + 33.6) % 33.6 - 16.8; d.visible = s < .36 || s > .75; });
-    puffs.forEach(m => { const k = (m.userData.o + t * .55) % 1; m.position.set(-3 - k * 1.7, .6 + k * 1.1, .7); m.scale.setScalar(.25 + k * 1.25); m.material.opacity = (1 - k) * .9; m.visible = open < .02 && true; });
-    const night = span(s, .71, .76) * (1 - span(s, .87, .9)); beams.forEach(b => b.material.opacity = night * .28);
-    [bgc] = row(BG, s); stage.style.setProperty('--sky', bgc);
+    dashes.forEach((d, i) => { d.position.x = ((i * 2.4 - drive * 1.3) % 33.6 + 33.6) % 33.6 - 16.8; d.visible = !opt.sea && enter > .55 && (p < .33 || p > .56) && p < .9; });
+    puffs.forEach(m => { const k = (m.userData.o + t * .55) % 1; m.position.set(-3 - k * 1.7, .6 + k * 1.1, .7); m.scale.setScalar(.25 + k * 1.25); m.material.opacity = (1 - k) * .9; m.visible = open < .02 && p < .92 && air < .05; });
+    const night = span(p, .555, .59) * (1 - span(p, .715, .745)); beams.forEach(b => b.material.opacity = night * .28);
+    const [bg] = row(SKY, p); if (opt.sky !== 0) sky.style.background = opt.sky || bg;
 
-    // the ring
-    const out = ease(span(s, .4, .47)) * (1 - ease(span(s, .66, .7))); dragV *= .93; if (held === null) drag += dragV;
-    const spin = span(s, .46, .66) * 5 + drag, R = small ? 2.9 : 3.9; ring.visible = out > .002;
-    let best = 0, bz = -9;
-    cards.forEach((m, i) => {
-      const a = (i - spin) / 6 * Math.PI * 2, k = ease(clamp(out * 1.6 - i * .1));
-      const cx = Math.sin(a) * R, cz = Math.cos(a) * R; if (cz > bz) { bz = cz; best = i; }
-      m.position.set(cx * k, lerp(1.8, (small ? 2.25 : 2.35) + Math.sin(t * 1.4 + i) * .05, k), lerp(-2, cz * .9 + .6, k)); m.rotation.y = a * k + (1 - k) * 6; m.scale.setScalar(Math.max(.001, k * (small ? .86 : 1)));
-    });
-    if (out > .6 && best !== front) { front = best; const w = WORK[best]; pickT.textContent = `${w.n}. ${w.p}`; openit.href = w.href; openit.textContent = 'Open it'; openit.setAttribute('aria-label', 'Open ' + w.n); }
+    // smash: every block follows its own throw, so scrolling back up rebuilds the wall
+    const wallX = lerp(16, -9.5, span(p, .13, .30)), tau = Math.max(0, (3.5 - wallX) / 8.2); bricks.visible = p > .125 && p < .325; road.rotation.y = p < .5 ? turn : 0; road.position.x = p < .5 ? x : 0;
+    if (bricks.visible) { B.forEach((b, i) => { const q = Math.max(0, tau - Math.abs(b.z) * .035 - b.y * .012);
+      const px = (q ? 3.5 : wallX) + q * (3 + b.a * 9) - q * q * 10, py = b.y + q * (3 + b.b * 7.5) - q * q * 7.5, pz = b.z * (1 + q * 1.9) + (b.c - .5) * q * 5; E.set(q * (b.a - .5) * 13, q * (b.b - .5) * 11, q * b.c * 12); M4.compose(V.set(px, Math.max(py, .25), pz), Q.setFromEuler(E), V1); bricks.setMatrixAt(i, M4); }); bricks.instanceMatrix.needsUpdate = true; if (tau > 0 && tau < .16) bump = Math.max(bump, .35); }
+    // the city slides by
+    city.visible = p > .54 && p < .75; if (city.visible) { const up = ease(span(p, .545, .59)) * (1 - ease(span(p, .715, .745))); city.position.y = (up - 1) * 9; houses.forEach((h, i) => { h.position.x = ((i * 2.9 - drive * .32) % 52.2 + 52.2) % 52.2 - 26; }); char.position.x = lerp(small ? 5 : 9.5, small ? -3 : -6, span(p, .575, .72)); }
+    // ramp and confetti
+    ramp.visible = p > .745 && p < .86; ramp.position.set(lerp(15, -14, span(p, .748, .812)), 0, 0);
+    const cf = Math.min(1, span(p, .80, .90) + (opt.fall || 0) * .4); conf.visible = cf > 0 && cf < 1; if (conf.visible) { for (let i = 0; i < NC; i++) { const a = rnd(i) * 6.28, s = 2 + rnd(i + 33) * 6; E.set(t * 3 + i, i, cf * 20 * rnd(i + 7)); M4.compose(V.set(Math.cos(a) * s * Math.sqrt(cf) * 1.3, 4 + Math.sin(a) * s * .6 * Math.sqrt(cf) * 1.4 - cf * cf * 9 + rnd(i + 60) * 2, (rnd(i + 70) - .3) * 5), Q.setFromEuler(E), V1); conf.setMatrixAt(i, M4); } conf.instanceMatrix.needsUpdate = true; }
+
+    // the ring of screens
+    const out = ease(span(p, .35, .4)) * (1 - ease(span(p, .5, .528))); dragV *= .93; if (held === null) drag += dragV;
+    const spin = span(p, .385, .505) * 5 + drag, R = small ? 2.9 : 3.9; ring.visible = out > .002; let best = 0, bz = -9;
+    if (ring.visible) cards.forEach((m, i) => { const a = (i - spin) / 6 * PI * 2, k = ease(clamp(out * 1.6 - i * .1)), X = Math.sin(a) * R, Z = Math.cos(a) * R; if (Z > bz) { bz = Z; best = i; } m.position.set(X * k, lerp(1.8, (small ? 2.25 : 2.35) + Math.sin(t * 1.4 + i) * .05, k), lerp(-2, Z * .9 + .6, k)); m.rotation.y = a * k + (1 - k) * 6; m.scale.setScalar(Math.max(.001, k * (small ? .86 : 1))); });
+    if (out > .6 && best !== front) { front = best; const w = WORK[best]; pickT.textContent = `${w.n}. ${w.p}`; openit.href = w.href; openit.setAttribute('aria-label', 'Open ' + w.n); }
     cv.classList.toggle('hot', out > .8);
 
-    // big words behind, plain words in front
-    CHAPS.forEach((c, i) => {
-      const inn = i ? ease(span(s, c.a - .03, c.a + .015)) : 1, ou = ease(span(s, c.b - .015, c.b + .03)), on = inn > 0 && ou < 1;
+    CHAPS.forEach((c, i) => { const inn = i ? ease(span(p, c.a - .025, c.a + .012)) : (opt.enter === undefined ? 1 : ease(span(enter, .5, 1))), ou = ease(span(p, c.b - .012, c.b + .022)), on = inn > 0 && ou < 1 && !(opt.mute && i >= opt.mute);
       const W0 = words[i], C0 = caps[i]; W0.style.visibility = C0.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
-      const drift = (span(s, Math.max(0, c.a), c.b) - .5) * -5;
-      W0.style.transform = `translate(calc(-50% + ${drift}vw),calc(-50% + ${(1 - inn) * 90 - ou * 90}svh)) rotate(${(1 - inn) * 8 - ou * 8 - 2}deg)`;
-      C0.style.opacity = Math.min(inn, 1 - ou); C0.style.transform = `translateY(${(1 - inn) * 40}px)`;
-    });
-    msgs.forEach((m, i) => m.classList.toggle('on', s > .755 + i * .026 && s < .87));
-    const dk = night > .5 && scrollY < sec.offsetHeight - 60, B = document.querySelector('.bar').style; B.setProperty('--bar', dk ? '#fff' : C.ink); B.setProperty('--ctabg', dk ? C.sun : C.ink); B.setProperty('--ctaink', dk ? C.ink : '#fff');
+      let smash = i === 1 ? ease(span(tau, 0, .9)) : 0; // the word BORING gets knocked over too
+      W0.style.transform = `translate(calc(-50% + ${(span(p, Math.max(0, c.a), c.b) - .5) * -5 + smash * 30}vw),calc(-50% + ${(1 - inn) * 90 - ou * 90 + smash * 26}svh)) rotate(${(1 - inn) * 8 - ou * 8 - 2 + smash * 38}deg)`; W0.style.opacity = opt.fade ?? 1; C0.style.opacity = Math.min(inn, 1 - ou, opt.fade ?? 1); C0.style.transform = `translateY(${(1 - inn) * 40}px)`; });
+    msgs.forEach((m, i) => m.classList.toggle('on', p > .59 + i * .026 && p < .712));
 
-    cam.position.set(0, small ? 2.9 : 2.5, base * (1 - near)); cam.lookAt(0, small ? 1.25 : 1.62, 0);
-    r.render(sc, cam);
+    cam.position.set(cx, small ? ch + .4 : ch, base * cd); cam.lookAt(0, small ? cl - .37 : cl, 0); r.render(sc, cam);
+    const dk = night > .5; return { bar: dk ? '#fff' : C.ink, ctabg: dk ? C.sun : C.ink, ctaink: dk ? C.ink : '#fff' };
   }
-  let bgc;
+  let t0 = null;
 
   // drag the ring sideways, tap a screen to open it
   let px = 0, moved = 0;
   const down = e => { held = e.pointerId; px = e.clientX; moved = 0; };
   const move = e => { if (held === null) return; const d = (e.clientX - px) / W * -3.4; px = e.clientX; drag += d; dragV = d; moved += Math.abs(d); };
-  const up = e => {
-    if (held === null) return; held = null; if (e.type === 'pointercancel' || moved > .03) return;
-    const b = cv.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam);
-    const h = ray.intersectObjects(cards, false)[0]; if (h) visit(WORK[h.object.userData.i].href);
-  };
+  const up = e => { if (held === null) return; held = null; if (e.type === 'pointercancel' || moved > .03) return;
+    const b = cv.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam); const h = ray.intersectObjects(cards, false)[0]; if (h) visit(WORK[h.object.userData.i].href); };
   cv.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 
-  return { frame, resize, talk, destroy() {
-    undo(); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
-    document.querySelector('.bar').removeAttribute('style'); if (ac) ac.close();
+  return { set, resize, destroy() {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (ac) ac.close();
     sc.traverse(o => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); }); r.dispose(); r.forceContextLoss();
   } };
 }

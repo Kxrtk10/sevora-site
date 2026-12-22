@@ -1,7 +1,8 @@
 /* SEVORA in other styles.
    One set of facts, several completely different ways of showing them.
    This file owns: the facts, the top bar, the style picker, loading one style at a time, the single animation loop, the enquiry form.
-   Each style (quiet.js, press.js, loud.js, tide.js) exports: css, fonts, theme, mount(root, ctx) -> { frame, resize, destroy, talk }. */
+   Each style exports: fonts, needs3D, len (how long the scroll is), scene(el, ctx) and tail(ctx) (what follows the film).
+   A scene is a film with a dial: set(p, t, dt) draws the moment p, from 0 to 1. Because of that, remix.js can cut between scenes of all of them. */
 
 /* set only in the private preview copy: links then point at the live site and nothing is sent */
 export const BASE = window.SEV_PREVIEW || '';
@@ -16,12 +17,24 @@ export const WORK = [
   { s: 'halcyon', n: 'Halcyon H1',      kind: 'Consumer tech',   a: 'headphones', p: 'Headphones that take themselves apart as you scroll.' }
 ].map(w => ({ ...w, href: `${BASE}work/${w.s}/index.html`, img: `media/${w.s}.webp`, vid: `media/${w.s}.mp4` }));
 
+export const HELPERS = [
+  ['demos/voice.html', 'Night receptionist', 'Answers calls at 2 AM and books the visit.', 'Hear a call'],
+  ['demos/cafe.html', 'Café concierge', 'Takes orders and table bookings by chat.', 'Order something'],
+  ['demos/dental.html', 'Clinic front desk', 'Fills the diary and reminds people to come.', 'Book a visit'],
+  ['demos/realestate.html', 'Property helper', 'Replies to buyers in seconds and sets up visits.', 'Ask about a flat'],
+  ['demos/gym.html', 'Gym member desk', 'Handles trials, renewals and classes.', 'Try a class'],
+  ['demos/autopilot.html', 'Eight helpers, one café', 'They run a whole day. The owner taps yes or no.', 'Watch the day']
+].map(h => [BASE + h[0], ...h.slice(1)]);
+export const PRODUCTS = [['Pitch Practice', 'Rehearse a sales pitch with an AI buyer. Ready to try.', BASE + 'demos/pitch.html'], ['ClinicFlow', 'Keeps a clinic’s day moving. On the way.', BASE + 'products.html'], ['Astra', 'Tutoring that adapts to each student. On the way.', BASE + 'products.html'], ['FuelFlow', 'Food, mood and sleep, one habit at a time. On the way.', BASE + 'products.html']];
+export const STEPS = ['You tell us the problem in your own words.', 'We build the smallest thing that fixes it.', 'We stay and make it better.'];
+
 export const STYLES = {
   signature: { n: 'Signature', d: 'Dark, gold and cinematic. The main site.', b: '#0f0d0b', i: '#f3e6cf', art: '<path d="M50 14 78 30v32L50 78 22 62V30Z" fill="none" stroke="#d9a85f" stroke-width="2"/><path d="M50 24v46" stroke="#d9a85f" stroke-width="3"/>' },
-  quiet:     { n: 'Quiet',     d: 'For people who like it simple. Six sentences, one long dive.', b: '#f1f3f2', i: '#16211d', art: '<path d="M14 26h50M14 38h62M14 50h34" stroke="#16211d" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="#d93a1e"/>' },
-  press:     { n: 'Press',     d: 'For people who trust paper. A newspaper that moves.', b: '#f3d6c3', i: '#1c1719', art: '<path d="M24 14h52v64H24z" fill="#fbe6d8" stroke="#1c1719" stroke-width="1.5"/><path d="M30 24h40M30 60h18M30 66h18M52 60h18M52 66h18M30 72h18" stroke="#1c1719" stroke-width="2"/><path d="M30 31h40v22H30z" fill="#1c1719"/>' },
-  loud:      { n: 'Loud',      d: 'For people who hate boring. It honks.', b: '#ff3f8e', i: '#1a1160', art: '<path d="M16 28h44v32H16z" fill="#ffc21a" stroke="#1a1160" stroke-width="3"/><path d="M60 38h16l8 10v12H60z" fill="#19c37d" stroke="#1a1160" stroke-width="3"/><circle cx="30" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/><circle cx="70" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/>' },
-  tide:      { n: 'Tide',      d: 'For people who want tomorrow. Fly over a living sea.', b: '#a8d8f2', i: '#0c2b45', art: '<g fill="#1c7fa8">' + [[20,62,16],[33,56,26],[46,60,18],[59,50,36],[72,57,24]].map(([x,y,h]) => `<path d="M${x-7} ${y}l7-4 7 4v${h}h-14z"/><path d="M${x-7} ${y}l7-4 7 4-7 4z" fill="#e9fbff"/>`).join('') + '</g>' }
+  remix:     { n: 'Remix',     d: 'All four worlds in one unbroken trip.', b: '#20443f', i: '#ffffff', art: '<circle cx="30" cy="36" r="15" fill="#f1f3f2"/><path d="M46 22h30v36H46z" fill="#f6dccb"/><path d="M22 50h34v18H22z" fill="#ff3f8e"/><path d="M62 48l12 7v14l-12 7-12-7V55z" fill="#a8d8f2"/>' },
+  quiet:     { n: 'Quiet',     d: 'For people who like it simple. The journey of one dot.', b: '#f1f3f2', i: '#16211d', art: '<path d="M14 26h50M14 38h62M14 50h34" stroke="#16211d" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="#d93a1e"/>' },
+  press:     { n: 'Press',     d: 'For people who trust paper. It folds, pops up and flies.', b: '#f3d6c3', i: '#1c1719', art: '<path d="M24 14h52v64H24z" fill="#fbe6d8" stroke="#1c1719" stroke-width="1.5"/><path d="M30 24h40M30 60h18M30 66h18M52 60h18M52 66h18M30 72h18" stroke="#1c1719" stroke-width="2"/><path d="M30 31h40v22H30z" fill="#1c1719"/>' },
+  loud:      { n: 'Loud',      d: 'For people who hate boring. It honks. It flips.', b: '#ff3f8e', i: '#1a1160', art: '<path d="M16 28h44v32H16z" fill="#ffc21a" stroke="#1a1160" stroke-width="3"/><path d="M60 38h16l8 10v12H60z" fill="#19c37d" stroke="#1a1160" stroke-width="3"/><circle cx="30" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/><circle cx="70" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/>' },
+  tide:      { n: 'Tide',      d: 'For people who want tomorrow. A sea that becomes a tunnel, a city, a planet.', b: '#a8d8f2', i: '#0c2b45', art: '<g fill="#1c7fa8">' + [[20,62,16],[33,56,26],[46,60,18],[59,50,36],[72,57,24]].map(([x,y,h]) => `<path d="M${x-7} ${y}l7-4 7 4v${h}h-14z"/><path d="M${x-7} ${y}l7-4 7 4-7 4z" fill="#e9fbff"/>`).join('') + '</g>' }
 };
 const ORDER = Object.keys(STYLES);
 const WA = 'https://wa.me/919849013025?text=';
@@ -83,27 +96,59 @@ function sheet(href) {
 }
 async function ready(key) {
   const m = mods[key] ||= await import(`./${key}.js`);
-  const css = await sheet(`styles/${key}.css`);
-  css.disabled = key !== cur; css.media = 'all';   // loaded and waiting; painted only at the switch
+  const css = await Promise.all([key, ...(m.uses || [])].map(k => sheet(`styles/${k}.css`)));
+  css.forEach(l => { if (l.media !== 'all') { l.disabled = true; l.media = 'all'; } });   // loaded and waiting; painted only at the switch
   let extra = null, calm = reduce.matches;
   if (m.needs3D && !calm) { try { if (!canGL()) throw 0; extra = await loadThree(); } catch (e) { calm = true; } }
   return { m, css, THREE: extra, calm };
 }
+/* what everyone gets when motion is off or 3D is missing: the same facts, standing still */
+function plain(key) {
+  return `<section class="plain"><h1>SEVORA helps any business work better with technology</h1>
+    <h2>Websites to walk through</h2><div class="pl-grid">${WORK.map(w => `<a href="${w.href}"><img src="${w.img}" alt=""><b>${w.n}</b><span>${w.p}</span></a>`).join('')}</div>
+    <h2>AI helpers you can try</h2><ul>${HELPERS.map(h => `<li><a href="${h[0]}">${h[1]}</a>. ${h[2]}</li>`).join('')}</ul>
+    <h2>Our own products</h2><ul>${PRODUCTS.map(h => `<li><b>${h[0]}</b>. ${h[1]}</li>`).join('')}</ul>
+    <h2>How it works</h2><ol>${STEPS.map(h => `<li>${h}</li>`).join('')}</ol></section>`;
+}
 function paint(key, kit) {
-  if (live) { live.destroy && live.destroy(); live = null; }
-  for (const h in sheets) sheets[h].then(l => { l.disabled = l !== kit.css; });
-  kit.css.disabled = false;
+  if (live) { live.destroy(); live = null; }
+  for (const h in sheets) sheets[h].then(l => { l.disabled = !kit.css.includes(l); });
+  kit.css.forEach(l => { l.disabled = false; });
   cur = key;
   html.dataset.style = key; html.classList.toggle('calm', kit.calm);
-  for (const p of [...html.style]) if (p.startsWith('--')) html.style.removeProperty(p);
-  const root = $('world'); root.replaceChildren();
+  const root = $('world'), bar = document.querySelector('.bar'); root.replaceChildren(); bar.removeAttribute('style');
+  dress(key);
   $('panel').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); html.style.overflow = '';
   scrollTo(0, 0);
-  live = kit.m.mount(root, { THREE: kit.THREE, calm: kit.calm, small: innerWidth < 760 });
+  const ctx = { THREE: kit.THREE, small: innerWidth < 760, key }, m = kit.m;
+  const tail = document.createElement('div'); tail.className = 'tail'; tail.dataset.w = m.tailOf || key; tail.innerHTML = (m.tail || (() => ''))(ctx);
+  let sec = null, scene = null, s = 0, tone = '';
+  if (kit.calm) { root.innerHTML = plain(key); if (!tail.querySelector('form')) tail.innerHTML = `<section class="plain" id="talk"><h2>Tell us what you need</h2>${enquiry(key)}</section>`; }
+  else {
+    root.innerHTML = `<h1 class="sr">SEVORA, a product studio in Hyderabad</h1><section class="film" style="height:${ctx.small ? m.len[1] : m.len[0]}vh"><div class="stage"><div class="scene" data-w="${key}"></div></div></section>`;
+    sec = root.querySelector('.film'); scene = m.scene(root.querySelector('.scene'), ctx);
+  }
+  root.append(tail); const extra = m.wire && m.wire(root, ctx);
+  const say = o => { const k = JSON.stringify(o); if (k === tone) return; tone = k; for (const n in o) bar.style.setProperty('--' + n, o[n]); };
+  live = {
+    talk() { const f = tail.querySelector('#talk') || root.querySelector('#talk'); if (sec && sec.contains(f)) glide(sec.offsetHeight - innerHeight); else glide(f.getBoundingClientRect().top + scrollY - 40); },
+    resize() { if (scene) { scene.resize(innerWidth, root.querySelector('.stage').clientHeight); } },
+    frame(t, dt) {
+      if (!scene) return;
+      const goal = progress(sec), gone = sec.getBoundingClientRect().bottom < innerHeight * .1;
+      s += (goal - s) * (1 - Math.exp(-dt * 6)); if (Math.abs(goal - s) < .00002) s = goal;
+      if (!gone || Math.abs(goal - s) > .001) say(scene.set(s, t, dt, goal - s) || {});
+      if (gone && m.tailTone) say(m.tailTone);
+    },
+    destroy() { scene && scene.destroy && scene.destroy(); extra && extra(); }
+  };
   document.querySelector('meta[name=theme-color]').content = STYLES[key].b;
   $('cur').textContent = STYLES[key].n; $('say').textContent = STYLES[key].n + ' style';
-  live.resize && live.resize();
+  live.resize();
 }
+/* the bar and picker wear the look of whichever world is on screen */
+export function dress(key) { [html, document.querySelector('.bar'), $('panel')].forEach(e => { if (e.dataset.w !== key) e.dataset.w = key; }); }
+export const show = (el, on) => { const v = on ? '' : 'none'; if (el.style.display !== v) el.style.display = v; return on; };
 async function go(key, first) {
   if (key === 'signature') { store.set(key); visit(BASE + 'index.html'); return; }
   if (busy || key === cur) { $('panel').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); html.style.overflow = ''; return; }
@@ -165,4 +210,4 @@ $('talkbtn').onclick = e => { e.preventDefault(); if (live && live.talk) live.ta
 export const glide = y => scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
 
 const want = new URLSearchParams(location.search).get('style') || store.get();
-go(want && STYLES[want] && want !== 'signature' ? want : 'quiet', true);
+go(want && STYLES[want] && want !== 'signature' ? want : 'remix', true);
