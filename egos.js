@@ -13,7 +13,7 @@
 #egos button{width:44px;height:44px;border:0;background:none;color:#cfc4b2;font-size:22px;cursor:pointer;transition:opacity .3s}
 #egos.min a{gap:0;padding:0 8px}#egos.min span{max-width:0;opacity:0}#egos.min button{opacity:0;pointer-events:none}
 #egos a:hover span,#egos a:focus-visible span{max-width:250px;opacity:1}#egos.min a:hover,#egos.min a:focus-visible{gap:12px;padding:0 20px 0 9px}
-@media(max-width:760px){#egos a{height:52px;font-size:15px}#egos i{width:36px;height:40px}#egos small{font-size:13px}#egos button{width:40px}}`;
+@media(max-width:760px){.scrollcue{bottom:96px!important}#egos a{height:52px;font-size:15px}#egos i{width:36px;height:40px}#egos small{font-size:13px}#egos button{width:40px}}`;
   document.head.append(st);
   const d = document.createElement('div'); d.id = 'egos'; d.innerHTML = `<a href="styles.html?pick=1" aria-label="Meet SEVORA’s seven alter egos"><i>${S.map((s, k) => `<img src="media/styles/${s}.webp" alt=""${k ? '' : ' class="on"'} width="40" height="53">`).join('')}</i><span>Tap to meet our alter egos<small>Same SEVORA, seven moods</small></span></a><button type="button" aria-label="Hide this">×</button>`;
   document.body.append(d);

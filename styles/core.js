@@ -254,5 +254,5 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden)
 $('talkbtn').onclick = e => { e.preventDefault(); if (live && live.talk) live.talk(); };
 export const glide = y => scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
 
-const pickFirst = new URLSearchParams(location.search).has('pick'), want = new URLSearchParams(location.search).get('style') || store.get();
+const pickFirst = window.SEV_PICK || new URLSearchParams(location.search).has('pick'), want = new URLSearchParams(location.search).get('style') || store.get();
 go(want && STYLES[want] && want !== 'signature' ? want : 'remix', true).then(() => { if (pickFirst && $('panel').hidden) $('pick').click(); });
