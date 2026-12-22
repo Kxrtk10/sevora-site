@@ -1,5 +1,5 @@
 /* PRESS. Six things paper can do: lie on a desk, hold a photograph, pop up, fly, roll through a press, and unfold into a letter. */
-import { MOTTO, WHY, SAY, WORK, HELPERS, PRODUCTS, STEPS, enquiry, clamp, lerp, ease, span, show, films } from './core.js';
+import { MOTTO, WHY, SAY, WORK, SHOW, HELPERS, PRODUCTS, STEPS, enquiry, clamp, lerp, ease, span, show, films } from './core.js';
 export const fonts = ['600 60px "Caslon C"', '400 17px "Newsreader"'];
 export const len = [1350, 1300];
 
@@ -9,11 +9,11 @@ export function scene(el, { small }) {
   const slats = [...Array(2)].flatMap((_, k) => PRODUCTS.flatMap((p, i) => [`<a class="slat ${(i + k) % 2 ? '' : 'b'}" href="${p[2]}">${p[0]}</a>`, `<div class="slat ${(i + k) % 2 ? '' : 'b'}"><small>${p[1]}</small></div>`]));
   el.innerHTML = `
   <div class="pr desk"><article class="sheet"><div class="mast"><small>The daily paper of a small studio</small><b>SEVORA</b><span><i style="font-style:normal">${today}</i><i style="font-style:normal">${MOTTO}</i></span></div>
-    <h1>Small studio teaches websites to move</h1><p class="deck">Towers rise, coffee pours and a gym builds itself, all as you scroll.</p>
+    <h1>AI team runs café. Owner goes home</h1><p class="deck">Eight workers, one whole day, and three taps from the boss.</p>
     <div class="photo"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}"></video></div>
-    <div class="cols"><p>Most business websites sit still and hope. SEVORA builds the other kind: sites people walk through, enjoy and book from. The studio also makes AI helpers that answer calls and take orders, so the owner can go home.</p></div></article><p class="p-hint">Scroll to pick up the paper</p></div>
+    <div class="cols"><p>SEVORA builds teams of AI workers that answer the phone, order the milk and chase the bills, and ask before anything big. The studio also makes websites people walk through, and products of its own.</p></div></article><p class="p-hint">Scroll to pick up the paper</p></div>
   <div class="pr reel"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}" aria-label="Tessera Heights website"></video><i class="dots"></i><h2>${SAY[2]}</h2></div>
-  <div class="pr pop"><h2 class="ttl">Six websites that stand up on their own</h2><div class="book"><div class="half l"></div><div class="half r"></div></div></div>
+  <div class="pr pop"><h2 class="ttl">Six things that stand up on their own</h2><div class="book"><div class="half l"></div><div class="half r"></div></div></div>
   <div class="pr sky"><h2>Helpers for hire</h2>${[`<div class="clip lead"><h3>Why we do this</h3><p>${WHY}</p></div>`, ...HELPERS.map(h => `<a class="clip" href="${h[0]}"><h3>${h[1]}</h3><p>${h[2]} <u>${h[3]}</u></p></a>`), `<div class="clip lead"><h3>From the editor</h3><p>${SAY[0]}</p></div>`].join('')}<div class="plane"><i></i><i></i><i class="k"></i></div></div>
   <div class="pr mill"><div class="drum">${slats.join('')}</div></div>
   <div class="pr post"><div class="letter" id="talk">
@@ -26,7 +26,7 @@ export function scene(el, { small }) {
   const book = q('.book'), halves = qa('.half'), ttl = q('.ttl');
   // cards standing on the pages: page, across, down
   const SPOT = [[0, .3, .3], [1, .7, .3], [0, .68, .62], [1, .32, .62], [0, .3, .97], [1, .7, .97]];
-  const stands = WORK.map((x, i) => { const a = document.createElement('a'); a.className = 'stand'; a.href = x.href; a.innerHTML = `<img src="${x.img}" alt=""><b>${x.n}</b>`; halves[SPOT[i][0]].append(a); return a; });
+  const stands = SHOW.map((x, i) => { const a = document.createElement('a'); a.className = 'stand'; a.href = x.href; a.innerHTML = `<img src="${x.img}" alt=""><b>${x.n}</b>`; halves[SPOT[i][0]].append(a); return a; });
   const trees = [[0, .06, .5, '#0f7a55'], [0, .5, .12, '#1b3f9c'], [1, .93, .55, '#0f7a55'], [1, .5, .1, '#d93a1e'], [0, .52, .9, '#0f7a55'], [1, .5, .86, '#1b3f9c']].map(([k, x, y, c]) => { const i = document.createElement('i'); i.className = 'tree'; i.style.setProperty('--g', c); i._ = [x, y]; halves[k].append(i); return i; });
   const skyT = q('h2', sky), clips = qa('.clip'), plane = q('.plane'), wings = qa('.plane i'), drum = q('.drum'), sl = qa('.slat');
   const letter = q('.letter'), mid = q('.mid'), flaps = qa('.flap'), stop = films(el);

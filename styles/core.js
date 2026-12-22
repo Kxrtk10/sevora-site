@@ -17,18 +17,31 @@ export const WORK = [
   { s: 'halcyon', n: 'Halcyon H1',      kind: 'Consumer tech',   a: 'headphones', p: 'Headphones that take themselves apart as you scroll.' }
 ].map((w, i) => ({ ...w, y: ['People feel the place before they visit, so booking a free trial is the easy next step.', 'Buyers can stand in the living room before the building exists.', 'Clients see what their own home could become, and what it would cost.', 'You can almost smell it. Then the menu and the table booking are one tap away.', 'A scary treatment, made simple enough to say yes to.', 'Every part gets its moment, so the price makes sense.'][i], href: `${BASE}work/${w.s}/index.html`, img: `media/${w.s}.webp`, vid: `media/${w.s}.mp4` }));
 
+/* our AI teams. Each picture is a small 3D world from agents.html */
+export const TEAMS = [
+  { s: 'phone',  n: 'The phone team',     h: 'demos/home-services.html', kind: 'Voice agents',   p: 'Four AI voices who answer every call and pass it to the right one.', y: 'Emergencies kept safe, jobs booked, scammers refused. Even at 2 AM.' },
+  { s: 'house',  n: 'Business Autopilot', h: 'demos/autopilot.html',     kind: 'Agent team',     p: 'Eight AI workers who run a whole business day together.', y: 'Orders, stock, staff and bills handled. The owner taps three times.' },
+  { s: 'growth', n: 'Growth Desk',        h: 'demos/growth.html',        kind: 'Agent team',     p: 'Five AI agents who find the people who need you and write to them.', y: 'One writes, one tears it apart. Nothing is sent until you say yes.' },
+  { s: 'scales', n: 'Decision Desk',      h: 'demos/decision.html',      kind: 'Agent team',     p: 'AI agents who weigh your next big decision before you make it.', y: 'The likely gain, the worst case, and one clear card to say yes or no to.' },
+  { s: 'pitch',  n: 'Pitch Practice',     h: 'demos/pitch.html',         kind: 'Our product',    p: 'An AI buyer who listens, doubts you and pushes back.', y: 'Practise out loud, then see the exact moment you won or lost them.' }
+].map(t => ({ ...t, href: BASE + t.h, img: `media/teams/${t.s}.webp`, vid: `media/teams/${t.s}.mp4` }));
+export const INSIDE = window.SEV_INSIDE || 'agents.html';
+const by = (l, k) => l.find(x => x.s === k);
+/* what every style puts on show: four AI teams and two websites, so nobody thinks we only make websites */
+export const SHOW = [by(TEAMS, 'phone'), by(WORK, 'tessera'), by(TEAMS, 'house'), by(TEAMS, 'growth'), by(WORK, 'kaapi'), by(TEAMS, 'pitch')];
+
 /* the words that matter most, said in every style */
 export const MOTTO = 'Your constant in an evolving world';
-export const WHAT = 'Websites, AI helpers and products for any business.';
+export const WHAT = 'AI teams, voice agents and websites for any business.';
 export const WHY = 'Too many good businesses are told to be afraid of AI. We started SEVORA to turn that fear into help.';
 export const SAY = ['Every big name was once a small name that kept going.', 'Technology should serve people. Never the other way round.', 'Good work should never go unseen.', 'The world won’t slow down. You don’t have to run alone.', 'Small is how every great thing starts.'];
 export const HELPERS = [
+  ['demos/home-services.html', 'The phone team', 'Four voices. One answers, three specialise.', 'Talk to them'],
   ['demos/voice.html', 'Night receptionist', 'Answers calls at 2 AM and books the visit.', 'Hear a call'],
   ['demos/cafe.html', 'Café concierge', 'Takes orders and table bookings by chat.', 'Order something'],
   ['demos/dental.html', 'Clinic front desk', 'Fills the diary and reminds people to come.', 'Book a visit'],
-  ['demos/realestate.html', 'Property helper', 'Replies to buyers in seconds and sets up visits.', 'Ask about a flat'],
-  ['demos/gym.html', 'Gym member desk', 'Handles trials, renewals and classes.', 'Try a class'],
-  ['demos/autopilot.html', 'Eight helpers, one café', 'They run a whole day. The owner taps yes or no.', 'Watch the day']
+  ['demos/autopilot.html', 'Eight helpers, one café', 'They run a whole day. The owner taps yes or no.', 'Watch the day'],
+  ['demos/decision.html', 'The Decision Desk', 'Weighs the gain and the worst case before you choose.', 'Make a decision']
 ].map(h => [BASE + h[0], ...h.slice(1)]);
 export const PRODUCTS = [['Pitch Practice', 'Rehearse a sales pitch with an AI buyer. Ready to try.', BASE + 'demos/pitch.html'], ['ClinicFlow', 'Keeps a clinic’s day moving. On the way.', BASE + 'products.html'], ['Astra', 'Tutoring that adapts to each student. On the way.', BASE + 'products.html'], ['FuelFlow', 'Food, mood and sleep, one habit at a time. On the way.', BASE + 'products.html']];
 export const STEPS = ['You tell us the problem in your own words.', 'We build the smallest thing that fixes it.', 'We stay and make it better.'];
@@ -75,7 +88,7 @@ document.addEventListener('submit', async e => {
   if (!d.get('name').trim()) { out.textContent = 'Please add your name.'; f.elements.name.focus(); return; }
   if (!/^\S+@\S+\.\S+$/.test(d.get('email'))) { out.textContent = 'Please check the email address.'; f.elements.email.focus(); return; }
   const btn = f.querySelector('button'); btn.disabled = true; out.textContent = 'Sending…';
-  const body = new URLSearchParams({ 'form-name': 'enquiry', bot: d.get('bot'), name: d.get('name'), email: d.get('email'), need: 'Immersive website', message: `[Sent from the ${name} style] ${d.get('message')}` });
+  const body = new URLSearchParams({ 'form-name': 'enquiry', bot: d.get('bot'), name: d.get('name'), email: d.get('email'), need: 'Not sure yet, advise me', message: `[Sent from the ${name} style] ${d.get('message')}` });
   try {
     const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
     if (!r.ok) throw 0;
@@ -111,6 +124,7 @@ async function ready(key) {
 /* what everyone gets when motion is off or 3D is missing: the same facts, standing still */
 function plain(key) {
   return `<section class="plain"><h1 class="pl-name">SEVORA</h1><p class="pl-why">${WHAT} ${MOTTO}. ${WHY}</p>
+    <h2>AI teams you can try</h2><div class="pl-grid">${TEAMS.map(w => `<a href="${w.href}"><img src="${w.img}" alt=""><b>${w.n}</b><span>${w.p}</span></a>`).join('')}</div>
     <h2>Websites to walk through</h2><div class="pl-grid">${WORK.map(w => `<a href="${w.href}"><img src="${w.img}" alt=""><b>${w.n}</b><span>${w.p}</span></a>`).join('')}</div>
     <h2>AI helpers you can try</h2><ul>${HELPERS.map(h => `<li><a href="${h[0]}">${h[1]}</a>. ${h[2]}</li>`).join('')}</ul>
     <h2>Our own products</h2><ul>${PRODUCTS.map(h => `<li><b>${h[0]}</b>. ${h[1]}</li>`).join('')}</ul>
@@ -128,7 +142,7 @@ function paint(key, kit) {
   $('panel').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); html.style.overflow = '';
   scrollTo(0, 0);
   const ctx = { THREE: kit.THREE, small: innerWidth < 760, key }, m = kit.m;
-  const tail = document.createElement('div'); tail.className = 'tail'; tail.dataset.w = m.tailOf || key; tail.innerHTML = (m.tail || (() => ''))(ctx);
+  const tail = document.createElement('div'); tail.className = 'tail'; tail.dataset.w = m.tailOf || key; tail.innerHTML = `<a class="inside" href="${INSIDE}"${BASE ? ' target="_blank" rel="noopener"' : ''}><img src="media/teams/house.webp" alt="" width="960" height="600" loading="lazy"><span><b>Go inside our AI teams</b><em>Five small 3D worlds that show how they work, one real job at a time.</em><u>Step in</u></span></a>` + (m.tail || (() => ''))(ctx);
   let sec = null, scene = null, s = 0, tone = '';
   if (kit.calm) { root.innerHTML = plain(key); if (!tail.querySelector('form')) tail.innerHTML = `<section class="plain" id="talk"><h2>Tell us what you need</h2>${enquiry(key)}</section>`; }
   else {

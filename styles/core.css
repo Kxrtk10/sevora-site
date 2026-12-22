@@ -110,3 +110,10 @@ body:has(#panel:not([hidden])) a.ask{display:none}
 @media(max-width:760px){.scene>.ct.card{left:14px;right:80px;max-width:none;padding:16px 18px}.ct.card p{font-size:16px;margin-top:8px}.ct .list a{font-size:16px;padding:9px 12px}}
 @font-face{font-family:'Dela';src:url(../media/fonts/dela.woff2) format('woff2');font-display:swap}
 .pl-name{letter-spacing:.02em}
+/* the door from every style into the AI teams page */
+.inside{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;background:#0b0a09;color:#f4ead7;text-decoration:none;overflow:hidden}
+.inside img{width:100%;height:min(74svh,640px);object-fit:cover;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}.inside:hover img{scale:1.04}
+.inside span{padding:36px max(22px,5vw);display:grid;gap:16px;justify-items:start}.inside b{font:var(--hw,600) clamp(38px,4.8vw,80px)/1 var(--head,var(--body));letter-spacing:-.02em;text-wrap:balance}
+.inside em{font-style:normal;font-size:clamp(17px,1.4vw,21px);max-width:24em}.inside u{text-decoration:none;font-weight:600;background:#e2ae5c;color:#17110a;padding:13px 22px;border-radius:var(--round,22px)}
+@media(max-width:760px){.inside{grid-template-columns:1fr}.inside img{height:auto;aspect-ratio:16/10}.inside span{padding:22px 22px 44px}}
+.tail[data-w=loud] .inside b{font-weight:400}

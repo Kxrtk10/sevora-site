@@ -1,5 +1,5 @@
 /* LOUD. A supercar with a job to do: arrive, smash through boring websites, show its work, run the night shift, take off, and come straight at you. */
-import { WORK, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
+import { SHOW, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
 import { makeCar, studio } from './car.js';
 export const fonts = ['400 80px "Modak"', '650 20px "Anek Latin"'];
 export const needs3D = true;
@@ -8,8 +8,8 @@ export const tailTone = { bar: '#1a1160', ctabg: '#1a1160', ctaink: '#fff' };
 
 const C = { ink: '#1a1160', pink: '#ff3f8e', sun: '#ffc21a', leaf: '#19c37d', sky: '#37b6ff', white: '#ffffff', red: '#ff5a2b', day: '#a9dbf5', night: '#1f1579' };
 const CHAPS = [
-  { w: 'SEVORA', wc: C.pink, a: -1, b: .11, t: 'We make websites and AI helpers for any business that’s tired of being boring.', btn: '<button type="button" class="lbtn" data-honk>Start the engine</button>' },
-  { w: 'BORING', wc: C.white, a: .15, b: .305, t: 'Most websites look the same. People scroll right past them. So we don’t make those.', btn: `<a class="lbtn" href="${BASE}websites.html">How we do it</a>` },
+  { w: 'SEVORA', wc: C.pink, a: -1, b: .11, t: 'We make AI teams, voice agents and websites for businesses that are tired of boring.', btn: '<button type="button" class="lbtn" data-honk>Start the engine</button>' },
+  { w: 'BORING', wc: C.white, a: .15, b: .305, t: 'Missed calls. Dull websites. Paperwork at midnight. We drive straight through all of it.', btn: `<a class="lbtn" href="${BASE}agents.html">How we do it</a>` },
   { w: 'FRESH', wc: C.white, a: .345, b: .53, t: '', id: 1, btn: `<a class="lbtn openit" href="${BASE}work.html">Open it</a>` },
   { w: '2 AM', wc: C.sky, cc: '#fff', a: .575, b: .715, t: 'A customer calls. Our AI helper answers. You stay asleep.', btn: `<a class="lbtn" href="${BASE}demos/voice.html">Hear the call</a>` },
   { w: 'EASY!', wc: C.pink, a: .755, b: .895, t: 'Tell us the problem. We build the fix. Then we stay and make it better. Small business, big nerve.', btn: '' },
@@ -74,7 +74,7 @@ export function scene(el, { THREE, small }) {
   /* ---------- the delivery: six screens on a ring ---------- */
   const ring = new THREE.Group(); sc.add(ring);
   const load = new THREE.TextureLoader();
-  const cards = WORK.map((x, i) => {
+  const cards = SHOW.map((x, i) => {
     const t = load.load(x.img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     const f = new THREE.MeshBasicMaterial({ map: t }), e = new THREE.MeshBasicMaterial({ color: [C.pink, C.sun, C.sky][i % 3] });
     const m = new THREE.Mesh(new THREE.BoxGeometry(3, 1.9, .12), [e, e, e, e, f, f]);
@@ -145,7 +145,7 @@ export function scene(el, { THREE, small }) {
     const out = ease(span(p, .35, .4)) * (1 - ease(span(p, .5, .528))); dragV *= .93; if (held === null) drag += dragV;
     const spin = span(p, .385, .505) * 5 + drag, R = small ? 2.9 : 3.9; ring.visible = out > .002; let best = 0, bz = -9;
     if (ring.visible) cards.forEach((m, i) => { const a = (i - spin) / 6 * PI * 2, k = ease(clamp(out * 1.6 - i * .1)), X = Math.sin(a) * R, Z = Math.cos(a) * R; if (Z > bz) { bz = Z; best = i; } m.position.set(X * k, lerp(.9, (small ? 2.5 : 2.75) + Math.sin(t * 1.4 + i) * .05, k), lerp(-2, Z * .9 + .6, k)); m.rotation.y = a * k + (1 - k) * 6; m.scale.setScalar(Math.max(.001, k * (small ? .86 : 1))); });
-    if (out > .6 && best !== front) { front = best; const w = WORK[best]; pickT.textContent = `${w.n}. ${w.p}`; openit.href = w.href; openit.setAttribute('aria-label', 'Open ' + w.n); }
+    if (out > .6 && best !== front) { front = best; const w = SHOW[best]; pickT.textContent = `${w.n}. ${w.p}`; openit.href = w.href; openit.setAttribute('aria-label', 'Open ' + w.n); }
     cv.classList.toggle('hot', out > .8);
 
     CHAPS.forEach((c, i) => { const inn = i ? ease(span(p, c.a - .025, c.a + .012)) : (opt.enter === undefined ? 1 : ease(span(enter, .5, 1))), ou = ease(span(p, c.b - .012, c.b + .022)), on = inn > 0 && ou < 1 && !(opt.mute && i >= opt.mute);
@@ -164,7 +164,7 @@ export function scene(el, { THREE, small }) {
   const down = e => { held = e.pointerId; px = e.clientX; moved = 0; };
   const move = e => { if (held === null) return; const d = (e.clientX - px) / W * -3.4; px = e.clientX; drag += d; dragV = d; moved += Math.abs(d); };
   const up = e => { if (held === null) return; held = null; if (e.type === 'pointercancel' || moved > .03) return;
-    const b = cv.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam); const h = ray.intersectObjects(cards, false)[0]; if (h) visit(WORK[h.object.userData.i].href); };
+    const b = cv.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam); const h = ray.intersectObjects(cards, false)[0]; if (h) visit(SHOW[h.object.userData.i].href); };
   cv.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 
   return { set, resize, destroy() {

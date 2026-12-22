@@ -1,6 +1,6 @@
 /* QUIET. The journey of one dot. It is a full stop you dive into, a door at the end of a hallway, a voice on a phone line,
    the corner of a box, a ball on the stairs, and at last a full stop again. Six rooms, one colour each. */
-import { MOTTO, SAY, WORK, PRODUCTS, STEPS, BASE, enquiry, clamp, lerp, ease, span, show } from './core.js';
+import { MOTTO, SAY, SHOW, PRODUCTS, STEPS, BASE, enquiry, clamp, lerp, ease, span, show } from './core.js';
 export const fonts = ['500 40px "Instrument Sans"', '400 17px "Instrument Sans"'];
 export const len = [1700, 1550];
 export const tailTone = { bar: '#16211d' };
@@ -15,7 +15,7 @@ export function sentence(html) { return html.split(' ').map(w => `<span class="w
 export function scene(el, { small }) {
   el.innerHTML = `
   <div class="q-l"><p class="q-t"><span class="wd big">SEVORA </span>${sentence('helps any business work better with technology. This is the story of one small')}<span class="wd last">dot<i class="stop"></i></span></p><p class="q-hint">Scroll into it</p></div>
-  <div class="hall"><div>${[0, 1, 2, 3, 4, 5, 6, 7].map(() => '<i class="jamb"></i>').join('')}<p class="q-t">Our websites feel like places. Walk in.</p><p class="q-t hq">${SAY[2]}</p><p class="q-t hq">${SAY[0]}</p>${WORK.map(w => `<a class="pic" href="${w.href}"><img src="${w.img}" alt="">${w.n}</a>`).join('')}<i class="enddoor"></i></div></div>
+  <div class="hall"><div>${[0, 1, 2, 3, 4, 5, 6, 7].map(() => '<i class="jamb"></i>').join('')}<p class="q-t">Things we’ve made. Walk in.</p><p class="q-t hq">${SAY[2]}</p><p class="q-t hq">${SAY[0]}</p>${SHOW.map(w => `<a class="pic" href="${w.href}"><img src="${w.img}" alt="">${w.n}</a>`).join('')}<i class="enddoor"></i></div></div>
   <div class="call"><canvas></canvas><p class="me">Our AI helpers answer when you can’t.</p>${CALL.map(c => `<p class="${c[0]}">${c[1]}</p>`).join('')}<a href="${BASE}demos/voice.html">Talk to it yourself</a></div>
   <div class="box"><p class="q-t">We build our own products too.</p><p class="q-say">${SAY[1]}</p><div class="cube">${PRODUCTS.map((x, i) => `<a href="${x[2]}" style="background:${FACE[i]};${i === 3 ? 'color:#2a1d06' : ''}"><b>${x[0]}</b><span>${x[1]}</span></a>`).join('')}</div></div>
   <div class="stairs"><div class="flight">${STEPS.map((x, i) => `<div class="stair" style="background:${['#2a1d06', '#6b4a08', '#a97712'][i]};color:#fff4d2"><span>${x}</span></div>`).join('')}<div class="stair fin" style="background:#f1f3f2;color:#16211d"><p class="q-t">${MOTTO}<i class="stop" style="visibility:hidden"></i></p></div><i class="ball"></i></div></div>`;

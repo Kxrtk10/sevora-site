@@ -3,7 +3,7 @@
    What broke is mended with gold, lanterns rise, and one brush stroke closes the circle.
    The world changes; the friend beside you does not. That is the motto, told as a journey. */
 import { rnd as rn, panels, walls, signs, halos, street, rain } from './city.js';
-import { MOTTO, WHAT, WHY, SAY, STEPS, WORK, HELPERS, enquiry, clamp, lerp, ease, span, show, captions } from './core.js';
+import { MOTTO, WHAT, WHY, SAY, STEPS, SHOW, HELPERS, enquiry, clamp, lerp, ease, span, show, captions } from './core.js';
 export const fonts = ['600 60px "Shippori"', '600 60px "Shippori JP"', '400 60px "Dela"', '400 17px "Instrument Sans"'];
 export const needs3D = true;
 export const len = [2450, 2250];
@@ -17,7 +17,7 @@ export function scene(el, { THREE, small }) {
   const say = captions(el, [
     { a: -1, b: .04, c: 'mid kopen', h: `<div class="plate"><b lang="ja">常</b><h1>SEVORA</h1><p>${WHAT}</p></div>` },
     { a: .10, b: .165, c: 'top', h: `<h2>${SAY[3]}</h2><p>SEVORA is a small studio that helps any business work better with technology.</p>` },
-    ...WORK.slice(0, 3).map((w, i) => ({ a: .262 + i * .072, b: .262 + (i + 1) * .072 - .008, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">Step inside</a>` })),
+    ...SHOW.slice(0, 3).map((w, i) => ({ a: .262 + i * .072, b: .262 + (i + 1) * .072 - .008, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">Step inside</a>` })),
     { a: .525, b: .575, c: 'top', h: '<h2>Things break</h2><p>A missed call. A slow website. A day lost to paperwork.</p>' },
     { a: .60, b: .685, c: 'top', h: `<h2>We mend them in gold</h2><p>In Japan it’s called kintsugi: the repair becomes the most beautiful part. ${STEPS[1]} ${STEPS[2]}</p>` },
     { a: .735, b: .785, c: 'mid', h: `<h2>${WHY}</h2>` },
@@ -26,7 +26,7 @@ export function scene(el, { THREE, small }) {
   ]);
   const sayC = captions(el, [ // the city has its own clock, 0 to 1
     { a: .05, b: .18, c: 'card', h: '<h2>Then the world lit up</h2><p>New screens, new habits, new ways to buy. We help you be part of it.</p>' },
-    ...WORK.slice(3).map((w, i) => ({ a: .215 + i * .115, b: .215 + (i + 1) * .115 - .02, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">Step inside</a>` })),
+    ...SHOW.slice(3).map((w, i) => ({ a: .215 + i * .115, b: .215 + (i + 1) * .115 - .02, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">Step inside</a>` })),
     { a: .70, b: .87, c: 'card', h: '<h2>Be the one they stop for</h2><p>Thousands of people pass by every day. We give them a reason to walk in.</p>' }
   ]);
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); r.outputColorSpace = THREE.LinearSRGBColorSpace;
@@ -61,7 +61,7 @@ export function scene(el, { THREE, small }) {
   const stone = tex(256, 512, (g, w, h) => { g.fillStyle = '#4a3b46'; g.fillRect(0, 0, w, h); for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) { const v = 100 + rnd(y * 7 + x) * 40; g.fillStyle = `rgb(${v},${v * .84},${v * .86})`; g.fillRect(x * 64 + (y % 2 ? 32 : 0) + 3 - 32, y * 64 + 3, 58, 58); g.fillRect(x * 64 + (y % 2 ? 32 : 0) + 3 + 224, y * 64 + 3, 58, 58); } }); stone.wrapS = stone.wrapT = THREE.RepeatWrapping; stone.repeat.set(1, 26);
   { const g = new THREE.PlaneGeometry(3.7, NG * GAP + 24, 1, 120); g.rotateX(-Math.PI / 2); g.translate(0, .01, PZ - (NG * GAP) / 2 + 8); const q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setX(i, q.getX(i) + bend(q.getZ(i))); path.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: stone }))); const moss = new THREE.Mesh(new THREE.PlaneGeometry(120, 170), B('#33454a')); moss.rotation.x = -Math.PI / 2; moss.position.set(0, -.02, PZ - 60); path.add(moss); }
   const NB = small ? 70 : 130, bam = inst(new THREE.CylinderGeometry(.13, .16, 15, 8), new THREE.MeshLambertMaterial({ color: C('#6f9a5b') }), NB); for (let i = 0; i < NB; i++) { const z = PZ + 8 - rnd(i) * (NG * GAP + 20), k = i % 2 ? 1 : -1; put(bam, i, bend(z) + k * (3.6 + rnd(i + 50) * 9), 7, z, 0, O, (rnd(i + 80) - .5) * .12); }
-  const load = new THREE.TextureLoader(), sites = WORK.slice(0, 3).map((w, i) => { const t = load.load(w.img); t.colorSpace = THREE.NoColorSpace; const g = new THREE.Group(), f = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.56), new THREE.MeshBasicMaterial({ map: t, fog: false })), b = new THREE.Mesh(new THREE.BoxGeometry(2.72, 1.8, .08), B('#ffffff', { fog: false })), c1 = new THREE.Mesh(new THREE.BoxGeometry(.03, .7, .03), dk), c2 = c1.clone(); b.position.z = -.05; c1.position.set(-1, 1.2, 0); c2.position.set(1, 1.2, 0); g.add(f, b, c1, c2); path.add(g); return g; });
+  const load = new THREE.TextureLoader(), sites = SHOW.slice(0, 3).map((w, i) => { const t = load.load(w.img); t.colorSpace = THREE.NoColorSpace; const g = new THREE.Group(), f = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.56), new THREE.MeshBasicMaterial({ map: t, fog: false })), b = new THREE.Mesh(new THREE.BoxGeometry(2.72, 1.8, .08), B('#ffffff', { fog: false })), c1 = new THREE.Mesh(new THREE.BoxGeometry(.03, .7, .03), dk), c2 = c1.clone(); b.position.z = -.05; c1.position.set(-1, 1.2, 0); c2.position.set(1, 1.2, 0); g.add(f, b, c1, c2); path.add(g); return g; });
 
   /* ---- 3. the city centre, at night, in the rain ---- */
   const town = new THREE.Scene(), NF = C('#1b0c40'), HALF = 6.4, T = { value: 0 }, PW = { value: 1 }, FAR = { value: 78 }; town.background = NF;
@@ -97,7 +97,7 @@ export function scene(el, { THREE, small }) {
   const NU = small ? 90 : 170, ug = new THREE.SphereGeometry(.72, 8, 4, 0, 6.2832, 0, 1.05); ug.translate(0, -.36, 0); const umb = new THREE.InstancedMesh(ug, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, flatShading: true }), NU), folk = new THREE.InstancedMesh(new THREE.CylinderGeometry(.16, .24, 1.5, 6), new THREE.MeshBasicMaterial({ color: C('#0c0620') }), NU); umb.frustumCulled = folk.frustumCulled = false; const uc = ['#e8f4ff', '#cfe6ff', '#e8f4ff', '#ff2e88', '#ffcf33', '#2a2350', '#17dcff', '#ff5a3c', '#2a2350', '#5dffa8']; for (let i = 0; i < NU; i++) umb.setColorAt(i, C(uc[i % 10])); town.add(umb, folk); const tl = new THREE.HemisphereLight('#ffffff', '#5a2a90', 2.4), td = new THREE.DirectionalLight('#ffd9f0', 1.5); td.position.set(5, 9, 4); town.add(tl, td);
   const wash = rain(THREE, small ? 450 : 800, C('#b9c8ff'), .4); town.add(wash.m);
   const CAMC = [[0, 0, 1.7, 9, 0, 2.7, -8], [.2, .5, 1.7, -7, 0, 3.2, -24], [.57, -.4, 2.1, -52, 0, 3.2, -70], [.66, 0, 6, -64, 0, 1.6, -82], [.78, 0, 19, -68, 0, 0, -84], [.92, 2.5, 22, -71, 0, 0, -84.5], [1, 2.5, 22, -71, 0, 0, -84.5]], rowC = (rows, p) => { let i = 0; while (i < rows.length - 2 && p > rows[i + 1][0]) i++; const a = rows[i], b = rows[i + 1], k = i === 1 ? span(p, a[0], b[0]) : ease(span(p, a[0], b[0])); return a.slice(1).map((v, n) => lerp(v, b[n + 1], k)); };
-  const boards = WORK.slice(3).map((w, i) => { const t = load.load(w.img); t.colorSpace = THREE.NoColorSpace; const g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.88), new THREE.MeshBasicMaterial({ map: t })), b = new THREE.Mesh(new THREE.BoxGeometry(4.86, 3.14, .2), neon(cw[i])), c = [-1.7, 1.7].map(x => { const q = new THREE.Mesh(new THREE.BoxGeometry(.04, 9, .04), dk); q.position.set(x, 6, -.1); return q; }); b.position.z = -.12; g.add(m, b, ...c); g.position.set(i % 2 ? -.5 : .5, small ? 4.15 : 3.95, rowC(CAMC, .215 + i * .115 + .055)[2] - (small ? 7.6 : 6.6)); g.userData.m = m; town.add(g); return g; });
+  const boards = SHOW.slice(3).map((w, i) => { const t = load.load(w.img); t.colorSpace = THREE.NoColorSpace; const g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.88), new THREE.MeshBasicMaterial({ map: t })), b = new THREE.Mesh(new THREE.BoxGeometry(4.86, 3.14, .2), neon(cw[i])), c = [-1.7, 1.7].map(x => { const q = new THREE.Mesh(new THREE.BoxGeometry(.04, 9, .04), dk); q.position.set(x, 6, -.1); return q; }); b.position.z = -.12; g.add(m, b, ...c); g.position.set(i % 2 ? -.5 : .5, small ? 4.15 : 3.95, rowC(CAMC, .215 + i * .115 + .055)[2] - (small ? 7.6 : 6.6)); g.userData.m = m; town.add(g); return g; });
 
   /* ---- 4. kintsugi ---- */
   const kin = new THREE.Group(); sc.add(kin); kin.position.set(0, 0, -260);

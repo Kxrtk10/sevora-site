@@ -1,7 +1,7 @@
 /* TIDE. One sea of hexagon columns, six states. It is water at sunrise, it curls up into a tunnel around you, it speaks,
    it stands up as a night city, it rolls into a planet, and it settles as the SEVORA mark.
    Every shape is one formula on the graphics chip bending the same columns, so nothing is ever swapped or loaded. */
-import { MOTTO, WHAT, WHY, SAY, WORK, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
+import { MOTTO, WHAT, WHY, SAY, SHOW, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
 export const fonts = ['500 80px "Barlow C"', '400 18px "Barlow"'];
 export const needs3D = true;
 export const len = [2000, 1850];
@@ -13,7 +13,7 @@ const AT = [.095, .165, .235, .345, .41, .475], HOLD = .062;
 export function scene(el, { THREE, small }) {
   el.innerHTML = `<canvas class="tcv" aria-hidden="true"></canvas>
     <div class="tx" data-a="-1" data-b=".062"><h1 class="t-name">SEVORA</h1><p class="t-sub">${WHAT}</p><p>The world keeps moving. We help you keep up.</p></div>
-    ${WORK.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p} ${w.y}</p><a href="${w.href}">Step inside</a></div></div>`).join('')}
+    ${SHOW.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p} ${w.y}</p><a href="${w.href}">Step inside</a></div></div>`).join('')}
     ${[[.068, .088, SAY[3]], [.32, .336, SAY[0]], [.539, .562, SAY[1]], [.678, .705, WHY], [.806, .836, SAY[4]]].map(q => `<div class="tx quote" data-a="${q[0]}" data-b="${q[1]}"><h2>${q[2]}</h2></div>`).join('')}
     <div class="tx motto" data-a=".968" data-b="2"><h2>${MOTTO}</h2></div>
     <div class="tx" data-a=".572" data-b=".672"><h2 style="max-width:16em">This is what a phone call looks like</h2><p>Our AI helpers pick up, listen and book for you, day or night. Try any of our eleven demos.</p><div class="agents"><a href="${BASE}demos/voice.html">Talk to one</a><a href="${BASE}demos/autopilot.html">Watch eight run a café</a><a href="${BASE}demos/pitch.html">Practise a pitch</a><a href="${BASE}automations.html#demos">See all eleven</a></div></div>
@@ -76,7 +76,7 @@ export function scene(el, { THREE, small }) {
   const hex = R => { const s = new THREE.Shape(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * R, Math.sin(a) * R); } return s; };
   const R0 = small ? 2.1 : 2.9, face = new THREE.ShapeGeometry(hex(R0)); { const q = face.attributes.position, uv = face.attributes.uv; for (let i = 0; i < q.count; i++) uv.setXY(i, q.getX(i) / (R0 * 3.2) + .5, q.getY(i) / (R0 * 2) + .5); }
   const rim = new THREE.ExtrudeGeometry(hex(R0 * 1.06), { depth: .5, bevelEnabled: false }), zAt = p => -205 * span(p, 0, .82), midY = TUBE * .98;
-  const sites = WORK.map((w, i) => { const m = new THREE.Group(), tx = new THREE.TextureLoader().load(w.img), f = new THREE.Mesh(face, new THREE.MeshBasicMaterial({ map: tx, transparent: true })), b = new THREE.Mesh(rim, new THREE.MeshBasicMaterial({ color: col('#ffffff'), transparent: true })); b.position.z = -.53; m.add(b, f); m.position.z = zAt(AT[i] + HOLD * .62) - (small ? 11 : 9.5); f.userData.i = i; sc.add(m); return { m, f, b }; });
+  const sites = SHOW.map((w, i) => { const m = new THREE.Group(), tx = new THREE.TextureLoader().load(w.img), f = new THREE.Mesh(face, new THREE.MeshBasicMaterial({ map: tx, transparent: true })), b = new THREE.Mesh(rim, new THREE.MeshBasicMaterial({ color: col('#ffffff'), transparent: true })); b.position.z = -.53; m.add(b, f); m.position.z = zAt(AT[i] + HOLD * .62) - (small ? 11 : 9.5); f.userData.i = i; sc.add(m); return { m, f, b }; });
 
   //        at     sky        deep       crest      foam
   const DAY = [[0, '#f8c9b8', '#c14f6c', '#ff9d86', '#fff1df'], [.075, '#f8c9b8', '#c14f6c', '#ff9d86', '#fff1df'], [.14, '#a9dbf5', '#0d6a93', '#2fb0c9', '#ffffff'], [.27, '#a9dbf5', '#0d6a93', '#2fb0c9', '#ffffff'], [.305, '#f7e6d6', '#94506e', '#f0a08c', '#ffffff'], [.34, '#ffe08a', '#d8432f', '#ff8a3c', '#fff0b8'], [.44, '#ff9ec4', '#7b2a9d', '#e2539f', '#ffe3a8'], [.53, '#6a55b8', '#2c1f7a', '#8a5fd6', '#ffc9d8'], [.66, '#33268a', '#1a1460', '#5b46c4', '#ff9fc0'], [.73, '#0c1440', '#10174a', '#2b3a8c', '#ffd98a'], [.80, '#0c1440', '#10174a', '#2b3a8c', '#ffd98a'], [.85, '#071a33', '#0b4f7d', '#22a3b8', '#eafcff'], [.90, '#071a33', '#0b4f7d', '#22a3b8', '#eafcff'], [.94, '#071a33', '#061530', '#12386b', '#bfe0ff'], [1, '#071a33', '#061530', '#12386b', '#bfe0ff']].map(x => [x[0], ...x.slice(1).map(col)]);
@@ -85,7 +85,7 @@ export function scene(el, { THREE, small }) {
   function resize(w, h) { W = w; H = h; r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.setSize(W, H, false); cam.aspect = W / H; cam.fov = W < H ? 62 : 50; cam.updateProjectionMatrix(); }
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -2), hit = new THREE.Vector3(), P = new THREE.Vector3(), L = new THREE.Vector3(), upv = new THREE.Vector3(), tmp = new THREE.Vector3();
   const move = e => { tx = e.clientX / W * 2 - 1; ty = -(e.clientY / H * 2 - 1); lastMove = now; };
-  const click = e => { v2.set(e.offsetX / W * 2 - 1, -(e.offsetY / H * 2 - 1)); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(sites.filter(x => x.m.visible).map(x => x.f))[0]; if (h && h.object.material.opacity > .6 && h.distance < 24) visit(WORK[h.object.userData.i].href); };
+  const click = e => { v2.set(e.offsetX / W * 2 - 1, -(e.offsetY / H * 2 - 1)); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(sites.filter(x => x.m.visible).map(x => x.f))[0]; if (h && h.object.material.opacity > .6 && h.distance < 24) visit(SHOW[h.object.userData.i].href); };
   addEventListener('pointermove', move); cv.addEventListener('click', click);
 
   function set(p, t, dt, rush = 0, opt = {}) {
