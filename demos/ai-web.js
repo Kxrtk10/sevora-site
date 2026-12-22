@@ -60,6 +60,23 @@
     return { text: 'Done.' };
   }
 
+  /* ask for structured data: json(prompt) -> object. Checks the reply really is JSON and retries once, shorter. */
+  function parse(t) {
+    const a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a < 0 || b <= a) throw fail('bad_json');
+    try { return JSON.parse(t.slice(a, b + 1)); }
+    catch (e) { try { return JSON.parse(t.slice(a, b + 1).replace(/,\s*([}\]])/g, '$1')); } catch (e2) { throw fail('bad_json'); } }
+  }
+  sample.json = async (prompt) => {
+    const system = String(prompt).slice(0, 19900);
+    for (let i = 0; ; i++) {
+      const ask = i ? 'Return the JSON object only, valid and complete. Keep every text field very short.' : 'Return the JSON object only. No markdown, no commentary.';
+      const out = await post({ system, messages: [{ role: 'user', content: ask }], tools: [], site: SITE });
+      try { return parse(out.text || ''); } catch (e) { if (i) throw e; }
+    }
+  };
+  sample.ready = wake;
+
   // the demos ask whether tools are supported before switching to "Live AI"
   sample.limits = async () => ((await wake()) ? { tools: true } : { tools: false });
   window.SevAI = sample;

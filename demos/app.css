@@ -1,0 +1,43 @@
+/* SEVORA app shell: shared by Pitch Practice and Growth Desk. Single dark look by choice. */
+:root{color-scheme:dark;
+--ink:#0b0a09;--ink2:#131210;--card:#171512;--card2:#1f1c18;--line:rgba(239,233,223,.12);--line2:rgba(239,233,223,.24);--bone:#efe9df;--bone2:#d8d0c4;--mute:#a89f93;
+--gold:#d9a85f;--gold2:#f0c987;--sage:#8fbfa6;--ember:#f2895a;--sky:#8fb3d9;--plum:#c39bd3;
+--display:'Fraunces',Georgia,serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;min-width:0}
+.brand b{font-family:var(--display);font-weight:400;letter-spacing:.32em;font-size:15px}
+.brand span{font-size:14px;color:var(--mute);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line2);font-size:15px;font-weight:500;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold2)}
+.btn.primary{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.btn.primary:hover:not(:disabled){background:var(--gold2);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+h1,h2,h3{font-family:var(--display);font-weight:340;letter-spacing:-.015em;text-wrap:balance;line-height:1.1}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.02}
+h1 em,h2 em{color:var(--gold2)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:21px}
+.sub{color:var(--bone2);max-width:58ch;font-size:17px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.field{display:grid;gap:7px;min-width:0}
+.field>span,.legend{font-size:14px;color:var(--bone2);font-weight:500}
+input[type=text],textarea,select{width:100%;background:var(--ink2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:16px}
+textarea{resize:vertical;min-height:92px}
+input::placeholder,textarea::placeholder{color:#7f776d}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);font-size:15px;color:var(--bone2)}
+.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone);font-weight:550}
+.msg{border:1px solid rgba(242,137,90,.5);background:rgba(242,137,90,.08);border-radius:12px;padding:12px 14px;font-size:15px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--gold);animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(1turn)}}
+footer.wrap{border-top:1px solid var(--line);margin-top:72px;padding-block:22px 40px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1.6s!important;transition:none!important}}

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09">
 <script>var SEVORA_WA="919849013025";</script>
+<script src="ai-web.js"></script>
 </head>
 <body>
 <title>Decision Desk — SEVORA</title>
@@ -269,6 +270,8 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
 @media(max-width:1000px){.cc{grid-template-columns:1fr}.cc .col.r{order:-1}.hero{grid-template-columns:1fr}.proof{border-left:0;padding-left:0;border-top:1px solid var(--line2);padding-top:18px}.steps{grid-template-columns:1fr 1fr}.levels,.price{grid-template-columns:1fr}}
 @media(max-width:620px){.bar .mode,#allDemos{display:none!important}.bar .brand span{display:none}.bar .btn.primary{padding:10px 14px;font-size:13.5px}.steps{grid-template-columns:1fr}.nums b{font-size:17px}.story{flex-wrap:wrap;gap:8px 12px}.story p{flex-basis:100%;order:3;font-size:14px}.story .ctl{margin-left:auto}.arow{grid-template-columns:1fr}.seg{justify-self:start}.tr div{grid-template-columns:minmax(0,1fr) auto}.tr div>:nth-child(2),.tr div>:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mine{margin-bottom:14px;border:1px solid var(--line);border-radius:14px}.mine summary{padding:13px 15px;cursor:pointer;font-size:15px;color:var(--bone2)}.mineb{display:grid;gap:12px;padding:2px 15px 15px}.mineb label{display:grid;gap:6px;font-size:14px;color:var(--bone2)}.mineb input,.mineb textarea{width:100%;font:inherit;font-size:16px;color:var(--bone);background:var(--ink2);border:1px solid var(--line2);border-radius:11px;padding:11px 13px}.mineb .row{display:flex;flex-wrap:wrap;gap:8px}
+.ask,.askf,.mine{min-width:0}.ask>*{min-width:0;max-width:100%}.askf input{min-width:0;flex:1 1 0;width:0}
 </style>
 
 <header class="wrap bar">
@@ -328,6 +331,10 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
       <div class="panel" id="pAsk">
         <div class="ph"><h2>Ask the network</h2><span>any business question</span></div>
         <div class="ask">
+          <details class="mine" id="mine"><summary id="mineS">Use my business instead of the café</summary><div class="mineb">
+            <label>What is your business?<input type="text" id="mType" maxlength="160" placeholder="e.g. a 2-chair dental clinic in Kondapur"></label>
+            <label>What should the agents know?<textarea id="mData" maxlength="900" rows="3" placeholder="Rough numbers are fine: monthly sales, main costs, what’s going well, what isn’t."></textarea></label>
+            <div class="row"><button class="btn primary sm" type="button" id="mUse">Use this</button><button class="btn sm" type="button" id="mBack" hidden>Back to the café</button></div></div></details>
           <form class="askf" id="askF"><label for="askIn" style="position:absolute;left:-9999px">Your question</label><input id="askIn" autocomplete="off" placeholder="e.g. Should we open a second outlet?"><button class="btn primary sm" type="submit">Ask</button></form>
           <div class="qchips" id="preQ"></div>
           <p class="note" id="askNote"></p>
@@ -559,7 +566,7 @@ async function approveLow(){for(const d of S.dec.filter(d=>!d.state&&d.risk==='l
 /* ---------- ask the network ---------- */
 let sample=null,live=false;
 async function ask(q){q=String(q).trim();if(!q||S.asking)return;S.asking=true;$('#askIn').value='';
-  const pre=PREPARED.find(p=>p.q.toLowerCase()===q.toLowerCase());
+  const pre=!MINE&&PREPARED.find(p=>p.q.toLowerCase()===q.toLowerCase());
   const id='a'+Date.now();$('#answers').insertAdjacentHTML('afterbegin',`<div class="dc" id="w-${id}"><div class="tags"><span class="chip">Your question</span></div><h3>${esc(q)}</h3><div class="exec" id="wl-${id}"></div></div>`);
   const log=(a,t)=>{$('#wl-'+id).insertAdjacentHTML('beforeend',`<div class="step ok"><i>✓</i><div>${esc(t)}<small>${AG.find(g=>g.id===a).n} agent</small></div></div>`)};
   try{
@@ -570,9 +577,10 @@ async function ask(q){q=String(q).trim();if(!q||S.asking)return;S.asking=true;$(
     card.id=id;S.extra[id]=card;$('#w-'+id).outerHTML=cardHTML(card,true);feed(`The network answered: <b>${esc(q)}</b>`,'ask')
   }catch(e){$('#w-'+id)?.remove();$('#askNote').textContent=e&&e.code==='rate_limited'?'The network is busy. Try again in a minute.':'That analysis didn’t finish. Try again, or pick one of the prepared questions.'}
   S.asking=false}
-async function liveAnalysis(q,log){const data=JSON.stringify(BIZ);const tier={modelTier:'default'};
+let MINE=null;
+async function liveAnalysis(q,log){const data=MINE?`(as described by the owner) ${MINE.data||'no numbers given'}`:JSON.stringify(BIZ);const tier={modelTier:'default'};
   const step=async(a,msg,prompt)=>{agState(a,'work',msg);pulse('coord',a);const r=await sample.json(prompt,tier);agState(a,'',AG.find(g=>g.id===a).r);log(a,msg);return r};
-  const base=`You are one agent in a team advising the owner of ${BIZ.name}, a ${BIZ.type} in ${BIZ.area}. Business data (monthly, INR): ${data}. Owner's question: "${q}". Use only this data plus clearly labelled general knowledge; never invent precise local statistics, and label any outside figure "illustrative". Answer with JSON only.`;
+  const base=`You are one agent in a team advising the owner of ${MINE?MINE.type:`${BIZ.name}, a ${BIZ.type} in ${BIZ.area}`}. Business data (monthly, INR): ${data}. Owner's question: "${q}". Use only this data plus clearly labelled general knowledge; never invent precise local statistics, and label any outside figure "illustrative". If a number you need is missing, say what you assumed. Answer with JSON only.`;
   const r=await step('research','Pulling the facts that matter',`${base}\nYou are the Research agent. Return {"facts":[["fact","source"]...] (3 items, source is "your data" or "illustrative benchmark"), "assumptions":["..."]}.`);
   const f=await step('finance','Working out the money',`${base}\nResearch found: ${JSON.stringify(r)}.\nYou are the Finance agent. Return {"math":[["label","value"]...] (4-6 rows showing the working), "monthly_impact_inr": number or null, "one_time_cost_inr": number, "payback": "short text"}.`);
   const k=await step('risk','Modelling the worst case',`${base}\nResearch: ${JSON.stringify(r)}. Finance: ${JSON.stringify(f)}.\nYou are the Risk agent. Return {"risk":"low"|"med"|"high","worst_case":"one or two sentences with rupees","confidence":0-100}.`);
@@ -653,13 +661,16 @@ $('#runBtn').onclick=()=>{if(!story.on)runReview()};$('#approveLow').onclick=()=
 $('#askF').onsubmit=e=>{e.preventDefault();if(!story.on)ask($('#askIn').value)};
 $('#preQ').innerHTML=PREPARED.map((p,i)=>`<button type="button" data-pq="${i}">${esc(p.q)}</button>`).join('');
 $('#preQ').onclick=e=>{const b=e.target.closest('[data-pq]');if(b&&!story.on)ask(PREPARED[+b.dataset.pq].q)};
-function resetAll(){S={dec:[],extra:{},reviewed:false,track:TRACK.map(t=>t.slice())};AUTO.forEach((a,i)=>a.v=[2,2,1,0,0,0][i]);drawNet();drawAgents();drawAuto();$('#feed').innerHTML='';seedFeed();
+function resetAll(){if(MINE)$('#mBack').click();S={dec:[],extra:{},reviewed:false,track:TRACK.map(t=>t.slice())};AUTO.forEach((a,i)=>a.v=[2,2,1,0,0,0][i]);drawNet();drawAgents();drawAuto();$('#feed').innerHTML='';seedFeed();
   S.dec=decisions();$('#cards').innerHTML=S.dec.map(d=>cardHTML(d)).join('');$('#answers').innerHTML='';$('#askNote').textContent='';$('#runBtn').textContent='Replay this week’s review';refreshCount();drawTrack();feed('Weekly review finished at 7:02 AM: 3 decisions are waiting for you.');apStatic()}
-function setMode(){$('#mode').classList.toggle('live',live);$('#mode').lastChild.textContent=live?'Live AI':'Demo mode';$('#askNote').textContent=live?'Live: any question runs a real four-agent analysis on the café’s data.':''}
+function setMode(){$('#mode').classList.toggle('live',live);$('#mode').lastChild.textContent=live?'Live AI':'Demo mode';askNote();$('#mine').hidden=!live}
+function askNote(){$('#askNote').textContent=!live?'':MINE?`Live: answers are about ${MINE.type}. Treat them as a starting point, since the agents only know what you typed.`:'Live: any question runs a real four-agent analysis on the café’s data.';$('#preQ').hidden=!!MINE}
+$('#mUse').onclick=()=>{const t=$('#mType').value.trim();if(!t){$('#mType').focus();return}MINE={type:t,data:$('#mData').value.trim()};$('#mineS').textContent='Using: '+t;$('#mBack').hidden=false;$('#mine').open=false;askNote();$('#askIn').placeholder='Ask something you’re deciding right now';$('#askIn').focus()};
+$('#mBack').onclick=()=>{MINE=null;$('#mineS').textContent='Use my business instead of the café';$('#mBack').hidden=true;$('#mine').open=false;askNote()};
 function contact(){const C=window.SEV_CONTACT||{};const msg=encodeURIComponent('Hi SEVORA, I saw the Decision Desk demo and would like to know more.');
   if(C.whatsapp){$('#waBtn').href=`https://wa.me/${C.whatsapp}?text=${msg}`;$('#waNum').textContent='WhatsApp: +'+C.whatsapp.replace(/^(\d{2})(\d{5})(\d+)/,'$1 $2 $3')}else{$('#waBtn').removeAttribute('href');$('#waNum').textContent='WhatsApp number coming soon'}}
 resetAll();contact();setMode();
-(async()=>{try{sample=window.claude?await window.claude.use('sample'):null;if(sample){const lim=await sample.limits().catch(()=>null);live=!!lim}}catch(e){live=false}setMode()})();
+(async()=>{try{const inC=!!window.claude;sample=inC?await window.claude.use('sample'):(window.SevAI||null);if(sample){const lim=await sample.limits().catch(()=>null);live=inC?!!lim:!!(lim&&lim.tools)}}catch(e){live=false}setMode()})();
 })();
 </script>
 

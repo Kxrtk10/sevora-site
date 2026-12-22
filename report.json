@@ -1,0 +1,1152 @@
+[
+ {
+  "pg": "index.html",
+  "nm": "phone",
+  "loadMs": 775,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [
+   "VIDEO.",
+   "DIV.spin-it",
+   "A.door"
+  ],
+  "brokenImgs": [],
+  "heightScreens": 24.4,
+  "longFrames": 0,
+  "worstFrameMs": 33,
+  "frames": 337,
+  "placeholders": [
+   "COMING SOON"
+  ]
+ },
+ {
+  "pg": "index.html",
+  "nm": "laptop",
+  "loadMs": 766,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [
+   "VIDEO.",
+   "VIDEO.",
+   "DIV.spin-it"
+  ],
+  "brokenImgs": [],
+  "heightScreens": 21.5,
+  "longFrames": 66,
+  "worstFrameMs": 234,
+  "frames": 67,
+  "placeholders": [
+   "COMING SOON"
+  ]
+ },
+ {
+  "pg": "websites.html",
+  "nm": "phone",
+  "loadMs": 436,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 11.2,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 233,
+  "placeholders": []
+ },
+ {
+  "pg": "websites.html",
+  "nm": "laptop",
+  "loadMs": 225,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 8.9,
+  "longFrames": 15,
+  "worstFrameMs": 167,
+  "frames": 108,
+  "placeholders": []
+ },
+ {
+  "pg": "work.html",
+  "nm": "phone",
+  "loadMs": 159,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 13.5,
+  "longFrames": 0,
+  "worstFrameMs": 33,
+  "frames": 266,
+  "placeholders": []
+ },
+ {
+  "pg": "work.html",
+  "nm": "laptop",
+  "loadMs": 387,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 9,
+  "longFrames": 11,
+  "worstFrameMs": 233,
+  "frames": 118,
+  "placeholders": []
+ },
+ {
+  "pg": "automations.html",
+  "nm": "phone",
+  "loadMs": 411,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [
+   "svg.[object SVGAnimatedString]",
+   "path.[object SVGAnimatedString]",
+   "g.[object SVGAnimatedString]"
+  ],
+  "brokenImgs": [],
+  "heightScreens": 20.9,
+  "longFrames": 0,
+  "worstFrameMs": 33,
+  "frames": 332,
+  "placeholders": []
+ },
+ {
+  "pg": "automations.html",
+  "nm": "laptop",
+  "loadMs": 453,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 10.9,
+  "longFrames": 1,
+  "worstFrameMs": 83,
+  "frames": 184,
+  "placeholders": []
+ },
+ {
+  "pg": "contact.html",
+  "nm": "phone",
+  "loadMs": 420,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 3.6,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 97,
+  "placeholders": []
+ },
+ {
+  "pg": "contact.html",
+  "nm": "laptop",
+  "loadMs": 474,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 2.4,
+  "longFrames": 0,
+  "worstFrameMs": 50,
+  "frames": 72,
+  "placeholders": []
+ },
+ {
+  "pg": "ai-for-business.html",
+  "nm": "phone",
+  "loadMs": 407,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 9.7,
+  "longFrames": 0,
+  "worstFrameMs": 33,
+  "frames": 203,
+  "placeholders": []
+ },
+ {
+  "pg": "ai-for-business.html",
+  "nm": "laptop",
+  "loadMs": 430,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 6.9,
+  "longFrames": 0,
+  "worstFrameMs": 50,
+  "frames": 139,
+  "placeholders": []
+ },
+ {
+  "pg": "about.html",
+  "nm": "phone",
+  "loadMs": 377,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 7.9,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 171,
+  "placeholders": []
+ },
+ {
+  "pg": "about.html",
+  "nm": "laptop",
+  "loadMs": 429,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 6,
+  "longFrames": 0,
+  "worstFrameMs": 33,
+  "frames": 127,
+  "placeholders": []
+ },
+ {
+  "pg": "products.html",
+  "nm": "phone",
+  "loadMs": 410,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 13.5,
+  "longFrames": 0,
+  "worstFrameMs": 33,
+  "frames": 269,
+  "placeholders": []
+ },
+ {
+  "pg": "products.html",
+  "nm": "laptop",
+  "loadMs": 229,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 8.8,
+  "longFrames": 5,
+  "worstFrameMs": 83,
+  "frames": 145,
+  "placeholders": []
+ },
+ {
+  "pg": "custom.html",
+  "nm": "phone",
+  "loadMs": 129,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 11.4,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 232,
+  "placeholders": []
+ },
+ {
+  "pg": "custom.html",
+  "nm": "laptop",
+  "loadMs": 431,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 7.8,
+  "longFrames": 1,
+  "worstFrameMs": 50,
+  "frames": 162,
+  "placeholders": []
+ },
+ {
+  "pg": "work/aligna/",
+  "nm": "phone",
+  "loadMs": 1386,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "TABLE.",
+   "THEAD.",
+   "TR."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 17.2,
+  "longFrames": 7,
+  "worstFrameMs": 150,
+  "frames": 312,
+  "placeholders": []
+ },
+ {
+  "pg": "work/aligna/",
+  "nm": "laptop",
+  "loadMs": 1097,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 14.7,
+  "longFrames": 3,
+  "worstFrameMs": 67,
+  "frames": 323,
+  "placeholders": []
+ },
+ {
+  "pg": "work/arete/",
+  "nm": "phone",
+  "loadMs": 1088,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "BUTTON.day",
+   "BUTTON.day",
+   "SPAN."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 30.3,
+  "longFrames": 0,
+  "worstFrameMs": 33,
+  "frames": 330,
+  "placeholders": []
+ },
+ {
+  "pg": "work/arete/",
+  "nm": "laptop",
+  "loadMs": 1533,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 27.5,
+  "longFrames": 1,
+  "worstFrameMs": 50,
+  "frames": 268,
+  "placeholders": []
+ },
+ {
+  "pg": "work/atelier/",
+  "nm": "phone",
+  "loadMs": 1116,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "DIV.pin-dot",
+   "BUTTON.",
+   "DIV.pin-dot l"
+  ],
+  "brokenImgs": [],
+  "heightScreens": 21.5,
+  "longFrames": 0,
+  "worstFrameMs": 50,
+  "frames": 319,
+  "placeholders": []
+ },
+ {
+  "pg": "work/atelier/",
+  "nm": "laptop",
+  "loadMs": 1048,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 18.8,
+  "longFrames": 3,
+  "worstFrameMs": 100,
+  "frames": 347,
+  "placeholders": []
+ },
+ {
+  "pg": "work/halcyon/",
+  "nm": "phone",
+  "loadMs": 1053,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "SPAN.",
+   "I.",
+   "SPAN."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 14.6,
+  "longFrames": 7,
+  "worstFrameMs": 67,
+  "frames": 276,
+  "placeholders": []
+ },
+ {
+  "pg": "work/halcyon/",
+  "nm": "laptop",
+  "loadMs": 906,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "SPAN.",
+   "I.",
+   "SPAN."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 12.6,
+  "longFrames": 0,
+  "worstFrameMs": 50,
+  "frames": 321,
+  "placeholders": []
+ },
+ {
+  "pg": "work/kaapi/",
+  "nm": "phone",
+  "loadMs": 1259,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "DIV.row",
+   "SPAN.",
+   "SPAN."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 11.7,
+  "longFrames": 7,
+  "worstFrameMs": 83,
+  "frames": 235,
+  "placeholders": []
+ },
+ {
+  "pg": "work/kaapi/",
+  "nm": "laptop",
+  "loadMs": 1390,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "DIV.row",
+   "SPAN.",
+   "SPAN."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 9.4,
+  "longFrames": 3,
+  "worstFrameMs": 67,
+  "frames": 186,
+  "placeholders": []
+ },
+ {
+  "pg": "work/tessera/",
+  "nm": "phone",
+  "loadMs": 1205,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "IMG.",
+   "IMG.",
+   "IMG."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 24.4,
+  "longFrames": 1,
+  "worstFrameMs": 50,
+  "frames": 324,
+  "placeholders": []
+ },
+ {
+  "pg": "work/tessera/",
+  "nm": "laptop",
+  "loadMs": 1734,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 21.1,
+  "longFrames": 1,
+  "worstFrameMs": 50,
+  "frames": 364,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/autopilot.html",
+  "nm": "phone",
+  "loadMs": 396,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 9.7,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 199,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/autopilot.html",
+  "nm": "laptop",
+  "loadMs": 403,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 4.9,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 123,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/cafe.html",
+  "nm": "phone",
+  "loadMs": 404,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "DIV.it",
+   "DIV.ph",
+   "B."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 5.5,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 127,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/cafe.html",
+  "nm": "laptop",
+  "loadMs": 208,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 3.7,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 100,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/d2c.html",
+  "nm": "phone",
+  "loadMs": 378,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "BUTTON.",
+   "BUTTON.",
+   "BUTTON."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 5.8,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 134,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/d2c.html",
+  "nm": "laptop",
+  "loadMs": 390,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 3.9,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 106,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/decision.html",
+  "nm": "phone",
+  "loadMs": 381,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 14.4,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 280,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/decision.html",
+  "nm": "laptop",
+  "loadMs": 409,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 6.9,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 158,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/dental.html",
+  "nm": "phone",
+  "loadMs": 374,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "BUTTON.",
+   "BUTTON.",
+   "BUTTON."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 5.5,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 127,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/dental.html",
+  "nm": "laptop",
+  "loadMs": 379,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 3.8,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 103,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/growth.html",
+  "nm": "phone",
+  "loadMs": 325,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 2.6,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 78,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/growth.html",
+  "nm": "laptop",
+  "loadMs": 335,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 1.7,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 64,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/gym.html",
+  "nm": "phone",
+  "loadMs": 381,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "BUTTON.",
+   "BUTTON.",
+   "BUTTON."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 5.6,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 129,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/gym.html",
+  "nm": "laptop",
+  "loadMs": 390,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 3.8,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 103,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/interiors.html",
+  "nm": "phone",
+  "loadMs": 380,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "BUTTON.",
+   "BUTTON.",
+   "BUTTON."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 5.8,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 132,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/interiors.html",
+  "nm": "laptop",
+  "loadMs": 377,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 3.9,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 103,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/pitch.html",
+  "nm": "phone",
+  "loadMs": 335,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 2,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 67,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/pitch.html",
+  "nm": "laptop",
+  "loadMs": 335,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com",
+   "sevora-core.onrender.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 1.1,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 54,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/realestate.html",
+  "nm": "phone",
+  "loadMs": 405,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [
+   "BUTTON.",
+   "BUTTON.",
+   "BUTTON."
+  ],
+  "brokenImgs": [],
+  "heightScreens": 5.6,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 130,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/realestate.html",
+  "nm": "laptop",
+  "loadMs": 156,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "sevora-core.onrender.com",
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 3.8,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 103,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/voice.html",
+  "nm": "phone",
+  "loadMs": 122,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 5.9,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 135,
+  "placeholders": []
+ },
+ {
+  "pg": "demos/voice.html",
+  "nm": "laptop",
+  "loadMs": 372,
+  "errs": [
+   "console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "fail404": [],
+  "extBlocked": [
+   "fonts.googleapis.com"
+  ],
+  "overflow": "",
+  "wide": [],
+  "brokenImgs": [],
+  "heightScreens": 3.2,
+  "longFrames": 0,
+  "worstFrameMs": 17,
+  "frames": 94,
+  "placeholders": []
+ }
+]
