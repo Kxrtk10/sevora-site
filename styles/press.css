@@ -63,3 +63,4 @@
 .letter .ft a{padding:4px 0}
 .p-hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#f6dccb;font-size:17px}
 .calm .bar[data-w=press]{--chip:#fff3ea;--chipline:1px solid #1c1719;--ctabg:#1c1719;--ctaink:#f6dccb;--bar:#1c1719}
+.clip.lead{background:#1c1719;color:#f6dccb;font-size:calc(var(--cl)*.07)}

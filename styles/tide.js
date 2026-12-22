@@ -1,22 +1,24 @@
 /* TIDE. One sea of hexagon columns, six states. It is water at sunrise, it curls up into a tunnel around you, it speaks,
    it stands up as a night city, it rolls into a planet, and it settles as the SEVORA mark.
    Every shape is one formula on the graphics chip bending the same columns, so nothing is ever swapped or loaded. */
-import { WORK, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
+import { MOTTO, WHY, SAY, WORK, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
 export const fonts = ['500 80px "Barlow C"', '400 18px "Barlow"'];
 export const needs3D = true;
-export const len = [1500, 1400];
+export const len = [2000, 1850];
 export const tailTone = { bar: '#fff', ctabg: '#e2b266', ctaink: '#071a33' };
-export const tail = () => `<section class="tend" id="talk"><div><h2>Your constant in an evolving world</h2><p>Tell us the problem in your own words. We build the smallest thing that fixes it, and stay to make it better.</p><p>A person replies within one working day.</p><p><a href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a><br><a href="https://wa.me/919849013025" target="_blank" rel="noopener">WhatsApp +91 98490 13025</a></p></div>${enquiry('tide')}</section>`;
+export const tail = () => `<section class="tend" id="talk"><div><h2>So, what’s slowing you down?</h2><p>Tell us the problem in your own words. We build the smallest thing that fixes it, and stay to make it better.</p><p>A person replies within one working day.</p><p><a href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a><br><a href="https://wa.me/919849013025" target="_blank" rel="noopener">WhatsApp +91 98490 13025</a></p></div>${enquiry('tide')}</section>`;
 
 // when each of the six sites passes: three over open water, three inside the tunnel
 const AT = [.095, .165, .235, .345, .41, .475], HOLD = .062;
 export function scene(el, { THREE, small }) {
   el.innerHTML = `<canvas class="tcv" aria-hidden="true"></canvas>
     <div class="tx" data-a="-1" data-b=".062"><h2>The world keeps moving</h2><p>We help you keep up, with websites, AI helpers and products that are easy to use. For any business, big or small.</p></div>
-    ${WORK.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p}</p><a href="${w.href}">Step inside</a></div></div>`).join('')}
+    ${WORK.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p} ${w.y}</p><a href="${w.href}">Step inside</a></div></div>`).join('')}
+    ${[[.068, .088, SAY[3]], [.302, .332, SAY[0]], [.539, .562, SAY[1]], [.678, .705, WHY], [.806, .836, SAY[4]]].map(q => `<div class="tx quote" data-a="${q[0]}" data-b="${q[1]}"><h2>${q[2]}</h2></div>`).join('')}
+    <div class="tx motto" data-a=".968" data-b="2"><h2>${MOTTO}</h2></div>
     <div class="tx" data-a=".572" data-b=".672"><h2 style="max-width:16em">This is what a phone call looks like</h2><p>Our AI helpers pick up, listen and book for you, day or night. Try any of our eleven demos.</p><div class="agents"><a href="${BASE}demos/voice.html">Talk to one</a><a href="${BASE}demos/autopilot.html">Watch eight run a café</a><a href="${BASE}demos/pitch.html">Practise a pitch</a><a href="${BASE}automations.html#demos">See all eleven</a></div></div>
     <div class="tx slab" data-a=".712" data-b=".80"><h2>We build, then we stay</h2><p>You tell us the problem. We build the smallest thing that fixes it. We watch how it does, and make it better.</p></div>
-    <div class="tx" data-a=".842" data-b=".898"><h2>From Hyderabad to anywhere</h2><p>Wherever your business is, we can work with you.</p></div>
+    <div class="tx" data-a=".842" data-b=".898"><h2>From Hyderabad to anywhere</h2><p>Wherever your business is, we can work with you. One small studio, built to travel.</p></div>
     <p class="t-hint">Scroll to fly</p>`;
   const cv = el.querySelector('.tcv'), hint = el.querySelector('.t-hint'), texts = [...el.querySelectorAll('.tx')].map(e => ({ e, a: +e.dataset.a, b: +e.dataset.b }));
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: !small, powerPreference: 'high-performance' }); r.outputColorSpace = THREE.LinearSRGBColorSpace;

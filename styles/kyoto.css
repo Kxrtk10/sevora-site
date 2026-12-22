@@ -1,0 +1,25 @@
+[data-w=kyoto]{--bg:#1f3157;--ink:#ffffff;--body:'Instrument Sans',system-ui,sans-serif;--head:'Shippori','Shippori JP',serif;--round:2px;--chip:#fff;--chipink:#1a1c2c;--chipline:0;--ctabg:#d9391c;--ctaink:#fff;--hw:600}
+.scene[data-w=kyoto],.ktail{font-family:var(--body);color:#fff}
+.kcv{width:100%;height:100%}
+.scene[data-w=kyoto] .ct{color:var(--tc,#fff)}
+.scene[data-w=kyoto] .ct h2{letter-spacing:-.01em;line-height:1.1;font-size:clamp(34px,min(5.6vw,10svh),92px)}
+.scene[data-w=kyoto] .ct.card{background:#1a1c2c;color:#fff}
+.scene[data-w=kyoto] .ct.card h2{font-size:clamp(29px,min(3.6vw,6.6svh),54px)}
+.scene[data-w=kyoto] .ct.card a.go,.scene[data-w=kyoto] .ct .list a{background:#d9391c;color:#fff}
+.jp{font-family:'Shippori JP','Shippori',serif;font-weight:600}
+.ct p.jp{font-size:clamp(20px,2vw,30px)}
+.shoji{z-index:4;overflow:hidden}
+.shoji i{position:absolute;top:0;bottom:0;width:26%;background-color:#f7f5f1;border:max(7px,.7vw) solid #2a1d18;background-image:linear-gradient(#2a1d18 0 0),linear-gradient(#2a1d18 0 0),linear-gradient(#2a1d18 0 0),linear-gradient(#2a1d18 0 0),linear-gradient(#2a1d18 0 0),linear-gradient(#2a1d18 0 0);background-repeat:no-repeat;background-size:3px 100%,3px 100%,100% 3px,100% 3px,100% 3px,100% 3px;background-position:33.3% 0,66.6% 0,0 20%,0 40%,0 60%,0 80%;box-shadow:0 0 40px rgba(0,0,0,.35)}
+.scene>.ct.kopen{z-index:6;color:#1a1c2c}
+.kopen .plate{display:inline-block;background:#f7f5f1;padding:.5em .8em .6em;border:3px solid #2a1d18}
+.kopen b{display:block;font:600 clamp(80px,17svh,170px)/1 'Shippori JP',serif;color:#d9391c}
+.ktail{background:#f7f5f1;color:#1a1c2c;padding:90px max(22px,6vw) 130px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px 7vw}
+.ktail h2{font:600 clamp(40px,5.8vw,96px)/1.05 var(--head)}
+.ktail p{margin-top:18px;font-size:18px;max-width:30em}
+.ktail .enq input,.ktail .enq textarea{border:0;border-bottom:2px solid #1a1c2c;background:#fff;padding:13px}
+.ktail .enq button{background:#d9391c;color:#fff;border-radius:2px}
+@media(max-width:760px){.ktail{grid-template-columns:1fr}.shoji i{background-size:3px 100%,0 0,100% 3px,100% 3px,100% 3px,100% 3px;background-position:50% 0,0 0,0 20%,0 40%,0 60%,0 80%}}
+
+.kveil{position:absolute;inset:0;z-index:2;pointer-events:none}
+.scene[data-w=kyoto] .ct.top h2{max-width:11em;font-size:clamp(32px,min(4.4vw,8svh),74px)}
+@media(max-width:760px){.ct p.jp{font-size:15px}}

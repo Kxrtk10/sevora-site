@@ -15,8 +15,12 @@ export const WORK = [
   { s: 'kaapi',   n: 'Kaapi Theory',    kind: 'Café',            a: 'café',       p: 'Filter coffee ground, poured and served, one scroll at a time.' },
   { s: 'aligna',  n: 'Aligna Dental',   kind: 'Dental clinic',   a: 'clinic',     p: 'Clear aligners, explained beautifully and booked in a tap.' },
   { s: 'halcyon', n: 'Halcyon H1',      kind: 'Consumer tech',   a: 'headphones', p: 'Headphones that take themselves apart as you scroll.' }
-].map(w => ({ ...w, href: `${BASE}work/${w.s}/index.html`, img: `media/${w.s}.webp`, vid: `media/${w.s}.mp4` }));
+].map((w, i) => ({ ...w, y: ['People feel the place before they visit, so booking a free trial is the easy next step.', 'Buyers can stand in the living room before the building exists.', 'Clients see what their own home could become, and what it would cost.', 'You can almost smell it. Then the menu and the table booking are one tap away.', 'A scary treatment, made simple enough to say yes to.', 'Every part gets its moment, so the price makes sense.'][i], href: `${BASE}work/${w.s}/index.html`, img: `media/${w.s}.webp`, vid: `media/${w.s}.mp4` }));
 
+/* the words that matter most, said in every style */
+export const MOTTO = 'Your constant in an evolving world';
+export const WHY = 'Too many good businesses are told to be afraid of AI. We started SEVORA to turn that fear into help.';
+export const SAY = ['Every big name was once a small name that kept going.', 'Technology should serve people. Never the other way round.', 'Good work should never go unseen.', 'The world won’t slow down. You don’t have to run alone.', 'Small is how every great thing starts.'];
 export const HELPERS = [
   ['demos/voice.html', 'Night receptionist', 'Answers calls at 2 AM and books the visit.', 'Hear a call'],
   ['demos/cafe.html', 'Café concierge', 'Takes orders and table bookings by chat.', 'Order something'],
@@ -30,10 +34,12 @@ export const STEPS = ['You tell us the problem in your own words.', 'We build th
 
 export const STYLES = {
   signature: { n: 'Signature', d: 'Dark, gold and cinematic. The main site.', b: '#0f0d0b', i: '#f3e6cf', art: '<path d="M50 14 78 30v32L50 78 22 62V30Z" fill="none" stroke="#d9a85f" stroke-width="2"/><path d="M50 24v46" stroke="#d9a85f" stroke-width="3"/>' },
-  remix:     { n: 'Remix',     d: 'All four worlds in one unbroken trip.', b: '#20443f', i: '#ffffff', art: '<circle cx="30" cy="36" r="15" fill="#f1f3f2"/><path d="M46 22h30v36H46z" fill="#f6dccb"/><path d="M22 50h34v18H22z" fill="#ff3f8e"/><path d="M62 48l12 7v14l-12 7-12-7V55z" fill="#a8d8f2"/>' },
+  remix:     { n: 'Remix',     d: 'Every world, in one unbroken trip.', b: '#20443f', i: '#ffffff', art: '<circle cx="30" cy="36" r="15" fill="#f1f3f2"/><path d="M46 22h30v36H46z" fill="#f6dccb"/><path d="M22 50h34v18H22z" fill="#ff3f8e"/><path d="M62 48l12 7v14l-12 7-12-7V55z" fill="#a8d8f2"/>' },
   quiet:     { n: 'Quiet',     d: 'For people who like it simple. The journey of one dot.', b: '#f1f3f2', i: '#16211d', art: '<path d="M14 26h50M14 38h62M14 50h34" stroke="#16211d" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="#d93a1e"/>' },
   press:     { n: 'Press',     d: 'For people who trust paper. It folds, pops up and flies.', b: '#f3d6c3', i: '#1c1719', art: '<path d="M24 14h52v64H24z" fill="#fbe6d8" stroke="#1c1719" stroke-width="1.5"/><path d="M30 24h40M30 60h18M30 66h18M52 60h18M52 66h18M30 72h18" stroke="#1c1719" stroke-width="2"/><path d="M30 31h40v22H30z" fill="#1c1719"/>' },
-  loud:      { n: 'Loud',      d: 'For people who hate boring. It honks. It flips.', b: '#ff3f8e', i: '#1a1160', art: '<path d="M16 28h44v32H16z" fill="#ffc21a" stroke="#1a1160" stroke-width="3"/><path d="M60 38h16l8 10v12H60z" fill="#19c37d" stroke="#1a1160" stroke-width="3"/><circle cx="30" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/><circle cx="70" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/>' },
+  loud:      { n: 'Loud',      d: 'For people who hate boring. A supercar, no brakes.', b: '#ff3f8e', i: '#1a1160', art: '<path d="M16 28h44v32H16z" fill="#ffc21a" stroke="#1a1160" stroke-width="3"/><path d="M60 38h16l8 10v12H60z" fill="#19c37d" stroke="#1a1160" stroke-width="3"/><circle cx="30" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/><circle cx="70" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/>' },
+  noir:      { n: 'Noir',      d: 'For people who love black and white. A pawn becomes a queen.', b: '#ffffff', i: '#0a0a0a', art: '<path d="M20 20h15v15H20zM50 20h15v15H50zM35 35h15v15H35zM65 35h15v15H65zM20 50h15v15H20zM50 50h15v15H50zM35 65h15v15H35zM65 65h15v15H65z" fill="#0a0a0a"/>' },
+  kyoto:     { n: 'Kyoto',     d: 'For people who love craft. Broken things, mended in gold.', b: '#1f3157', i: '#ffffff', art: '<circle cx="50" cy="40" r="20" fill="#e2401f"/><path d="M14 34h72l-3 8H17zM22 48h56v6H22zM30 42h7v40h-7zM63 42h7v40h-7z" fill="#ffffff"/>' },
   tide:      { n: 'Tide',      d: 'For people who want tomorrow. A sea that becomes a tunnel, a city, a planet.', b: '#a8d8f2', i: '#0c2b45', art: '<g fill="#1c7fa8">' + [[20,62,16],[33,56,26],[46,60,18],[59,50,36],[72,57,24]].map(([x,y,h]) => `<path d="M${x-7} ${y}l7-4 7 4v${h}h-14z"/><path d="M${x-7} ${y}l7-4 7 4-7 4z" fill="#e9fbff"/>`).join('') + '</g>' }
 };
 const ORDER = Object.keys(STYLES);
@@ -89,33 +95,33 @@ let cur = null, live = null, busy = false;
 const mods = {}, sheets = {};
 
 function sheet(href) {
-  return sheets[href] ||= new Promise((ok, no) => {
+  return sheets[href] ||= new Promise((ok, no) => { const fail = e => { delete sheets[href]; no(e); };
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.media = 'not all';
-    l.onload = () => ok(l); l.onerror = no; document.head.append(l);
+    l.onload = () => ok(l); l.onerror = fail; document.head.append(l);
   });
 }
 async function ready(key) {
   const m = mods[key] ||= await import(`./${key}.js`);
-  const css = await Promise.all([key, ...(m.uses || [])].map(k => sheet(`styles/${k}.css`)));
-  css.forEach(l => { if (l.media !== 'all') { l.disabled = true; l.media = 'all'; } });   // loaded and waiting; painted only at the switch
+  const css = await Promise.all([key, ...(m.uses || [])].map(k => sheet(new URL(`./${k}.css`, import.meta.url).href)));
   let extra = null, calm = reduce.matches;
   if (m.needs3D && !calm) { try { if (!canGL()) throw 0; extra = await loadThree(); } catch (e) { calm = true; } }
   return { m, css, THREE: extra, calm };
 }
 /* what everyone gets when motion is off or 3D is missing: the same facts, standing still */
 function plain(key) {
-  return `<section class="plain"><h1>SEVORA helps any business work better with technology</h1>
+  return `<section class="plain"><h1>${MOTTO}</h1><p class="pl-why">SEVORA helps any business work better with technology. ${WHY}</p>
     <h2>Websites to walk through</h2><div class="pl-grid">${WORK.map(w => `<a href="${w.href}"><img src="${w.img}" alt=""><b>${w.n}</b><span>${w.p}</span></a>`).join('')}</div>
     <h2>AI helpers you can try</h2><ul>${HELPERS.map(h => `<li><a href="${h[0]}">${h[1]}</a>. ${h[2]}</li>`).join('')}</ul>
     <h2>Our own products</h2><ul>${PRODUCTS.map(h => `<li><b>${h[0]}</b>. ${h[1]}</li>`).join('')}</ul>
-    <h2>How it works</h2><ol>${STEPS.map(h => `<li>${h}</li>`).join('')}</ol></section>`;
+    <h2>How it works</h2><ol>${STEPS.map(h => `<li>${h}</li>`).join('')}</ol><h2>What we believe</h2>${SAY.map(h => `<p>${h}</p>`).join('')}</section>`;
 }
 function paint(key, kit) {
   if (live) { live.destroy(); live = null; }
-  for (const h in sheets) sheets[h].then(l => { l.disabled = !kit.css.includes(l); });
-  kit.css.forEach(l => { l.disabled = false; });
+  for (const h in sheets) sheets[h].then(l => { if (!kit.css.includes(l)) l.media = 'not all'; });
+  kit.css.forEach(l => { l.media = 'all'; });   // switched by media, so the new look applies at once and can be measured
   cur = key;
   html.dataset.style = key; html.classList.toggle('calm', kit.calm);
+  if (!kit.calm && typeof kit.m.scene !== 'function') throw new Error('old file for ' + key);
   const root = $('world'), bar = document.querySelector('.bar'); root.replaceChildren(); bar.removeAttribute('style');
   dress(key);
   $('panel').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); html.style.overflow = '';
@@ -144,10 +150,15 @@ function paint(key, kit) {
   };
   document.querySelector('meta[name=theme-color]').content = STYLES[key].b;
   $('cur').textContent = STYLES[key].n; $('say').textContent = STYLES[key].n + ' style';
-  live.resize();
+  live.resize(); const me = live; [350, 1400].forEach(d => setTimeout(() => { if (live === me) live.resize(); }, d));   // measure again once fonts have settled
 }
 /* the bar and picker wear the look of whichever world is on screen */
 export function dress(key) { [html, document.querySelector('.bar'), $('panel')].forEach(e => { if (e.dataset.w !== key) e.dataset.w = key; }); }
+/* lines of text that come and go with the scroll */
+export function captions(el, list) {
+  const all = list.map(o => { const d = document.createElement('div'); d.className = 'ct ' + o.c; d.innerHTML = o.h; el.append(d); return { d, ...o }; });
+  return (p, pad = .012) => all.forEach(x => { const i = x.a < 0 ? 1 : ease(span(p, x.a - pad, x.a + pad)), o = ease(span(p, x.b - pad, x.b + pad)), v = i * (1 - o); x.d.style.visibility = v > .01 ? 'visible' : 'hidden'; x.d.style.opacity = v; x.d.style.transform = `translateY(${(1 - i) * 26 - o * 26}px)`; });
+}
 export const show = (el, on) => { const v = on ? '' : 'none'; if (el.style.display !== v) el.style.display = v; return on; };
 async function go(key, first) {
   if (key === 'signature') { store.set(key); visit(BASE + 'index.html'); return; }
@@ -161,6 +172,8 @@ async function go(key, first) {
     store.set(key); if (!BASE) history.replaceState(null, '', '?style=' + key);
   } catch (e) {
     console.error(e);
+    // never leave an empty screen: show the same facts, standing still
+    try { const m = mods[key] || {}, css = await sheet(new URL(`./${key}.css`, import.meta.url).href).catch(() => null); paint(key, { m: { ...m, tail: typeof m.tail === 'function' && m.scene ? m.tail : null, scene: null }, css: css ? [css] : [], THREE: null, calm: true }); first = false; } catch (e2) { console.error(e2); }
     $('say').textContent = 'That style could not load.';
     if (first) location.replace('index.html');
   }

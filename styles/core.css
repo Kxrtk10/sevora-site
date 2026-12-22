@@ -1,3 +1,15 @@
+@font-face{font-family:'Bodoni';src:url(../media/fonts/bodoni.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Shippori';src:url(../media/fonts/shippori.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-0.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+7E55}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-1.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+706F}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-2.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+6CE2}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-3.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+754C}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-4.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+59CB,U+4E16,U+5E38}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-5.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+5473}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-6.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+9053,U+5186}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-7.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+5909}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-8.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+65B9}
+@font-face{font-family:'Shippori JP';src:url(../media/fonts/shippori-9.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+308F,U+306A,U+308B,U+3089,U+3002,U+3001,U+3044,U+306E}
 /* Shared chrome for every style: the top bar, the style picker, the enquiry form skeleton.
    Each style sets --bg, --ink, --pop and its own fonts; nothing here has an opinion about looks. */
 @font-face{font-family:'Instrument Sans';src:url(../media/fonts/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
@@ -33,14 +45,15 @@ img,video,canvas{display:block;max-width:100%}
 #panel{position:fixed;z-index:39;inset:0;padding:84px max(20px,5vw) 24px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 #panel[hidden]{display:none}
 #panel h2{font:600 clamp(26px,4vw,44px)/1.1 var(--head,var(--body));max-width:18ch;margin-bottom:22px;text-wrap:balance}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(56vh,410px);padding:18px;border:0;text-align:left;text-decoration:none;cursor:pointer;color:var(--ti);background:var(--tb);overflow:hidden;border-radius:4px}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.tile{min-width:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(56vh,410px);padding:16px;border:0;text-align:left;text-decoration:none;cursor:pointer;color:var(--ti);background:var(--tb);overflow:hidden;border-radius:4px}
 .tile svg{position:absolute;left:0;top:7%;width:100%;height:48%;pointer-events:none}
 .tile b,.tile span{position:relative}
 .tile b{font-size:24px;line-height:1.1;font-weight:600}
 .tile span{font-size:15px;line-height:1.4;margin-top:6px}
 .tile[aria-current=true]::after{content:'You are here';position:absolute;top:14px;left:18px;font-size:14px}
-@media(max-width:900px){.tiles{grid-template-columns:1fr}.tile{min-height:104px;padding:14px 45% 14px 16px}.tile svg{left:55%;width:45%;top:0;height:100%}.tile b{font-size:21px}.tile span{font-size:14px;margin-top:3px}.tile[aria-current=true]::after{top:10px;left:auto;right:12px}}
+@media(max-width:1300px) and (min-width:901px){.tiles{grid-template-columns:repeat(4,1fr)}.tile{min-height:250px}}
+@media(max-width:900px){.tiles{grid-template-columns:1fr}.tile{min-height:92px;padding:14px 45% 14px 16px}.tile svg{left:55%;width:45%;top:0;height:100%}.tile b{font-size:21px}.tile span{font-size:14px;margin-top:3px}.tile[aria-current=true]::after{top:10px;left:auto;right:12px}}
 
 /* enquiry form skeleton: each style dresses it */
 .enq{display:grid;gap:12px}
@@ -82,3 +95,16 @@ body:has(#panel:not([hidden])) a.ask{display:none}
 .plain li{margin:8px 0}
 .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
 .pl-grid a{text-decoration:none}.pl-grid b{display:block;margin-top:10px}
+.pl-why{font-size:21px;max-width:36em;margin-top:18px}
+/* captions used by Noir and Kyoto */
+.scene>.ct{inset:auto;position:absolute;z-index:5;visibility:hidden;left:max(22px,6vw);right:max(22px,6vw)}
+.ct h2{font:var(--hw,600) clamp(36px,min(6.6vw,12svh),112px)/1.02 var(--head);letter-spacing:-.02em;text-wrap:balance;max-width:12em}
+.ct p{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:34em;margin-top:14px}
+.ct.top{top:clamp(84px,13svh,130px)}.ct.bot{bottom:max(34px,6svh);padding-right:70px}
+.ct.mid{top:50%;translate:0 -50%;text-align:center}.ct.mid h2,.ct.mid p{margin-left:auto;margin-right:auto}
+.ct.card{right:auto;max-width:min(560px,calc(100vw - 116px));bottom:max(28px,5svh);padding:20px 24px 22px}
+.ct.card h2{font-size:clamp(30px,min(3.8vw,7svh),58px)}
+.ct a.go{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:0 20px;font-weight:600;text-decoration:none}
+.ct .list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.ct.mid .list{justify-content:center}
+.ct .list a{padding:10px 15px;text-decoration:none;font-size:17px}
+@media(max-width:760px){.scene>.ct.card{left:14px;right:80px;max-width:none;padding:16px 18px}.ct.card p{font-size:16px;margin-top:8px}.ct .list a{font-size:16px;padding:9px 12px}}

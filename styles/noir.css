@@ -1,0 +1,25 @@
+[data-w=noir]{--bg:#ffffff;--ink:#0a0a0a;--body:'Instrument Sans',system-ui,sans-serif;--head:'Bodoni','Didot',serif;--round:0px;--chip:#fff;--chipink:#0a0a0a;--chipline:1px solid #0a0a0a;--ctabg:#0a0a0a;--ctaink:#fff;--hw:600}
+.scene[data-w=noir],.ntail{font-family:var(--body);color:#0a0a0a}
+.ncv{width:100%;height:100%}
+.scene[data-w=noir] .ct{color:var(--tc,#0a0a0a)}
+.slats{z-index:4;perspective:1100px;pointer-events:none}
+.slats i{position:absolute;left:-2%;right:-2%;background:#0a0a0a;transform-origin:50% 50%;backface-visibility:visible}
+.scene>.ct.nopen{z-index:6;color:#fff}
+.ct.nopen h2{font-size:clamp(46px,min(9.6vw,17svh),170px);line-height:.95;max-width:9em}
+.scene[data-w=noir] .ct.card{background:#0a0a0a;color:#fff}
+.scene[data-w=noir] .ct.card a.go{background:#fff;color:#0a0a0a}
+.scene[data-w=noir] .ct .list a{background:#0a0a0a;color:#fff}
+.scene[data-w=noir] .ct.top.nplate{right:auto;max-width:min(620px,calc(100vw - 44px));background:#fff;color:#0a0a0a;padding:16px 24px 20px;margin-left:-24px}
+.scene[data-w=noir] .ct.top.nplate h2{font-size:clamp(34px,min(5.2vw,9.4svh),84px)}
+.scene[data-w=noir] .ct.top.nplate.inv{background:#000;color:#fff}
+[data-w=noir].bar .brand,[data-w=noir] .bar .home{background:var(--ctaink);padding:5px 9px 5px 6px;margin-left:-6px;width:fit-content;transition:background .4s}
+[data-w=noir].bar .cta{box-shadow:0 0 0 1px var(--ctaink)}
+.scene[data-w=noir] .ct.mid.nplate h2,.scene[data-w=noir] .ct.mid.nplate p{background:#fff;color:#0a0a0a;padding:.14em .3em;width:fit-content}
+.scene[data-w=noir] .ct.nplate h2{white-space:normal;margin-bottom:6px}
+.scene[data-w=noir] .ct.mid.nplate>*{margin-left:auto;margin-right:auto}
+.ntail{background:#fff;padding:90px max(22px,6vw) 130px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px 7vw}
+.ntail h2{font:600 clamp(46px,7.4vw,124px)/.95 var(--head);letter-spacing:-.03em}
+.ntail p{margin-top:18px;font-size:18px;max-width:30em}
+.ntail .enq input,.ntail .enq textarea{border:1.5px solid #0a0a0a;padding:13px}
+.ntail .enq button{background:#0a0a0a;color:#fff;border-radius:0}
+@media(max-width:760px){.ntail{grid-template-columns:1fr}}

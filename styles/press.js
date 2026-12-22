@@ -1,5 +1,5 @@
 /* PRESS. Six things paper can do: lie on a desk, hold a photograph, pop up, fly, roll through a press, and unfold into a letter. */
-import { WORK, HELPERS, PRODUCTS, STEPS, enquiry, clamp, lerp, ease, span, show, films } from './core.js';
+import { MOTTO, WHY, SAY, WORK, HELPERS, PRODUCTS, STEPS, enquiry, clamp, lerp, ease, span, show, films } from './core.js';
 export const fonts = ['600 60px "Caslon C"', '400 17px "Newsreader"'];
 export const len = [1350, 1300];
 
@@ -8,17 +8,17 @@ export function scene(el, { small }) {
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const slats = [...Array(2)].flatMap((_, k) => PRODUCTS.flatMap((p, i) => [`<a class="slat ${(i + k) % 2 ? '' : 'b'}" href="${p[2]}">${p[0]}</a>`, `<div class="slat ${(i + k) % 2 ? '' : 'b'}"><small>${p[1]}</small></div>`]));
   el.innerHTML = `
-  <div class="pr desk"><article class="sheet"><div class="mast"><b>The Daily Sevora</b><span><i style="font-style:normal">${today}</i><i style="font-style:normal">Hyderabad and everywhere</i></span></div>
+  <div class="pr desk"><article class="sheet"><div class="mast"><b>The Daily Sevora</b><span><i style="font-style:normal">${today}</i><i style="font-style:normal">${MOTTO}</i></span></div>
     <h1>Small studio teaches websites to move</h1><p class="deck">Towers rise, coffee pours and a gym builds itself, all as you scroll.</p>
     <div class="photo"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}"></video></div>
     <div class="cols"><p>Most business websites sit still and hope. SEVORA builds the other kind: sites people walk through, enjoy and book from. The studio also makes AI helpers that answer calls and take orders, so the owner can go home.</p></div></article><p class="p-hint">Scroll to pick up the paper</p></div>
-  <div class="pr reel"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}" aria-label="Tessera Heights website"></video><i class="dots"></i><h2>Step inside the picture</h2></div>
+  <div class="pr reel"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}" aria-label="Tessera Heights website"></video><i class="dots"></i><h2>${SAY[2]}</h2></div>
   <div class="pr pop"><h2 class="ttl">Six websites that stand up on their own</h2><div class="book"><div class="half l"></div><div class="half r"></div></div></div>
-  <div class="pr sky"><h2>Helpers for hire</h2>${HELPERS.map(h => `<a class="clip" href="${h[0]}"><h3>${h[1]}</h3><p>${h[2]} <u>${h[3]}</u></p></a>`).join('')}<div class="plane"><i></i><i></i><i class="k"></i></div></div>
+  <div class="pr sky"><h2>Helpers for hire</h2>${[`<div class="clip lead"><h3>Why we do this</h3><p>${WHY}</p></div>`, ...HELPERS.map(h => `<a class="clip" href="${h[0]}"><h3>${h[1]}</h3><p>${h[2]} <u>${h[3]}</u></p></a>`), `<div class="clip lead"><h3>From the editor</h3><p>${SAY[0]}</p></div>`].join('')}<div class="plane"><i></i><i></i><i class="k"></i></div></div>
   <div class="pr mill"><div class="drum">${slats.join('')}</div></div>
   <div class="pr post"><div class="letter" id="talk">
     <div class="fold mid">${enquiry('press', 'Send it')}</div>
-    <div class="flap top"><div class="fold"><h2>Tell us what you need</h2><p>Use your own words. A person replies within one working day.</p></div><i class="back"></i></div>
+    <div class="flap top"><div class="fold"><h2>Tell us what you need</h2><p>${MOTTO}. Use your own words, and a person replies within one working day.</p></div><i class="back"></i></div>
     <div class="flap bot"><div class="fold"><b class="h" style="font-size:22px">How it works</b><ol>${STEPS.map(x => `<li>${x}</li>`).join('')}</ol><p class="ft"><a href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a><a href="https://wa.me/919849013025" target="_blank" rel="noopener">WhatsApp +91 98490 13025</a></p></div><i class="back"></i></div>
   </div></div>`;
   const [desk, reel, pop, sky, mill, post] = el.children, q = (s, r = el) => r.querySelector(s), qa = (s, r = el) => [...r.querySelectorAll(s)];

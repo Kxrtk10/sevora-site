@@ -731,7 +731,7 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
   .ask,a.ask{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,20,18,.96)}
 }
 /* SEVORA in other styles: four doors to styles.html */
-.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.moods{display:grid;grid-template-columns:repeat(8,1fr);gap:44px 18px;max-width:1080px;margin:0 auto}.mood{grid-column:span 2}.mood:nth-child(5){grid-column:2/span 2}
 .mood{display:block;text-decoration:none;color:var(--bone)}
 .mood i{display:block;aspect-ratio:3/4;overflow:hidden;clip-path:polygon(50% 0,100% 19%,100% 81%,50% 100%,0 81%,0 19%);background:#1b1815}
 .mood img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -741,7 +741,7 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 .restyle{font-size:14px;color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(217,168,95,.5);padding:4px 0;white-space:nowrap;margin-right:8px}
 .restyle:hover{border-color:var(--gold)}
 @media(max-width:1280px) and (min-width:1121px){.nl{gap:20px}}
-@media(max-width:800px){.moods{grid-template-columns:1fr 1fr;gap:26px 12px}.mood:first-child{grid-column:1/-1;max-width:62%;margin:0 auto}.mood span{font-size:14px}}
+@media(max-width:800px){.moods{grid-template-columns:1fr 1fr;gap:26px 12px}.mood,.mood:nth-child(5){grid-column:auto}.mood:first-child{grid-column:1/-1;max-width:62%;margin:0 auto}.mood span{font-size:14px}}
 </style>
 <style>
 /* ===== The SEVORA sword: an opening film that plays once (frames painted with the family pattern 13 . 9 . 1 . 23 . 10), then hands over to the particles that form SEVORA ===== */
@@ -976,12 +976,14 @@ html.sev-film{overflow:hidden}
 
 <section class="blk" id="styles" data-stage="8" data-core=".3">
   <div class="wrap">
-    <div class="head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px"><div><p class="label reveal">Other styles</p><h2 class="d h2 reveal" style="margin-top:16px;max-width:14ch">Not your taste? <em>Change us.</em></h2></div><p class="lede reveal" style="max-width:42ch">Dark and cinematic isn't for everyone. Here is SEVORA five more ways, each a little film you scroll through. Find the one that feels like your business.</p></div>
+    <div class="head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px"><div><p class="label reveal">Other styles</p><h2 class="d h2 reveal" style="margin-top:16px;max-width:14ch">Not your taste? <em>Change us.</em></h2></div><p class="lede reveal" style="max-width:42ch">Dark and cinematic isn't for everyone. Here is SEVORA seven more ways, each a little film you scroll through. Find the one that feels like your business.</p></div>
     <div class="moods">
       <a class="mood" href="styles.html?style=remix"><i><img src="media/styles/remix.webp" alt="" loading="lazy" width="480" height="640"></i><b>Remix</b><span>All of them, in one unbroken trip.</span></a>
       <a class="mood" href="styles.html?style=quiet"><i><img src="media/styles/quiet.webp" alt="" loading="lazy" width="480" height="640"></i><b>Quiet</b><span>The journey of one small dot.</span></a>
       <a class="mood" href="styles.html?style=press"><i><img src="media/styles/press.webp" alt="" loading="lazy" width="480" height="640"></i><b>Press</b><span>Paper that pops up and flies.</span></a>
-      <a class="mood" href="styles.html?style=loud"><i><img src="media/styles/loud.webp" alt="" loading="lazy" width="480" height="640"></i><b>Loud</b><span>A painted truck. It honks. It flips.</span></a>
+      <a class="mood" href="styles.html?style=loud"><i><img src="media/styles/loud.webp" alt="" loading="lazy" width="480" height="640"></i><b>Loud</b><span>A red supercar. It revs. It flips.</span></a>
+      <a class="mood" href="styles.html?style=noir"><i><img src="media/styles/noir.webp" alt="" loading="lazy" width="480" height="640"></i><b>Noir</b><span>Black, white, and a pawn who becomes a queen.</span></a>
+      <a class="mood" href="styles.html?style=kyoto"><i><img src="media/styles/kyoto.webp" alt="" loading="lazy" width="480" height="640"></i><b>Kyoto</b><span>A great wave, a thousand red gates, a bowl mended in gold.</span></a>
       <a class="mood" href="styles.html?style=tide"><i><img src="media/styles/tide.webp" alt="" loading="lazy" width="480" height="640"></i><b>Tide</b><span>A sea that becomes a city, then a planet.</span></a>
     </div>
   </div>
