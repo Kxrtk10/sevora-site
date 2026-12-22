@@ -1,0 +1,163 @@
+/* SEVORA in other styles.
+   One set of facts, several completely different ways of showing them.
+   This file owns: the facts, the top bar, the style picker, loading one style at a time, the single animation loop, the enquiry form.
+   Each style (quiet.js, press.js, loud.js, tide.js) exports: css, fonts, theme, mount(root, ctx) -> { frame, resize, destroy, talk }. */
+
+export const WORK = [
+  { s: 'arete',   n: 'ARETÉ',           kind: 'Fitness club',    a: 'gym',        p: 'A gym that builds itself before your eyes, then sells the membership.' },
+  { s: 'tessera', n: 'Tessera Heights', kind: 'Real estate',     a: 'tower',      p: 'A tower that rises floor by floor, then lets you walk inside a flat.' },
+  { s: 'atelier', n: 'Atelier Kova',    kind: 'Interior design', a: 'home',       p: 'A home that turns from pencil sketch into a finished room.' },
+  { s: 'kaapi',   n: 'Kaapi Theory',    kind: 'Café',            a: 'café',       p: 'Filter coffee ground, poured and served, one scroll at a time.' },
+  { s: 'aligna',  n: 'Aligna Dental',   kind: 'Dental clinic',   a: 'clinic',     p: 'Clear aligners, explained beautifully and booked in a tap.' },
+  { s: 'halcyon', n: 'Halcyon H1',      kind: 'Consumer tech',   a: 'headphones', p: 'Headphones that take themselves apart as you scroll.' }
+].map(w => ({ ...w, href: `work/${w.s}/index.html`, img: `media/${w.s}.webp`, vid: `media/${w.s}.mp4` }));
+
+export const STYLES = {
+  signature: { n: 'Signature', d: 'Dark, gold and cinematic. The main site.', b: '#0f0d0b', i: '#f3e6cf', art: '<path d="M50 14 78 30v32L50 78 22 62V30Z" fill="none" stroke="#d9a85f" stroke-width="2"/><path d="M50 24v46" stroke="#d9a85f" stroke-width="3"/>' },
+  quiet:     { n: 'Quiet',     d: 'For people who like it simple. One sentence at a time.', b: '#f1f3f2', i: '#16211d', art: '<path d="M14 26h50M14 38h62M14 50h34" stroke="#16211d" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="#d93a1e"/>' },
+  press:     { n: 'Press',     d: 'For people who trust paper. A newspaper that moves.', b: '#f3d6c3', i: '#1c1719', art: '<path d="M24 14h52v64H24z" fill="#fbe6d8" stroke="#1c1719" stroke-width="1.5"/><path d="M30 24h40M30 60h18M30 66h18M52 60h18M52 66h18M30 72h18" stroke="#1c1719" stroke-width="2"/><path d="M30 31h40v22H30z" fill="#1c1719"/>' },
+  loud:      { n: 'Loud',      d: 'For people who hate boring. It honks.', b: '#ff3f8e', i: '#1a1160', art: '<path d="M16 28h44v32H16z" fill="#ffc21a" stroke="#1a1160" stroke-width="3"/><path d="M60 38h16l8 10v12H60z" fill="#19c37d" stroke="#1a1160" stroke-width="3"/><circle cx="30" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/><circle cx="70" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/>' },
+  tide:      { n: 'Tide',      d: 'For people who want tomorrow. Fly over a living sea.', b: '#a8d8f2', i: '#0c2b45', art: '<g fill="#1c7fa8">' + [[20,62,16],[33,56,26],[46,60,18],[59,50,36],[72,57,24]].map(([x,y,h]) => `<path d="M${x-7} ${y}l7-4 7 4v${h}h-14z"/><path d="M${x-7} ${y}l7-4 7 4-7 4z" fill="#e9fbff"/>`).join('') + '</g>' }
+};
+const ORDER = Object.keys(STYLES);
+const WA = 'https://wa.me/919849013025?text=';
+
+const $ = id => document.getElementById(id);
+const html = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const store = { get() { try { return localStorage.getItem('sev-style'); } catch (e) { return null; } }, set(v) { try { localStorage.setItem('sev-style', v); } catch (e) {} } };
+
+export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+export const span = (p, a, b) => clamp((p - a) / (b - a));       // where p sits between a and b, 0..1
+export const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+
+/* the same enquiry form in every style; the style they were in travels with the message */
+export function enquiry(key, btn = 'Send it') {
+  return `<form class="enq" novalidate>
+    <p class="hp"><label>Leave empty<input name="bot" tabindex="-1"></label></p>
+    <div class="two"><label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+    <label>What should we build?<textarea name="message" rows="3"></textarea></label>
+    <button type="submit">${btn}</button>
+    <p class="out" role="status"></p></form>`;
+}
+document.addEventListener('submit', async e => {
+  const f = e.target; if (!f.matches('.enq')) return;
+  e.preventDefault();
+  const out = f.querySelector('.out'), d = new FormData(f), name = STYLES[cur].n;
+  if (!d.get('name').trim()) { out.textContent = 'Please add your name.'; f.elements.name.focus(); return; }
+  if (!/^\S+@\S+\.\S+$/.test(d.get('email'))) { out.textContent = 'Please check the email address.'; f.elements.email.focus(); return; }
+  const btn = f.querySelector('button'); btn.disabled = true; out.textContent = 'Sending…';
+  const body = new URLSearchParams({ 'form-name': 'enquiry', bot: d.get('bot'), name: d.get('name'), email: d.get('email'), need: 'Immersive website', message: `[Sent from the ${name} style] ${d.get('message')}` });
+  try {
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    if (!r.ok) throw 0;
+    f.innerHTML = '<p class="out" role="status">Thank you. We’ll reply within one working day.</p>';
+  } catch (err) {
+    btn.disabled = false;
+    out.innerHTML = `That didn’t send. <a href="${WA + encodeURIComponent('Hi SEVORA, I liked the ' + name + ' style and would like to talk.')}" target="_blank" rel="noopener">Message us on WhatsApp</a> instead.`;
+  }
+});
+
+/* three.js is only fetched by the styles that need it */
+let three;
+export const loadThree = () => three ||= import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').catch(e => { three = null; throw e; });
+export function canGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+
+/* ---------- loading and swapping styles ---------- */
+let cur = null, live = null, busy = false;
+const mods = {}, sheets = {};
+
+function sheet(href) {
+  return sheets[href] ||= new Promise((ok, no) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.media = 'not all';
+    l.onload = () => ok(l); l.onerror = no; document.head.append(l);
+  });
+}
+async function ready(key) {
+  const m = mods[key] ||= await import(`./${key}.js`);
+  const css = await sheet(`styles/${key}.css`);
+  css.disabled = key !== cur; css.media = 'all';   // loaded and waiting; painted only at the switch
+  let extra = null, calm = reduce.matches;
+  if (m.needs3D && !calm) { try { if (!canGL()) throw 0; extra = await loadThree(); } catch (e) { calm = true; } }
+  return { m, css, THREE: extra, calm };
+}
+function paint(key, kit) {
+  if (live) { live.destroy && live.destroy(); live = null; }
+  for (const h in sheets) sheets[h].then(l => { l.disabled = l !== kit.css; });
+  kit.css.disabled = false;
+  cur = key;
+  html.dataset.style = key; html.classList.toggle('calm', kit.calm);
+  for (const p of [...html.style]) if (p.startsWith('--')) html.style.removeProperty(p);
+  const root = $('world'); root.replaceChildren();
+  $('panel').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); html.style.overflow = '';
+  scrollTo(0, 0);
+  live = kit.m.mount(root, { THREE: kit.THREE, calm: kit.calm, small: innerWidth < 760 });
+  document.querySelector('meta[name=theme-color]').content = STYLES[key].b;
+  $('cur').textContent = STYLES[key].n; $('say').textContent = STYLES[key].n + ' style';
+  live.resize && live.resize();
+}
+async function go(key, first) {
+  if (key === 'signature') { store.set(key); location.href = 'index.html'; return; }
+  if (busy || key === cur) { $('panel').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); html.style.overflow = ''; return; }
+  busy = true; document.querySelector('.sw').classList.add('busy');
+  try {
+    const kit = await ready(key);
+    await Promise.all((kit.m.fonts || []).map(f => document.fonts.load(f))).catch(() => {});
+    if (first || !document.startViewTransition) paint(key, kit);
+    else await document.startViewTransition(() => paint(key, kit)).updateCallbackDone;
+    store.set(key); history.replaceState(null, '', '?style=' + key);
+  } catch (e) {
+    console.error(e);
+    $('say').textContent = 'That style could not load.';
+    if (first) location.replace('index.html');
+  }
+  busy = false; document.querySelector('.sw').classList.remove('busy');
+}
+const step = d => go(ORDER[(ORDER.indexOf(cur) + d + ORDER.length) % ORDER.length]);
+
+/* ---------- the one animation loop ---------- */
+let last = 0;
+function loop(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (live && live.frame && $('panel').hidden) live.frame(t / 1000, dt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+let rw = innerWidth, rh = innerHeight;
+addEventListener('resize', () => {
+  // phones change height when the address bar hides: only rebuild when it really matters
+  if (innerWidth === rw && Math.abs(innerHeight - rh) < 130) return;
+  rw = innerWidth; rh = innerHeight; live && live.resize && live.resize();
+});
+
+/* films only play while they are on screen */
+export function films(root) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: .15 });
+  root.querySelectorAll('video[data-src]').forEach(v => { if (!reduce.matches) io.observe(v); });
+  return () => io.disconnect();
+}
+
+/* ---------- top bar ---------- */
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('pick').onclick = () => {
+  const p = $('panel'), open = p.hidden;
+  if (open) p.innerHTML = '<h2>Same studio. Pick the one that feels like you.</h2><div class="tiles">' + ORDER.map(k => {
+    const s = STYLES[k];
+    return `<button type="button" class="tile" data-k="${k}" aria-current="${k === cur}" style="--tb:${s.b};--ti:${s.i};box-shadow:0 0 0 1px rgba(0,0,0,.14)"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s.art}</svg><b>${s.n}</b><span>${s.d}</span></button>`;
+  }).join('') + '</div>';
+  p.hidden = !open; $('pick').setAttribute('aria-expanded', open); html.style.overflow = open ? 'hidden' : '';
+};
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) go(b.dataset.k); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('panel').hidden) { $('pick').click(); $('pick').focus(); } });
+$('talkbtn').onclick = e => { e.preventDefault(); if (live && live.talk) live.talk(); };
+export const glide = y => scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
+
+const want = new URLSearchParams(location.search).get('style') || store.get();
+go(want && STYLES[want] && want !== 'signature' ? want : 'quiet', true);

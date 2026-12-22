@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEVORA in other styles</title>
+<meta name="description" content="One studio, very different looks. Flip through SEVORA as a quiet page, a newspaper, a painted truck and a living sea, and tell us which one feels like you.">
+<meta property="og:title" content="SEVORA in other styles">
+<meta property="og:description" content="One studio, very different looks. Which one feels like you?">
+<meta property="og:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg">
+<meta name="theme-color" content="#f1f3f2">
+<link rel="icon" type="image/png" sizes="32x32" href="media/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="styles/core.css">
+<script>window.SEVORA_LIVE=true;</script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="index.html" aria-label="SEVORA home"><img src="media/brand/sevora-mark.webp" alt="" width="26" height="32"><b>SEVORA</b></a>
+  <div class="sw" role="group" aria-label="Change the style of this page">
+    <button type="button" id="prev" aria-label="Previous style">←</button>
+    <button type="button" id="pick" aria-expanded="false" aria-controls="panel"><span id="cur">Styles</span></button>
+    <button type="button" id="next" aria-label="Next style">→</button>
+  </div>
+  <a class="cta" id="talkbtn" href="#talk">Start a project</a>
+</header>
+<div id="panel" hidden></div>
+<main id="world"></main>
+<p class="sr" id="say" aria-live="polite"></p>
+<noscript><p style="padding:120px 24px;font:18px/1.6 system-ui">This page needs JavaScript. <a href="index.html">Go to the main SEVORA site</a>.</p></noscript>
+<a class="ask" href="contact.html" aria-label="Ask SEVORA"><img src="media/brand/sevora-mark-128.png" alt="" width="28" height="28"><span>Ask SEVORA</span></a>
+<script type="module" src="styles/core.js"></script>
+<script src="ask.js" defer></script>
+</body>
+</html>

@@ -730,6 +730,18 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
   nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,10,9,.93)}
   .ask,a.ask{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,20,18,.96)}
 }
+/* SEVORA in other styles: four doors to styles.html */
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mood{display:block;text-decoration:none;color:var(--bone)}
+.mood i{display:block;aspect-ratio:3/4;overflow:hidden;clip-path:polygon(50% 0,100% 19%,100% 81%,50% 100%,0 81%,0 19%);background:#1b1815}
+.mood img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mood:hover img,.mood:focus-visible img{transform:scale(1.08)}
+.mood b{display:block;margin-top:16px;font-weight:500;font-size:20px;text-align:center}
+.mood span{display:block;color:var(--mute);font-size:15px;line-height:1.45;text-align:center;max-width:24ch;margin:4px auto 0}
+.restyle{font-size:14px;color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(217,168,95,.5);padding:4px 0;white-space:nowrap;margin-right:8px}
+.restyle:hover{border-color:var(--gold)}
+@media(max-width:1280px) and (min-width:1121px){.nl{gap:20px}}
+@media(max-width:800px){.moods{grid-template-columns:1fr 1fr;gap:26px 12px}.mood span{font-size:14px}}
 </style>
 <style>
 /* ===== The SEVORA sword: an opening film that plays once (frames painted with the family pattern 13 . 9 . 1 . 23 . 10), then hands over to the particles that form SEVORA ===== */
@@ -749,8 +761,8 @@ html.sev-film{overflow:hidden}
 <span hidden id="pg" data-world="home"></span><canvas id="world" aria-hidden="true"></canvas>
 <div class="vig" aria-hidden="true"></div>
 <nav id="nav"><div class="wrap"><a class="logo" href="index.html" aria-label="SEVORA home"><img src="media/brand/sevora-mark.webp" alt="" width="30" height="37" decoding="async">SEVORA</a>
-<div class="nl"><a href="ai-for-business.html">AI for business</a><a href="products.html">Products</a><a href="automations.html">Automations</a><a href="custom.html">Custom</a><a href="websites.html">Websites</a><a href="work.html">Work</a><a href="about.html">About</a></div><div class="navr"><a class="btn" href="contact.html">Start a project</a><button id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button></div></div></nav>
-<div id="menu" hidden><a href="ai-for-business.html">AI for business<small>What AI can do for your kind of business</small></a><a href="products.html">Products<small>ClinicFlow, Astra, FuelFlow and the lab</small></a><a href="automations.html">Automations<small>Agents and workflows that save hours</small></a><a href="custom.html">Custom<small>Systems built around how you work</small></a><a href="websites.html">Websites<small>Immersive sites people remember</small></a><a href="work.html">Work<small>What we have built for others</small></a><a href="about.html">About<small>Mission, principles and how we think</small></a><a href="contact.html">Contact<small>Start a conversation</small></a></div>
+<div class="nl"><a href="ai-for-business.html">AI for business</a><a href="products.html">Products</a><a href="automations.html">Automations</a><a href="custom.html">Custom</a><a href="websites.html">Websites</a><a href="work.html">Work</a><a href="about.html">About</a></div><div class="navr"><a class="restyle" href="styles.html">Change style</a><a class="btn" href="contact.html">Start a project</a><button id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button></div></div></nav>
+<div id="menu" hidden><a href="ai-for-business.html">AI for business<small>What AI can do for your kind of business</small></a><a href="products.html">Products<small>ClinicFlow, Astra, FuelFlow and the lab</small></a><a href="automations.html">Automations<small>Agents and workflows that save hours</small></a><a href="custom.html">Custom<small>Systems built around how you work</small></a><a href="websites.html">Websites<small>Immersive sites people remember</small></a><a href="work.html">Work<small>What we have built for others</small></a><a href="about.html">About<small>Mission, principles and how we think</small></a><a href="styles.html">Change style<small>See SEVORA four other ways</small></a><a href="contact.html">Contact<small>Start a conversation</small></a></div>
 <main>
 
 <div id="sword" aria-label="SEVORA opening film">
@@ -959,6 +971,18 @@ html.sev-film{overflow:hidden}
     <div class="head"><div><p class="label reveal">Our work · Websites</p><h2 class="d h2 reveal" style="margin-top:16px;max-width:12ch">Six worlds. <em>Step inside.</em></h2></div><p class="lede reveal" style="max-width:40ch">Each one was designed, filmed and built by SEVORA. Swipe through all six, then open any of them and scroll.</p></div>
     <div class="spin cover wide" data-scroll data-title="Our websites" aria-label="Our websites"><div class="spin-track" id="stack" data-mode="spin"></div></div>
     <div style="display:flex;justify-content:center;margin-top:44px"><a class="btn line" href="work.html">See all our work <span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<section class="blk" id="styles" data-stage="8" data-core=".3">
+  <div class="wrap">
+    <div class="head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px"><div><p class="label reveal">Other styles</p><h2 class="d h2 reveal" style="margin-top:16px;max-width:14ch">Not your taste? <em>Change us.</em></h2></div><p class="lede reveal" style="max-width:42ch">Dark and cinematic isn't for everyone. Here is SEVORA four more ways, each built from scratch. Find the one that feels like your business.</p></div>
+    <div class="moods">
+      <a class="mood" href="styles.html?style=quiet"><i><img src="media/styles/quiet.webp" alt="" loading="lazy" width="480" height="640"></i><b>Quiet</b><span>Five sentences. Scroll into the full stop.</span></a>
+      <a class="mood" href="styles.html?style=press"><i><img src="media/styles/press.webp" alt="" loading="lazy" width="480" height="640"></i><b>Press</b><span>A newspaper with moving photographs.</span></a>
+      <a class="mood" href="styles.html?style=loud"><i><img src="media/styles/loud.webp" alt="" loading="lazy" width="480" height="640"></i><b>Loud</b><span>A painted truck. It honks.</span></a>
+      <a class="mood" href="styles.html?style=tide"><i><img src="media/styles/tide.webp" alt="" loading="lazy" width="480" height="640"></i><b>Tide</b><span>A flight over a living sea.</span></a>
+    </div>
   </div>
 </section>
 
