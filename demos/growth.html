@@ -48,10 +48,17 @@
 </style>
 </head>
 <body>
-<header class="wrap bar"><a class="brand" href="../automations.html#demos"><b>SEVORA</b><span>Growth Desk</span></a></header>
-<main class="wrap">
+<div class="overfilm"><header class="wrap bar"><a class="brand" href="../automations.html#demos"><b>SEVORA</b><span>Growth Desk</span></a></header></div>
+<div class="film" data-film="city"><div class="stage3d"><canvas aria-hidden="true"></canvas><div class="scrim"></div>
+  <div class="ch3d" data-a="0" data-b=".19"><h1>Someone out there <em>needs you today.</em></h1><p>They just don’t know you exist. Scroll to go and find them.</p><div class="acts3d"><a class="btn primary" href="#start">Try it on my business</a></div></div>
+  <div class="ch3d" data-a=".23" data-b=".44"><h2>Most of them <em>aren’t for you.</em></h2><p>The agents work out who really fits, and leave everyone else alone.</p></div>
+  <div class="ch3d" data-a=".48" data-b=".63"><h2>One of them <em>is ready now.</em></h2><p>They look for a reason to write today, not just a name on a list.</p></div>
+  <div class="ch3d" data-a=".66" data-b="1"><h2>Then they argue about <em>what to say.</em></h2><p>One agent writes, another tears it apart, and it’s rewritten until you’d be glad to send it. Nothing leaves without you.</p><div class="acts3d"><a class="btn primary" href="#start">Put them to work</a></div></div>
+  <span class="mk">Two new flats, guests in March</span>
+  <div class="bar3d"><i></i></div></div></div>
+<main class="wrap" id="start">
   <div class="hero">
-    <h1>Find them, understand them, <em>then say something worth reading.</em></h1>
+    <h2 style="font-size:clamp(32px,4.6vw,54px)">Now try it <em>on your business.</em></h2>
     <p class="sub">Five AI agents work out who to approach, check whether they fit, write the message, tear it apart and write it better. Nothing goes out until you approve it. Try it on your own business.</p>
   </div>
 
@@ -147,5 +154,6 @@ $('#work').onclick=async e=>{if(e.target.id!=='copy')return;const t=$('#fin');tr
 if(window.SEVORA_WA)$('#waBtn').href=`https://wa.me/${SEVORA_WA}?text=${encodeURIComponent('Hi SEVORA, I tried Growth Desk and would like to know more.')}`;
 })();
 </script>
+<script type="module" src="film.js"></script>
 </body>
 </html>
