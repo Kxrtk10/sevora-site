@@ -1,5 +1,7 @@
 /* PRESS. Six things paper can do: lie on a desk, hold a photograph, pop up, fly, roll through a press, and unfold into a letter. */
-import { MOTTO, WHY, SAY, WORK, SHOW, HELPERS, PRODUCTS, STEPS, enquiry, clamp, lerp, ease, span, show, films } from './core.js';
+import { MOTTO, WHY, WORK, showing, HELPERS, PRODUCTS, STEPS, enquiry, clamp, lerp, ease, span, show, films } from './core.js';
+import { WORDS } from './words.js';
+const SHOW = showing('press'), T0 = WORDS.press;
 export const fonts = ['600 60px "Caslon C"', '400 17px "Newsreader"'];
 export const len = [1350, 1300];
 
@@ -9,12 +11,12 @@ export function scene(el, { small }) {
   const slats = [...Array(2)].flatMap((_, k) => PRODUCTS.flatMap((p, i) => [`<a class="slat ${(i + k) % 2 ? '' : 'b'}" href="${p[2]}">${p[0]}</a>`, `<div class="slat ${(i + k) % 2 ? '' : 'b'}"><small>${p[1]}</small></div>`]));
   el.innerHTML = `
   <div class="pr desk"><article class="sheet"><div class="mast"><small>The daily paper of a small studio</small><b>SEVORA</b><span><i style="font-style:normal">${today}</i><i style="font-style:normal">${MOTTO}</i></span></div>
-    <h1>AI team runs café. Owner goes home</h1><p class="deck">Eight workers, one whole day, and three taps from the boss.</p>
+    <h1>AI helpers run café. Owner goes home</h1><p class="deck">Eight small helpers did the small jobs. The boss tapped “yes” three times.</p>
     <div class="photo"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}"></video></div>
-    <div class="cols"><p>SEVORA builds teams of AI workers that answer the phone, order the milk and chase the bills, and ask before anything big. The studio also makes websites people walk through, and products of its own.</p></div></article><p class="p-hint">Scroll to pick up the paper</p></div>
-  <div class="pr reel"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}" aria-label="Tessera Heights website"></video><i class="dots"></i><h2>${SAY[2]}</h2></div>
+    <div class="cols"><p>SEVORA makes AI helpers: computer programs that answer the phone, order the milk and file the bills, and ask the owner before anything big. It also makes websites people walk through, and products of its own.</p></div></article><p class="p-hint">Scroll to pick up the paper</p></div>
+  <div class="pr reel"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}" aria-label="Tessera Heights website"></video><i class="dots"></i><h2>Good work should never go unseen.</h2></div>
   <div class="pr pop"><h2 class="ttl">Six things that stand up on their own</h2><div class="book"><div class="half l"></div><div class="half r"></div></div></div>
-  <div class="pr sky"><h2>Helpers for hire</h2>${[`<div class="clip lead"><h3>Why we do this</h3><p>${WHY}</p></div>`, ...HELPERS.map(h => `<a class="clip" href="${h[0]}"><h3>${h[1]}</h3><p>${h[2]} <u>${h[3]}</u></p></a>`), `<div class="clip lead"><h3>From the editor</h3><p>${SAY[0]}</p></div>`].join('')}<div class="plane"><i></i><i></i><i class="k"></i></div></div>
+  <div class="pr sky"><h2>Helpers for hire</h2>${[`<div class="clip lead"><h3>Why we do this</h3><p>${WHY}</p></div>`, ...HELPERS.map(h => `<a class="clip" href="${h[0]}"><h3>${h[1]}</h3><p>${h[2]} <u>${h[3]}</u></p></a>`), `<div class="clip lead"><h3>From the editor</h3><p>Every big name was once a small name that kept going. So keep going. We’ll hold the pen.</p></div>`].join('')}<div class="plane"><i></i><i></i><i class="k"></i></div></div>
   <div class="pr mill"><div class="drum">${slats.join('')}</div></div>
   <div class="pr post"><div class="letter" id="talk">
     <div class="fold mid">${enquiry('press', 'Send it')}</div>

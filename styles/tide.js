@@ -1,7 +1,9 @@
 /* TIDE. One sea of hexagon columns, six states. It is water at sunrise, it curls up into a tunnel around you, it speaks,
    it stands up as a night city, it rolls into a planet, and it settles as the SEVORA mark.
    Every shape is one formula on the graphics chip bending the same columns, so nothing is ever swapped or loaded. */
-import { MOTTO, WHAT, WHY, SAY, SHOW, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
+import { MOTTO, WHY, showing, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
+import { WORDS } from './words.js';
+const SHOW = showing('tide'), T0 = WORDS.tide;
 export const fonts = ['500 80px "Barlow C"', '400 18px "Barlow"'];
 export const needs3D = true;
 export const len = [2000, 1850];
@@ -12,11 +14,11 @@ export const tail = () => `<section class="tend" id="talk"><div><h2>So, what’s
 const AT = [.095, .165, .235, .345, .41, .475], HOLD = .062;
 export function scene(el, { THREE, small }) {
   el.innerHTML = `<canvas class="tcv" aria-hidden="true"></canvas>
-    <div class="tx" data-a="-1" data-b=".062"><h1 class="t-name">SEVORA</h1><p class="t-sub">${WHAT}</p><p>The world keeps moving. We help you keep up.</p></div>
-    ${SHOW.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p} ${w.y}</p><a href="${w.href}">${w.go || 'Step inside'}</a></div></div>`).join('')}
-    ${[[.068, .088, SAY[3]], [.32, .336, SAY[0]], [.539, .562, SAY[1]], [.678, .705, WHY], [.806, .836, SAY[4]]].map(q => `<div class="tx quote" data-a="${q[0]}" data-b="${q[1]}"><h2>${q[2]}</h2></div>`).join('')}
+    <div class="tx" data-a="-1" data-b=".062"><h1 class="t-name">SEVORA</h1><p class="t-sub">${T0.what}</p><p>The world keeps moving. We help you keep up.</p></div>
+    ${SHOW.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p}</p><a href="${w.href}">${w.go || 'Step inside'}</a></div></div>`).join('')}
+    ${[[.068, .088, 'The world won’t slow down. You don’t have to run alone.'], [.32, .336, 'Nobody knows what’s next. We like that part.'], [.539, .562, 'Technology should lift people up. That is the whole point.'], [.678, .705, WHY], [.806, .836, 'Every big ship was once a small boat.']].map(q => `<div class="tx quote" data-a="${q[0]}" data-b="${q[1]}"><h2>${q[2]}</h2></div>`).join('')}
     <div class="tx motto" data-a=".968" data-b="2"><h2>${MOTTO}</h2></div>
-    <div class="tx" data-a=".572" data-b=".672"><h2 style="max-width:16em">This is what a phone call looks like</h2><p>Our AI helpers pick up, listen and book for you, day or night. Try any of our twelve demos.</p><div class="agents"><a href="${BASE}demos/voice.html">Talk to one</a><a href="${BASE}demos/autopilot.html">Watch eight run a café</a><a href="${BASE}demos/pitch.html">Practise a pitch</a><a href="${BASE}automations.html#demos">See all twelve</a></div></div>
+    <div class="tx" data-a=".572" data-b=".672"><h2 style="max-width:16em">This is what a phone call looks like</h2><p>That ripple is someone’s voice. Our AI helper hears it, understands it and books the visit, day or night.</p><div class="agents"><a href="${BASE}demos/voice.html">Talk to one</a><a href="${BASE}demos/autopilot.html">Watch eight run a café</a><a href="${BASE}demos/pitch.html">Practise a pitch</a><a href="${BASE}automations.html#demos">See all twelve</a></div></div>
     <div class="tx slab" data-a=".712" data-b=".80"><h2>We build, then we stay</h2><p>You tell us the problem. We build the smallest thing that fixes it. We watch how it does, and make it better.</p></div>
     <div class="tx" data-a=".842" data-b=".898"><h2>From Hyderabad to anywhere</h2><p>Wherever your business is, we can work with you. One small studio, built to travel.</p></div>
     <p class="t-hint">Scroll to fly</p>`;

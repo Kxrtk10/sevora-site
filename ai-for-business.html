@@ -734,7 +734,7 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 <style>/* no visible scrollbar anywhere on the site (scrolling still works); also stops the page shifting when the intro film ends */html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="media/brand/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="media/brand/favicon-64.png"><link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://sevora-ai.netlify.app/ai-for-business.html"><meta property="og:site_name" content="SEVORA"><meta property="og:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SEVORA: Your constant in an evolving world"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg">
-</head>
+<link rel="stylesheet" href="simple.css"></head>
 <body data-world="inner">
 
 <span hidden id="pg" data-world="inner"></span><canvas id="world" aria-hidden="true"></canvas>
@@ -752,14 +752,30 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
   </div></div>
 </section>
 
+<section class="blk smp" id="simple" data-stage="6" data-core="0"><div class="wrap">
+  <div class="smp-top"><div><h2 class="d h2">Automation is a washing machine <em>for your business.</em></h2>
+    <p class="smp-lead">You put the clothes in, press a button and get on with your life. You don’t stand there turning the water by hand.</p>
+    <p class="smp-lead">We build the same thing for phone calls, orders, bookings and bills. You press the button. The small jobs do themselves.</p></div>
+    <div class="smp-art" data-washer></div></div>
+  <div class="smp-words">
+    <div><h3>Automation</h3><p>A small job that finishes itself.</p><p class="eg">Someone fills in your form at midnight. They get a reply and a booking. You were asleep.</p></div>
+    <div><h3>AI helper</h3><p>A computer program that can read, write and talk, like a new team member who has learnt your rules. Some people call it an “AI agent”.</p><p class="eg">A customer asks, “Do you have it in blue?” It checks, and answers.</p></div>
+    <div><h3>A team of helpers</h3><p>Several helpers with one job each, passing work along, like a kitchen. Some people call it a “multi-agent system”.</p><p class="eg">One takes the order, one checks the stock, one sends the bill.</p></div>
+  </div>
+  <div class="smp-calc"><div class="smp-in"><h3>How much of your life goes into small jobs?</h3>
+    <label>Small jobs a day <output data-o="n">20</output><input type="range" min="2" max="80" value="20" data-r="n" aria-label="Small jobs a day"></label>
+    <label>Minutes for each one <output data-o="m">5</output><input type="range" min="1" max="20" value="5" data-r="m" aria-label="Minutes for each one"></label></div>
+    <p class="smp-out" role="status"><b data-o="h">50 hours</b> a month. That’s <span data-o="d">about 6 working days</span> of calls, messages and bills. If helpers took on just half of it, you’d get <span data-o="b">25 hours</span> back. What would you do with them?<small>Simple maths on your own numbers, not a promise.</small></p></div>
+</div></section>
+
 <section class="blk" data-stage="1" data-core=".45">
   <div class="wrap">
     <p class="label reveal">AI in one minute</p>
     <h2 class="d h2 reveal" style="max-width:16ch">Three things it does <em>really</em> well.</h2>
     <div class="trio">
-      <div class="reveal"><span class="label">01 · Language</span><h3>It reads and writes.</h3><p>It understands messages, emails and documents, and writes clear replies and summaries.</p><p class="eg"><b>For example</b>Answering a customer’s WhatsApp at 11 pm with your real opening hours and a booking link.</p></div>
-      <div class="reveal"><span class="label">02 · Patterns</span><h3>It notices patterns.</h3><p>It finds what matters in the data you already have, and points it out early.</p><p class="eg"><b>For example</b>Noticing which members stop visiting a few weeks before they usually cancel.</p></div>
-      <div class="reveal"><span class="label">03 · Process</span><h3>It follows your steps.</h3><p>Connected to your tools, it carries out the routine parts of a process, every time.</p><p class="eg"><b>For example</b>Booking the slot, sending the reminder and updating your sheet without anyone touching it.</p></div>
+      <div class="reveal"><span class="label">01 · Language</span><h3>It reads and writes.</h3><p>It understands messages and letters, and writes clear replies.</p><p class="eg"><b>For example</b>Answering a customer’s WhatsApp at 11 pm with your real opening hours and a booking link.</p></div>
+      <div class="reveal"><span class="label">02 · Patterns</span><h3>It notices patterns.</h3><p>It spots things a busy person would miss, and tells you early.</p><p class="eg"><b>For example</b>Noticing which members stop visiting a few weeks before they usually cancel.</p></div>
+      <div class="reveal"><span class="label">03 · Process</span><h3>It follows your steps.</h3><p>Show it once how a job is done, and it does it that way every time.</p><p class="eg"><b>For example</b>Booking the slot, sending the reminder and updating your sheet without anyone touching it.</p></div>
     </div>
     <div class="note-box reveal"><b>And what it isn’t</b><span>It isn’t magic, it isn’t a replacement for your judgement, and you don’t need to understand how it works to benefit from it.</span></div>
   </div>
@@ -785,7 +801,7 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
   <div class="wrap">
     <div class="two">
       <div><p class="label reveal">Myths and reality</p><h2 class="d h2 reveal" style="max-width:12ch">The worries we hear <em>most.</em></h2><p class="lede reveal">They are fair questions. Here are honest answers.</p></div>
-      <div class="myths"><details class="myth reveal"><summary><span class="tag">Myth</span><span>“AI will replace my staff.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>The most useful AI takes repetitive work off your team so they can spend more time with customers. Every system we build keeps people in charge of decisions.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“It’s only for big companies.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>Small businesses often gain the most. One assistant that answers enquiries at night can be the difference between a booking and a lost customer, and you can start with a single task.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“It’s expensive and complicated.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>We start with one focused problem and use tools you already have, like WhatsApp, Google Sheets and your calendar. If it won’t pay for itself, we tell you before you build anything.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“AI makes things up.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>It can when it is left to guess. We ground assistants in your own information, teach them to say “I don’t know”, and hand over to a person whenever they are unsure.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“My customers’ data won’t be safe.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>Data is used only to serve you, access is limited by role, and we tell you exactly where it is stored. Your data is never the product.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“I’d need to understand the technology.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>You don’t. You need to understand your business, and you already do. We handle the technology and explain every step in plain language.</p></div></details></div>
+      <div class="myths"><details class="myth reveal"><summary><span class="tag">Myth</span><span>“AI will replace my staff.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>The most useful AI takes repetitive work off your team so they can spend more time with customers. Every system we build keeps people in charge of decisions.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“It’s only for big companies.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>Small businesses often gain the most. One assistant that answers enquiries at night can be the difference between a booking and a lost customer, and you can start with a single task.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“It’s expensive and complicated.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>We start with one focused problem and use tools you already have, like WhatsApp, Google Sheets and your calendar. If it won’t pay for itself, we tell you before you build anything.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“AI makes things up.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>It can when it is left to guess. Ours only use your own information, say “I don’t know” when they don’t, and call a person when they’re unsure.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“My customers’ data won’t be safe.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>Data is used only to serve you, access is limited by role, and we tell you exactly where it is stored. Your data is never the product.</p></div></details><details class="myth reveal"><summary><span class="tag">Myth</span><span>“I’d need to understand the technology.”</span><span class="pm">+</span></summary><div class="ans"><span class="tag">Reality</span><p>You don’t. You need to understand your business, and you already do. We handle the technology and explain every step in plain language.</p></div></details></div>
     </div>
   </div>
 </section>
@@ -1344,5 +1360,7 @@ frame();
 </script>
 <script src="brand.js" defer></script>
 <script src="ask.js" defer></script>
+<script src="simple.js" defer></script>
+<script src="egos.js" defer></script>
 </body>
 </html>

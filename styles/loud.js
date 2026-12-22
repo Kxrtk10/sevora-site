@@ -1,5 +1,7 @@
 /* LOUD. A supercar with a job to do: arrive, smash through boring websites, show its work, run the night shift, take off, and come straight at you. */
-import { SHOW, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
+import { showing, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
+import { WORDS } from './words.js';
+const SHOW = showing('loud'), T0 = WORDS.loud;
 import { makeCar, studio } from './car.js';
 export const fonts = ['400 80px "Modak"', '650 20px "Anek Latin"'];
 export const needs3D = true;
@@ -8,18 +10,18 @@ export const tailTone = { bar: '#1a1160', ctabg: '#1a1160', ctaink: '#fff' };
 
 const C = { ink: '#1a1160', pink: '#ff3f8e', sun: '#ffc21a', leaf: '#19c37d', sky: '#37b6ff', white: '#ffffff', red: '#ff5a2b', day: '#a9dbf5', night: '#1f1579' };
 const CHAPS = [
-  { w: 'SEVORA', wc: C.pink, a: -1, b: .11, t: 'We make AI teams, voice agents and websites for businesses that are tired of boring.', btn: '<button type="button" class="lbtn" data-honk>Start the engine</button>' },
-  { w: 'BORING', wc: C.white, a: .15, b: .305, t: 'Missed calls. Dull websites. Paperwork at midnight. We drive straight through all of it.', btn: `<a class="lbtn" href="${BASE}agents.html">How we do it</a>` },
+  { w: 'SEVORA', wc: C.pink, a: -1, b: .11, t: 'AI that does the boring stuff. Websites that go hard. Apps we built ourselves.', btn: '<button type="button" class="lbtn" data-honk>Start the engine</button>' },
+  { w: 'BORING', wc: C.white, a: .15, b: .305, t: 'Missed calls. Websites from 2009. Paperwork at midnight. It’s giving… no. So we drive through it.', btn: `<a class="lbtn" href="${BASE}agents.html">How we do it</a>` },
   { w: 'FRESH', wc: C.white, a: .345, b: .53, t: '', id: 1, btn: `<a class="lbtn openit" href="${BASE}work.html">Open it</a>` },
-  { w: '2 AM', wc: C.sky, cc: '#fff', a: .575, b: .715, t: 'A customer calls. Our AI helper answers. You stay asleep.', btn: `<a class="lbtn" href="${BASE}demos/voice.html">Hear the call</a>` },
-  { w: 'EASY!', wc: C.pink, a: .755, b: .895, t: 'Tell us the problem. We build the fix. Then we stay and make it better. Small business, big nerve.', btn: '' },
-  { w: 'NEXT?', wc: C.sun, cc: '#fff', a: .925, b: 1.2, t: 'The road will keep changing. We won’t. Your constant in an evolving world.', btn: '' }
+  { w: '2 AM', wc: C.sky, cc: '#fff', a: .575, b: .715, t: 'A customer calls. Our AI helper picks up. You? Asleep, as you should be.', btn: `<a class="lbtn" href="${BASE}demos/voice.html">Hear the call</a>` },
+  { w: 'EASY!', wc: C.pink, a: .755, b: .895, t: 'Tell us what’s annoying you. We build the fix. Then we actually stay. Green flag behaviour.', btn: '' },
+  { w: 'NEXT?', wc: C.sun, cc: '#fff', a: .925, b: 1.2, t: 'The world changes every five minutes. We don’t. Your constant in an evolving world.', btn: '' }
 ];
 const STICKERS = [
-  ['round', C.sun, '11<small>AI demos to try</small>', 4, 6, -8], ['', C.leaf, 'HORN OK<br>PLEASE', 26, 2, 5], ['', C.sky, 'Small business.<br>Big nerve.', 53, 8, -6],
+  ['round', C.sun, '12<small>AI demos to try</small>', 4, 6, -8], ['', C.leaf, 'Do not disturb.<br>AI is on it.', 26, 2, 5], ['', C.sky, 'Small business.<br>Big nerve.', 53, 8, -6],
   ['hex', '', '<img src="media/brand/sevora-icon-512.png" alt="SEVORA" width="132" height="132" style="border-radius:28px" loading="lazy">', 77, 3, 9],
-  ['', C.white, 'ClinicFlow<small>for clinics, on the way</small>', 6, 46, 6], ['', C.sun, 'Astra<small>for students, on the way</small>', 36, 40, -4], ['', C.red, 'FuelFlow<small>for food and mood, on the way</small>', 58, 50, 4],
-  ['round', C.leaf, 'Made in<br>Hyderabad', 78, 58, -10], ['', C.sky, 'Your constant in an<br>evolving world', 24, 74, -7]
+  ['', C.white, 'ClinicFlow<small>for clinics</small>', 6, 46, 6], ['', C.sun, 'Astra<small>for students</small>', 36, 40, -4], ['', C.red, 'FuelFlow<small>food and mood</small>', 58, 50, 4],
+  ['round', C.leaf, 'It’s not a phase,<br>it’s automation', 78, 58, -10], ['', C.sky, 'Your constant in an<br>evolving world', 24, 74, -7]
 ];
 
 const SPOTS = [[2, 0], [44, 3], [50, 17], [8, 27], [40, 34], [2, 52], [46, 55], [4, 74], [58, 80]];   // where the stickers sit on a phone
@@ -31,7 +33,7 @@ export const wire = root => stickers(root);
 export function scene(el, { THREE, small }) {
   el.innerHTML = `<div class="lsky"></div>${CHAPS.map(c => `<div class="word" aria-hidden="true" style="--wc:${c.wc};--n:${c.w.length}">${c.w}</div>`).join('')}<canvas class="lcv"></canvas>
     <div class="chat" aria-label="Example of a call">${['Hi, my tooth is killing me. Are you open?', 'I’m the clinic’s AI helper, I’m always up. Is there any swelling or fever?', 'No, just pain.', 'The dentist can see you at 9:30. Shall I book it?'].map(x => `<p>${x}</p>`).join('')}</div>
-    ${CHAPS.map(c => `<div class="cap" ${c.cc ? `style="--cc:${c.cc}"` : ''}><p ${c.id ? 'class="pick3"' : ''}>${c.t || 'Six sites, six moods. All open to walk through.'}</p>${c.btn}</div>`).join('')}`;
+    ${CHAPS.map(c => `<div class="cap" ${c.cc ? `style="--cc:${c.cc}"` : ''}><p ${c.id ? 'class="pick3"' : ''}>${c.t || 'AI, websites, apps. All us. Spin through.'}</p>${c.btn}</div>`).join('')}`;
   const cv = el.querySelector('.lcv'), sky = el.querySelector('.lsky'), words = [...el.querySelectorAll('.word')], caps = [...el.querySelectorAll('.cap')], msgs = [...el.querySelectorAll('.chat p')], pickT = el.querySelector('.pick3'), openit = el.querySelector('.openit');
 
   /* the engine: made on the spot, only ever on a tap */

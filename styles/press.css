@@ -68,3 +68,6 @@
 
 /* try: the situations-wanted page, ruled into columns */
 .tail[data-w=press] .try{background:var(--paper);color:#1c1719}.tail[data-w=press] .try h2{max-width:none;text-align:center;border-block:3px double #1c1719;padding:.18em 0 .22em}.tail[data-w=press] .tl{gap:0 34px}.tail[data-w=press] .ti{padding:18px 0 24px;border-bottom:1px solid #1c1719;position:relative}.tail[data-w=press] .ti:not(.lead) img{display:none}.tail[data-w=press] .ti.lead img{filter:grayscale(1) contrast(1.15) sepia(.18);mix-blend-mode:multiply}.tail[data-w=press] .ti i{background:var(--blue);color:#fff}
+.tail[data-w=press] :is(.hub,.say1){background:var(--paper);color:#1c1719}.tail[data-w=press] .hub h2{max-width:none;text-align:center;border-block:3px double #1c1719;padding:.16em 0 .2em}.tail[data-w=press] .hub p{margin-inline:auto;columns:2;column-gap:40px;max-width:44em}.tail[data-w=press] .hub nav{justify-content:center}.tail[data-w=press] .hub nav a{background:var(--blue);color:#fff}
+.tail[data-w=press] .pics .ti:nth-child(n) img{display:block;filter:grayscale(1) contrast(1.12) sepia(.18);mix-blend-mode:multiply;transition:filter .5s}.tail[data-w=press] .pics .ti:hover img{filter:none}
+@media(max-width:760px){.tail[data-w=press] .hub p{columns:1}.tail[data-w=press] .pics .ti{border-bottom:0}}

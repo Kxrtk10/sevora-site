@@ -3,7 +3,9 @@
    What broke is mended with gold, lanterns rise, and one brush stroke closes the circle.
    The world changes; the friend beside you does not. That is the motto, told as a journey. */
 import { rnd as rn, panels, walls, signs, halos, street, rain } from './city.js';
-import { MOTTO, WHAT, WHY, SAY, STEPS, SHOW, HELPERS, enquiry, clamp, lerp, ease, span, show, captions } from './core.js';
+import { MOTTO, WHY, STEPS, showing, HELPERS, enquiry, clamp, lerp, ease, span, show, captions } from './core.js';
+import { WORDS } from './words.js';
+const SHOW = showing('kyoto'), T0 = WORDS.kyoto;
 export const fonts = ['600 60px "Shippori"', '600 60px "Shippori JP"', '400 60px "Dela"', '400 17px "Instrument Sans"'];
 export const needs3D = true;
 export const len = [2450, 2250];
@@ -15,13 +17,13 @@ export function scene(el, { THREE, small }) {
   el.innerHTML = '<canvas class="kcv" aria-hidden="true"></canvas><div class="shoji"><i></i><i></i><i></i><i></i></div><div class="kveil"></div>';
   const cv = el.querySelector('canvas'), doors = el.querySelector('.shoji'), door = [...doors.children], veil = el.querySelector('.kveil');
   const say = captions(el, [
-    { a: -1, b: .04, c: 'mid kopen', h: `<div class="plate"><b lang="ja">常</b><h1>SEVORA</h1><p>${WHAT}</p></div>` },
-    { a: .10, b: .165, c: 'top', h: `<h2>${SAY[3]}</h2><p>SEVORA is a small studio that helps any business work better with technology.</p>` },
+    { a: -1, b: .04, c: 'mid kopen', h: `<div class="plate"><b lang="ja">常</b><h1>SEVORA</h1><p>${T0.what}</p></div>` },
+    { a: .10, b: .165, c: 'top', h: `<h2>The world won’t slow down. You don’t have to run alone.</h2><p>SEVORA is a small studio. We take the small jobs off your hands, so you can do the work you love.</p>` },
     ...SHOW.slice(0, 3).map((w, i) => ({ a: .262 + i * .072, b: .262 + (i + 1) * .072 - .008, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">${w.go || 'Step inside'}</a>` })),
     { a: .525, b: .575, c: 'top', h: '<h2>Things break</h2><p>A missed call. A slow website. A day lost to paperwork.</p>' },
     { a: .60, b: .685, c: 'top', h: `<h2>We mend them in gold</h2><p>In Japan it’s called kintsugi: the repair becomes the most beautiful part. ${STEPS[1]} ${STEPS[2]}</p>` },
     { a: .735, b: .785, c: 'mid', h: `<h2>${WHY}</h2>` },
-    { a: .805, b: .855, c: 'mid', h: `<h2>A light on, all night</h2><p>AI helpers that answer when you can’t.</p><div class="list">${HELPERS.slice(0, 4).map(h => `<a href="${h[0]}">${h[1]}</a>`).join('')}</div>` },
+    { a: .805, b: .855, c: 'mid', h: `<h2>A light on, all night</h2><p>AI helpers that answer the phone when you can’t.</p><div class="list">${HELPERS.slice(0, 4).map(h => `<a href="${h[0]}">${h[1]}</a>`).join('')}</div>` },
     { a: .94, b: 2, c: 'mid', h: `<h2 style="max-width:9em;font-size:clamp(24px,min(3.5vw,5.8svh),54px)">${MOTTO}</h2><p class="jp" lang="ja">${JP}</p>` }
   ]);
   const sayC = captions(el, [ // the city has its own clock, 0 to 1

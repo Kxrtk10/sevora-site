@@ -35,3 +35,8 @@
 .tail[data-w=noir] .ti:nth-child(6) i{background:#fff;color:#0a0a0a}
 @media(hover:hover){.tail[data-w=noir] .ti:nth-child(6):hover{background:#fff;color:#0a0a0a}.tail[data-w=noir] .ti:nth-child(6):hover i{background:#0a0a0a;color:#fff}}
 @media(max-width:760px){.scene>.ct.nwhat{left:18px;right:88px;width:auto;transform:none;text-align:left}.scene>.ct.nwhat p{margin:0}}
+.tail[data-w=noir] .hub{background:#0a0a0a;color:#fff}.tail[data-w=noir] .hub nav a{background:#fff;color:#0a0a0a}.tail[data-w=noir] .say1{background:#fff;color:#0a0a0a}
+.tail[data-w=noir] #ours{background:#0a0a0a;color:#fff}.tail[data-w=noir] #ours .tl{border-top-color:#fff}
+.tail[data-w=noir] .pics .ti:nth-child(3){background:#0a0a0a;color:#fff}.tail[data-w=noir] .pics .ti:nth-child(6){background:#fff;color:#0a0a0a}.tail[data-w=noir] .pics .ti:nth-child(6) i{background:#0a0a0a;color:#fff}.tail[data-w=noir] #sites .ti:nth-child(4){background:#fff;color:#0a0a0a}
+.tail[data-w=noir] #ours .ti:nth-child(n){background:#fff;color:#0a0a0a;border-right:1px solid #0a0a0a}.tail[data-w=noir] #ours .ti:nth-child(n) i{background:#0a0a0a;color:#fff}
+@media(max-width:760px){.tail[data-w=noir] .pics .tl{margin-inline:0;border-top:0;gap:0;padding:0;scroll-padding:0}.tail[data-w=noir] .pics.try{padding-bottom:0}}

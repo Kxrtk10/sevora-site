@@ -131,3 +131,15 @@ body:has(#panel:not([hidden])) a.ask{display:none}
 #trybtn{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);height:52px;min-width:52px;padding:0 18px;display:grid;grid-auto-flow:column;gap:.28em;place-content:center;border-radius:var(--round,26px);background:var(--ctabg,#16211d);color:var(--ctaink,#fff);font:600 16px/1.05 var(--body,system-ui);text-decoration:none;box-shadow:0 0 0 1px var(--ctaink,#fff);transition:opacity .3s,transform .3s,visibility .3s}#trybtn.gone{opacity:0;visibility:hidden;transform:translateY(12px)}
 @media(max-width:760px){#trybtn{width:52px;padding:0;text-align:center;grid-auto-flow:row;gap:0;font-size:15px}#trybtn span{display:none}}
 body:has(#panel:not([hidden])) #trybtn{display:none}
+/* after the film: automation in plain words, then the galleries of websites and products */
+.hub{padding:clamp(80px,14svh,150px) max(22px,5vw) clamp(30px,5svh,60px);background:var(--bg);color:var(--ink);font-family:var(--body)}
+.hub h2{font:var(--hw,600) clamp(44px,7.4vw,124px)/1 var(--head,var(--body));letter-spacing:-.02em;text-wrap:balance;max-width:11em}
+.hub p{font-size:clamp(19px,1.9vw,29px);line-height:1.45;max-width:32em;margin-top:clamp(20px,3svh,34px);text-wrap:pretty}
+.hub nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,4svh,44px)}
+.hub nav a{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border-radius:var(--round,24px);background:var(--ink);color:var(--bg);font-weight:600;font-size:17px;text-decoration:none}
+.say1{padding:clamp(60px,12svh,130px) max(22px,5vw);background:var(--bg);color:var(--ink)}.say1 p{font:var(--hw,600) clamp(36px,5.6vw,92px)/1.04 var(--head,var(--body));letter-spacing:-.02em;text-wrap:balance;max-width:13em;margin:0 auto;text-align:center}
+.pics .ti:nth-child(n){grid-column:span 2}.ti small{display:block;font-size:15px;opacity:.78;margin-top:4px}
+@media(max-width:760px){
+.pics .tl{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(22px,5vw));padding:10px max(22px,5vw) 34px;scroll-padding-inline:max(22px,5vw);scrollbar-width:none}.pics .tl::-webkit-scrollbar{display:none}
+.pics .ti:nth-child(n){flex:0 0 78vw;scroll-snap-align:start}.pics.try{padding-bottom:40px}.pics.try h2+.tl{margin-top:22px}}
+@media(max-width:760px){.tile[aria-current=true]::after{display:none}}

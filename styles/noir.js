@@ -2,7 +2,9 @@
    a name with the light behind it, a wet street at midnight, its lit windows lift off as dots,
    the dots draw a fingerprint, a light bulb (and the whole page turns white), a butterfly,
    then a piano that plays our work, a spinning tunnel, and an eclipse that leaves the motto alone. */
-import { MOTTO, WHAT, WHY, SAY, STEPS, SHOW, HELPERS, enquiry, clamp, lerp, ease, span, show, captions } from './core.js';
+import { MOTTO, WHY, STEPS, showing, HELPERS, enquiry, clamp, lerp, ease, span, show, captions } from './core.js';
+import { WORDS } from './words.js';
+const SHOW = showing('noir'), T0 = WORDS.noir;
 import { rnd, walls, street, rain } from './city.js';
 export const fonts = ['600 80px "Bodoni"', '400 17px "Instrument Sans"'];
 export const needs3D = true;
@@ -15,15 +17,15 @@ export function scene(el, { THREE, small }) {
   el.innerHTML = '<canvas class="ncv"></canvas><i class="nveil"></i>';
   const cv = el.querySelector('canvas'), veil = el.querySelector('.nveil');
   const say = captions(el, [
-    { a: -1, b: .05, c: 'nwhat', h: `<h1 class="sr">SEVORA</h1><p>${WHAT}</p>` },
+    { a: -1, b: .05, c: 'nwhat', h: `<h1 class="sr">SEVORA</h1><p>${T0.what}</p>` },
     { a: .165, b: .218, c: 'card', h: '<h2>It’s late. You’re still working.</h2><p>The calls, the messages, the bookings. All of it lands on you.</p>' },
-    { a: .245, b: .305, c: 'card', h: '<h2>So we leave a light on</h2><p>AI teams that keep answering, booking and sorting after you stop.</p>' },
-    { a: .372, b: .415, c: 'top', h: '<h2>No two businesses are the same</h2><p>So we don’t start with a template. We start with you.</p>' },
-    { a: .452, b: .50, c: 'top', h: `<h2>You bring the problem</h2><p>In your own words, no technical language. ${STEPS[1]}</p>` },
-    { a: .53, b: .572, c: 'top', h: `<h2>${SAY[4]}</h2><p>${WHY}</p>` },
+    { a: .245, b: .305, c: 'card', h: '<h2>So we leave a light on</h2><p>AI helpers that keep answering, booking and sorting after you go home.</p>' },
+    { a: .372, b: .415, c: 'top', h: '<h2>No two businesses are the same</h2><p>So we never hand you someone else’s answer. We start with you.</p>' },
+    { a: .452, b: .50, c: 'top', h: `<h2>You bring the problem</h2><p>Say it the way you’d say it to a friend. We build the smallest thing that fixes it.</p>` },
+    { a: .53, b: .572, c: 'top', h: `<h2>Small is how every great thing starts</h2><p>${WHY}</p>` },
     { a: .595, b: .618, c: 'top', h: '<h2>Every business has its own tune</h2><p>Here are six of ours. Tap a key, it plays.</p>' },
     ...SHOW.map((w, i) => ({ a: S0 + i * SH, b: S0 + (i + 1) * SH - .006, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">${w.go || 'Step inside'}</a>` })),
-    { a: .812, b: .872, c: 'mid nplate', h: `<h2>Someone always<br>answers</h2><p>AI helpers for the calls, chats and bookings you can’t get to.</p><div class="list">${HELPERS.slice(0, 4).map(h => `<a href="${h[0]}">${h[1]}</a>`).join('')}</div>` },
+    { a: .812, b: .872, c: 'mid nplate', h: `<h2>Someone always<br>answers</h2><p>AI helpers for the calls, messages and bookings you can’t get to.</p><div class="list">${HELPERS.slice(0, 4).map(h => `<a href="${h[0]}">${h[1]}</a>`).join('')}</div>` },
     { a: .935, b: 2, c: 'mid nmot', h: `<h2 style="max-width:8em;font-size:clamp(30px,min(5vw,8.6svh),82px)">${MOTTO}</h2>` }
   ]);
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = false;
