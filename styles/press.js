@@ -17,29 +17,30 @@ export function mount(root, { calm }) {
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   root.innerHTML = `<section class="pr"><div class="stage"><div class="book">
     <article class="leaf" data-l="2"><div class="pg front p5" id="talk">
-      <h2>Place a Notice</h2>
-      <p class="deck">Tell the studio what you need built. A person replies within one working day.</p>
-      ${enquiry('press', 'Send to the editor')}
+      <h2>Tell Us What You Need</h2>
+      <p class="deck">Use your own words. No technical language needed. A person replies within one working day.</p>
+      ${enquiry('press', 'Send it')}
+      <div class="how"><h3>How it works</h3><ol><li><b>You tell us the problem.</b> We listen and ask questions.</li><li><b>We build the smallest fix.</b> Tested before you get it.</li><li><b>We stay.</b> We watch the results and improve it.</li></ol></div>
       <p class="pfoot"><a href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a><a href="https://wa.me/919849013025" target="_blank" rel="noopener">WhatsApp +91 98490 13025</a></p>
     </div></article>
     <article class="leaf" data-l="1">
-      <div class="pg front p3"><h2>Situations Wanted</h2><div class="jobs">
+      <div class="pg front p3"><h2>Helpers for Hire</h2><div class="jobs">
         <a class="big" href="demos/autopilot.html"><h3>Eight agents, one café, a whole day’s work</h3><p>Orders, calls, stock, staff, payments and reviews, run as a team. The owner only taps yes or no. <u>Watch the full day</u></p></a>
         ${JOBS.map(j => `<a href="${j[0]}"><h3>${j[1]}</h3><p>${j[2]} <u>${j[3]}</u></p></a>`).join('')}</div><i class="shade"></i></div>
-      <div class="pg back p4"><h2>Made in the Studio</h2>
-        <p class="deck">Three products of our own, all still on the workbench.</p>
-        <div class="prods"><div><h3>ClinicFlow</h3><p>Keeps a clinic’s day moving: bookings, intake, follow-ups.</p></div><div><h3>Astra</h3><p>Tutoring that adapts to what each student knows today.</p></div><div><h3>FuelFlow</h3><p>Food, mood and sleep, one small habit at a time.</p></div></div>
+      <div class="pg back p4"><h2>Our Own Products</h2>
+        <p class="deck">One you can try today, three on the way.</p>
+        <div class="prods"><div><a href="demos/pitch.html"><h3>Pitch Practice</h3></a><p>Rehearse a sales pitch with an AI buyer. Open to try.</p></div><div><h3>ClinicFlow</h3><p>Keeps a clinic’s day moving: bookings, intake, follow-ups.</p></div><div><h3>Astra</h3><p>Tutoring that adapts to what each student knows today.</p></div><div><h3>FuelFlow</h3><p>Food, mood and sleep, one small habit at a time.</p></div></div>
         <div class="photo"><img src="media/studio.webp" alt="A desk in the evening" loading="lazy"></div>
         <form class="xw" id="xw" autocomplete="off"><div><h3>The one-word crossword</h3><p>1 across: Your constant in an evolving world (6)</p></div>
-          <div class="grid">${[1, 2, 3, 4, 5, 6].map(i => `<input maxlength="1" aria-label="Letter ${i} of 6" autocapitalize="characters" spellcheck="false">`).join('')}</div><p id="xwo" role="status" style="grid-column:1/-1;min-height:1.4em">Hint: it’s on the front page.</p></form><i class="shade"></i></div>
+          <div class="grid">${[1, 2, 3, 4, 5, 6].map(i => `<input maxlength="1" aria-label="Letter ${i} of 6" autocapitalize="characters" spellcheck="false">`).join('')}</div><p id="xwo" role="status" style="grid-column:1/-1;min-height:1.4em">Hint: it’s our name.</p></form><i class="shade"></i></div>
     </article>
     <article class="leaf" data-l="0">
       <div class="pg front p1"><div class="mast"><b>The Daily Sevora</b><span><i style="font-style:normal">${today}</i><i style="font-style:normal">Hyderabad and everywhere</i></span></div>
         <h1>Small studio teaches websites to move</h1>
         <p class="deck">Towers rise, coffee pours and a gym builds itself, all as you scroll.</p>
         ${film(w.tessera)}<p class="capn">Tessera Heights, a concept site by the studio, photographed mid-scroll.</p>
-        <div class="cols"><p>Most business websites sit still and hope. SEVORA builds the other kind: sites you walk through, with booking and enquiries built in.</p><p>The studio also trains AI agents that answer phones, take orders and follow up, so the owner can go home. Six sites and eleven AI demos are open to try, inside.</p></div><i class="shade"></i></div>
-      <div class="pg back p2"><h2>Places to Visit</h2><div class="arts">${WORK.map(x => `<a href="${x.href}">${film(x)}<h3>${x.n}</h3><p>${x.kind}. Step inside</p></a>`).join('')}</div><i class="shade"></i></div>
+        <div class="cols"><p>Most business websites sit still and hope. SEVORA builds the other kind: sites people walk through, enjoy and book from.</p><p>The studio also makes AI helpers that answer calls, take orders and follow up, so the owner can go home. Six sites and eleven AI demos are open to try, inside.</p></div><i class="shade"></i></div>
+      <div class="pg back p2"><h2>Websites to Walk Through</h2><div class="arts">${WORK.map(x => `<a href="${x.href}">${film(x)}<h3>${x.n}</h3><p>${x.kind}. Step inside</p></a>`).join('')}</div><i class="shade"></i></div>
     </article>
   </div><p class="p-hint">Scroll to pick up the paper</p></div></section>`;
 
@@ -85,8 +86,8 @@ export function mount(root, { calm }) {
   xw.addEventListener('input', e => {
     const n = cells.indexOf(e.target); if (e.target.value && cells[n + 1]) cells[n + 1].focus({ preventScroll: true });
     const word = cells.map(c => c.value).join('').toUpperCase();
-    if (word === 'SEVORA') { xw.classList.add('won'); xo.innerHTML = 'Solved. You clearly read to the end, and we like that. <a href="#talk" data-talk>Place a notice</a>'; }
-    else xo.textContent = word.length === 6 ? 'Not quite. Check the masthead.' : 'Hint: it’s on the front page.';
+    if (word === 'SEVORA') { xw.classList.add('won'); xo.innerHTML = 'Solved. You clearly read to the end, and we like that. <a href="#talk" data-talk>Tell us what you need</a>'; }
+    else xo.textContent = word.length === 6 ? 'Not quite. Look at the front page.' : 'Hint: it’s our name.';
   });
   xw.addEventListener('keydown', e => { const n = cells.indexOf(e.target); if (e.key === 'Backspace' && !e.target.value && n > 0) cells[n - 1].focus({ preventScroll: true }); });
   const talk = () => calm ? root.querySelector('#talk').scrollIntoView() : glide(sec.offsetTop + sec.offsetHeight - innerHeight);

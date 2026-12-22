@@ -1,17 +1,17 @@
 /* TIDE. Thousands of hexagon columns behave like water. You fly over them from sunrise to night,
    and at the end the sea arranges itself into the SEVORA mark. The columns move on the graphics chip, so phones cope. */
-import { WORK, enquiry, clamp, lerp, ease, span, progress, glide } from './core.js';
+import { WORK, enquiry, clamp, lerp, ease, span, progress, glide, visit } from './core.js';
 export const fonts = ['500 80px "Barlow C"', '400 18px "Barlow"'];
 export const needs3D = true;
 
 const A = .135, B = .62, GAP = (B - A) / 6;           // where the six sites sit along the flight
 export function mount(root, { THREE, calm, small }) {
   root.innerHTML = `<h1 class="sr">SEVORA, a product studio in Hyderabad</h1><section class="ti"><div class="stage"><canvas aria-hidden="true"></canvas>
-    <div class="tx" data-a="-1" data-b=".09"><h2>Nothing here stays still</h2><p>Neither does your market. SEVORA builds websites, AI agents and products that move with it.</p></div>
+    <div class="tx" data-a="-1" data-b=".09"><h2>The world keeps moving</h2><p>We help you keep up, with websites, AI helpers and products that are easy to use. For any business, big or small.</p></div>
     ${WORK.map((w, i) => `<div class="tx site" data-a="${A + i * GAP}" data-b="${A + (i + 1) * GAP - .012}"><h2>${w.n}</h2><div><p>${w.p}</p><a href="${w.href}">Step inside</a></div></div>`).join('')}
-    <div class="tx" data-a=".645" data-b=".82" data-c="#ffffff"><h2 style="max-width:16em">This is what a phone call looks like</h2><p>Our voice agents pick up, listen and book, at any hour. Eleven demos are open for you to try.</p><div class="agents"><a href="demos/voice.html">Talk to one</a><a href="demos/autopilot.html">Watch eight run a café</a><a href="demos/pitch.html">Practise a pitch</a><a href="automations.html#demos">See all eleven</a></div></div>
+    <div class="tx" data-a=".645" data-b=".82" data-c="#ffffff"><h2 style="max-width:16em">This is what a phone call looks like</h2><p>Our AI helpers pick up, listen and book for you, day or night. Try any of our eleven demos.</p><div class="agents"><a href="demos/voice.html">Talk to one</a><a href="demos/autopilot.html">Watch eight run a café</a><a href="demos/pitch.html">Practise a pitch</a><a href="automations.html#demos">See all eleven</a></div></div>
     <p class="t-hint">Scroll to fly</p></div></section>
-    <section class="tend" id="talk"><div><h2>Your constant in an evolving world</h2><p>Five hexagons, five people, one family. That’s the mark you just flew over. Tell us what you want to build under it.</p><p><a href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a><br><a href="https://wa.me/919849013025" target="_blank" rel="noopener">WhatsApp +91 98490 13025</a></p></div>${enquiry('tide')}</section>`;
+    <section class="tend" id="talk"><div><h2>Your constant in an evolving world</h2><p>Tell us the problem in your own words. We suggest the smallest thing that fixes it, build it, and stay to make it better.</p><p>A person replies within one working day.</p><p><a href="mailto:sevora.build@gmail.com">sevora.build@gmail.com</a><br><a href="https://wa.me/919849013025" target="_blank" rel="noopener">WhatsApp +91 98490 13025</a></p></div>${enquiry('tide')}</section>`;
   const talk = () => glide(root.querySelector('#talk').getBoundingClientRect().top + scrollY - 40);
   if (calm) return { talk, destroy() {} };
 
@@ -76,7 +76,7 @@ export function mount(root, { THREE, calm, small }) {
   function resize() { W = innerWidth; H = stage.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.setSize(W, H, false); cam.aspect = W / H; cam.fov = W < H ? 62 : 50; cam.updateProjectionMatrix(); }
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -2), hit = new THREE.Vector3();
   const move = e => { tx = e.clientX / W * 2 - 1; ty = -(e.clientY / H * 2 - 1); lastMove = now; };
-  const click = e => { v2.set(e.offsetX / W * 2 - 1, -(e.offsetY / H * 2 - 1)); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(sites.map(x => x.f))[0]; if (h && h.object.material.opacity > .6 && h.distance < 24) location.href = WORK[h.object.userData.i].href; };
+  const click = e => { v2.set(e.offsetX / W * 2 - 1, -(e.offsetY / H * 2 - 1)); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(sites.map(x => x.f))[0]; if (h && h.object.material.opacity > .6 && h.distance < 24) visit(WORK[h.object.userData.i].href); };
   addEventListener('pointermove', move); cv.addEventListener('click', click);
 
   function frame(t, dt) {

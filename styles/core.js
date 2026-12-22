@@ -3,6 +3,10 @@
    This file owns: the facts, the top bar, the style picker, loading one style at a time, the single animation loop, the enquiry form.
    Each style (quiet.js, press.js, loud.js, tide.js) exports: css, fonts, theme, mount(root, ctx) -> { frame, resize, destroy, talk }. */
 
+/* set only in the private preview copy: links then point at the live site and nothing is sent */
+export const BASE = window.SEV_PREVIEW || '';
+export function visit(url) { if (!BASE) { location.href = url; return; } const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); }
+
 export const WORK = [
   { s: 'arete',   n: 'ARETÉ',           kind: 'Fitness club',    a: 'gym',        p: 'A gym that builds itself before your eyes, then sells the membership.' },
   { s: 'tessera', n: 'Tessera Heights', kind: 'Real estate',     a: 'tower',      p: 'A tower that rises floor by floor, then lets you walk inside a flat.' },
@@ -10,11 +14,11 @@ export const WORK = [
   { s: 'kaapi',   n: 'Kaapi Theory',    kind: 'Café',            a: 'café',       p: 'Filter coffee ground, poured and served, one scroll at a time.' },
   { s: 'aligna',  n: 'Aligna Dental',   kind: 'Dental clinic',   a: 'clinic',     p: 'Clear aligners, explained beautifully and booked in a tap.' },
   { s: 'halcyon', n: 'Halcyon H1',      kind: 'Consumer tech',   a: 'headphones', p: 'Headphones that take themselves apart as you scroll.' }
-].map(w => ({ ...w, href: `work/${w.s}/index.html`, img: `media/${w.s}.webp`, vid: `media/${w.s}.mp4` }));
+].map(w => ({ ...w, href: `${BASE}work/${w.s}/index.html`, img: `media/${w.s}.webp`, vid: `media/${w.s}.mp4` }));
 
 export const STYLES = {
   signature: { n: 'Signature', d: 'Dark, gold and cinematic. The main site.', b: '#0f0d0b', i: '#f3e6cf', art: '<path d="M50 14 78 30v32L50 78 22 62V30Z" fill="none" stroke="#d9a85f" stroke-width="2"/><path d="M50 24v46" stroke="#d9a85f" stroke-width="3"/>' },
-  quiet:     { n: 'Quiet',     d: 'For people who like it simple. One sentence at a time.', b: '#f1f3f2', i: '#16211d', art: '<path d="M14 26h50M14 38h62M14 50h34" stroke="#16211d" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="#d93a1e"/>' },
+  quiet:     { n: 'Quiet',     d: 'For people who like it simple. Six sentences, one long dive.', b: '#f1f3f2', i: '#16211d', art: '<path d="M14 26h50M14 38h62M14 50h34" stroke="#16211d" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="#d93a1e"/>' },
   press:     { n: 'Press',     d: 'For people who trust paper. A newspaper that moves.', b: '#f3d6c3', i: '#1c1719', art: '<path d="M24 14h52v64H24z" fill="#fbe6d8" stroke="#1c1719" stroke-width="1.5"/><path d="M30 24h40M30 60h18M30 66h18M52 60h18M52 66h18M30 72h18" stroke="#1c1719" stroke-width="2"/><path d="M30 31h40v22H30z" fill="#1c1719"/>' },
   loud:      { n: 'Loud',      d: 'For people who hate boring. It honks.', b: '#ff3f8e', i: '#1a1160', art: '<path d="M16 28h44v32H16z" fill="#ffc21a" stroke="#1a1160" stroke-width="3"/><path d="M60 38h16l8 10v12H60z" fill="#19c37d" stroke="#1a1160" stroke-width="3"/><circle cx="30" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/><circle cx="70" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/>' },
   tide:      { n: 'Tide',      d: 'For people who want tomorrow. Fly over a living sea.', b: '#a8d8f2', i: '#0c2b45', art: '<g fill="#1c7fa8">' + [[20,62,16],[33,56,26],[46,60,18],[59,50,36],[72,57,24]].map(([x,y,h]) => `<path d="M${x-7} ${y}l7-4 7 4v${h}h-14z"/><path d="M${x-7} ${y}l7-4 7 4-7 4z" fill="#e9fbff"/>`).join('') + '</g>' }
@@ -46,6 +50,7 @@ export function enquiry(key, btn = 'Send it') {
 document.addEventListener('submit', async e => {
   const f = e.target; if (!f.matches('.enq')) return;
   e.preventDefault();
+  if (window.SEV_PREVIEW) { f.querySelector('.out').textContent = 'This is a preview, so nothing was sent.'; return; }
   const out = f.querySelector('.out'), d = new FormData(f), name = STYLES[cur].n;
   if (!d.get('name').trim()) { out.textContent = 'Please add your name.'; f.elements.name.focus(); return; }
   if (!/^\S+@\S+\.\S+$/.test(d.get('email'))) { out.textContent = 'Please check the email address.'; f.elements.email.focus(); return; }
@@ -100,7 +105,7 @@ function paint(key, kit) {
   live.resize && live.resize();
 }
 async function go(key, first) {
-  if (key === 'signature') { store.set(key); location.href = 'index.html'; return; }
+  if (key === 'signature') { store.set(key); visit(BASE + 'index.html'); return; }
   if (busy || key === cur) { $('panel').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); html.style.overflow = ''; return; }
   busy = true; document.querySelector('.sw').classList.add('busy');
   try {
@@ -108,7 +113,7 @@ async function go(key, first) {
     await Promise.all((kit.m.fonts || []).map(f => document.fonts.load(f))).catch(() => {});
     if (first || !document.startViewTransition) paint(key, kit);
     else await document.startViewTransition(() => paint(key, kit)).updateCallbackDone;
-    store.set(key); history.replaceState(null, '', '?style=' + key);
+    store.set(key); if (!BASE) history.replaceState(null, '', '?style=' + key);
   } catch (e) {
     console.error(e);
     $('say').textContent = 'That style could not load.';

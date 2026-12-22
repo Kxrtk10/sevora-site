@@ -1,14 +1,15 @@
 /* LOUD. A hand-painted Indian truck drives through the page, turns round, throws its doors open and delivers the work. It honks. */
-import { WORK, enquiry, clamp, lerp, ease, span, progress, glide } from './core.js';
+import { WORK, enquiry, clamp, lerp, ease, span, progress, glide, visit } from './core.js';
 export const fonts = ['400 80px "Modak"', '650 20px "Anek Latin"'];
 export const needs3D = true;
 
 const C = { ink: '#1a1160', pink: '#ff3f8e', sun: '#ffc21a', leaf: '#19c37d', sky: '#37b6ff', white: '#ffffff', red: '#ff5a2b' };
 const CHAPS = [
-  { w: 'SEVORA', wc: C.pink, a: -1, b: .15, t: 'Websites and AI agents for businesses that refuse to be boring.', btn: '<button type="button" class="lbtn" data-honk>Honk</button>' },
-  { w: '2014?', wc: C.sun, a: .17, b: .34, t: 'If your website looks like everyone else’s, people scroll past it. We make the kind they screenshot.', btn: '<a class="lbtn" href="websites.html">How we do it</a>' },
-  { w: 'FRESH', wc: C.white, a: .38, b: .72, t: '', id: 'pick3', btn: '<a class="lbtn" id="openit" href="work.html">Open it</a>' },
-  { w: '2 AM', wc: C.sky, cc: '#fff', a: .77, b: .955, t: 'Somebody calls. Somebody answers. You stay asleep.', btn: '<a class="lbtn" href="demos/voice.html">Hear the call</a>' }
+  { w: 'SEVORA', wc: C.pink, a: -1, b: .15, t: 'We make websites and AI helpers for any business that’s tired of being boring.', btn: '<button type="button" class="lbtn" data-honk>Honk</button>' },
+  { w: '2014?', wc: C.sun, a: .16, b: .32, t: 'If your website looks like everyone else’s, people scroll past it. We make the kind they screenshot.', btn: '<a class="lbtn" href="websites.html">How we do it</a>' },
+  { w: 'FRESH', wc: C.white, a: .36, b: .69, t: '', id: 'pick3', btn: '<a class="lbtn" id="openit" href="work.html">Open it</a>' },
+  { w: '2 AM', wc: C.sky, cc: '#fff', a: .74, b: .87, t: 'A customer calls. Our AI helper answers. You stay asleep.', btn: '<a class="lbtn" href="demos/voice.html">Hear the call</a>' },
+  { w: 'EASY!', wc: C.sun, a: .905, b: 2, t: 'Tell us the problem. We build the fix. Then we stay and make it better.', btn: '<a class="lbtn" href="#talk" data-talk>Tell us</a>' }
 ];
 const STICKERS = [
   ['round', C.sun, '11<small>AI demos to try</small>', 4, 6, -8], ['', C.leaf, 'HORN OK<br>PLEASE', 26, 2, 5], ['', C.sky, 'No<br>templates', 53, 8, -6],
@@ -27,7 +28,7 @@ export function mount(root, { THREE, calm, small }) {
     ${CHAPS.map(c => `<div class="cap" ${c.cc ? `style="--cc:${c.cc}"` : ''}><p ${c.id ? `id="${c.id}"` : ''}>${c.t || 'Six sites, six moods. All open to walk through.'}</p>${c.btn}</div>`).join('')}
   </div></section>
   <section class="wall"><h2>Peel one.<br>Throw it.</h2><div class="board">${STICKERS.map(([k, bg, t, x, y, r], i) => { if (small) [x, y] = SPOTS[i]; return `<div class="stk ${k}" data-r="${r}" style="left:${x}%;top:${y}%;${bg ? `background:${bg}` : ''}">${t.includes('<img') ? t : `<div>${t}</div>`}</div>`; }).join('')}</div>
-    <div class="lform" id="talk"><div><h3>Your turn to be loud</h3><p>Tell us what you do. A person replies within one working day.</p><p><a href="https://wa.me/919849013025?text=Honk%20honk.%20I%20saw%20the%20Loud%20SEVORA%20site." target="_blank" rel="noopener">Or honk at us on WhatsApp</a></p></div>${enquiry('loud', 'Send it')}</div></section>`;
+    <div class="lform" id="talk"><div><h3>Your turn</h3><p>Tell us what you need, in your own words. A person replies within one working day.</p><p><a href="https://wa.me/919849013025?text=Honk%20honk.%20I%20saw%20the%20Loud%20SEVORA%20site." target="_blank" rel="noopener">Or honk at us on WhatsApp</a></p></div>${enquiry('loud', 'Send it')}</div></section>`;
 
   const sec = root.querySelector('.lo'), stage = root.querySelector('.stage'), cv = root.querySelector('canvas');
   const words = [...root.querySelectorAll('.word')], caps = [...root.querySelectorAll('.cap')], msgs = [...root.querySelectorAll('.chat p')];
@@ -48,7 +49,7 @@ export function mount(root, { THREE, calm, small }) {
       }));
     } catch (e) {}
   }
-  root.addEventListener('click', e => { if (e.target.closest('[data-honk]')) honk(); });
+  root.addEventListener('click', e => { if (e.target.closest('[data-honk]')) honk(); if (e.target.closest('[data-talk]')) { e.preventDefault(); talk(); } });
   if (calm) return { talk, destroy: undo };
 
   /* ---------- paint shop: every panel is drawn here, no image files ---------- */
@@ -130,10 +131,10 @@ export function mount(root, { THREE, calm, small }) {
     cam.aspect = a; base = Math.max(12, 3.55 / (Math.tan(16 * Math.PI / 180) * a)); cam.updateProjectionMatrix();
   }
   const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-  const BG = [[0, C.sun], [.14, C.sun], [.2, C.sky], [.33, C.sky], [.4, C.leaf], [.71, C.leaf], [.78, '#1f1579'], [1, '#1f1579']];
+  const BG = [[0, C.sun], [.14, C.sun], [.2, C.sky], [.33, C.sky], [.4, C.leaf], [.68, C.leaf], [.74, '#1f1579'], [.87, '#1f1579'], [.92, C.pink], [1, C.pink]];
   const row = (rows, p) => { let i = 0; while (i < rows.length - 2 && p > rows[i + 1][0]) i++; const a = rows[i], b = rows[i + 1], k = ease(span(p, a[0], b[0])); return a.slice(1).map((v, n) => typeof v === 'string' ? mix(v, b[n + 1], k) : lerp(v, b[n + 1], k)); };
   //            at   turn   x     z    closer  doors
-  const MOVE = [[0, -.42, 0, 0, 0, 0], [.13, -.32, 0, 0, 0, 0], [.21, .5, 0, 0, .06, 0], [.32, .75, 0, 0, .06, 0], [.39, Math.PI / 2, 0, -1, 0, 0], [.43, Math.PI / 2, 0, -3.2, 0, 1], [.7, Math.PI / 2, 0, -3.2, 0, 1], [.74, Math.PI / 2, 0, -1, 0, 0], [.8, Math.PI * 2 - .45, small ? 0 : -1.5, 0, 0, 0], [.94, Math.PI * 2 - .4, small ? 0 : -1.5, 0, 0, 0], [1, Math.PI * 2 - .1, 13, 0, 0, 0]];
+  const MOVE = [[0, -.42, 0, 0, 0, 0], [.13, -.32, 0, 0, 0, 0], [.21, .5, 0, 0, .06, 0], [.32, .75, 0, 0, .06, 0], [.39, Math.PI / 2, 0, -1, 0, 0], [.43, Math.PI / 2, 0, -3.2, 0, 1], [.67, Math.PI / 2, 0, -3.2, 0, 1], [.7, Math.PI / 2, 0, -1, 0, 0], [.76, Math.PI * 2 - .45, small ? 0 : -1.5, 0, 0, 0], [.86, Math.PI * 2 - .4, small ? 0 : -1.5, 0, 0, 0], [.93, Math.PI * 4 - .5, 0, 0, 0, 0], [1, Math.PI * 4 - .15, 0, 0, .04, 0]];
 
   function frame(t, dt) {
     if (sec.getBoundingClientRect().bottom < -40) return;     // the truck has left: stop drawing
@@ -148,14 +149,14 @@ export function mount(root, { THREE, calm, small }) {
     body.scale.set(1 + bump * .03, 1 - bump * .05, 1);
     wheels.forEach(w => w.rotation.z = -drive * 1.6);
     doors.forEach(d => { d.p.rotation.y = d.k * -open * 1.95; });
-    dashes.forEach((d, i) => { d.position.x = ((i * 2.4 - drive * 1.3) % 33.6 + 33.6) % 33.6 - 16.8; d.visible = s < .36 || s > .78; });
-    puffs.forEach(m => { const k = (m.userData.o + t * .55) % 1; m.position.set(-3 - k * 1.7, .6 + k * 1.1, .7); m.scale.setScalar(.25 + k * 1.25); m.material.opacity = (1 - k) * .9; m.visible = open < .02 && s < .97; });
-    const night = span(s, .75, .8); beams.forEach(b => b.material.opacity = night * .28);
+    dashes.forEach((d, i) => { d.position.x = ((i * 2.4 - drive * 1.3) % 33.6 + 33.6) % 33.6 - 16.8; d.visible = s < .36 || s > .75; });
+    puffs.forEach(m => { const k = (m.userData.o + t * .55) % 1; m.position.set(-3 - k * 1.7, .6 + k * 1.1, .7); m.scale.setScalar(.25 + k * 1.25); m.material.opacity = (1 - k) * .9; m.visible = open < .02 && true; });
+    const night = span(s, .71, .76) * (1 - span(s, .87, .9)); beams.forEach(b => b.material.opacity = night * .28);
     [bgc] = row(BG, s); stage.style.setProperty('--sky', bgc);
 
     // the ring
-    const out = ease(span(s, .4, .47)) * (1 - ease(span(s, .69, .73))); dragV *= .93; if (held === null) drag += dragV;
-    const spin = span(s, .46, .69) * 5 + drag, R = small ? 2.9 : 3.9; ring.visible = out > .002;
+    const out = ease(span(s, .4, .47)) * (1 - ease(span(s, .66, .7))); dragV *= .93; if (held === null) drag += dragV;
+    const spin = span(s, .46, .66) * 5 + drag, R = small ? 2.9 : 3.9; ring.visible = out > .002;
     let best = 0, bz = -9;
     cards.forEach((m, i) => {
       const a = (i - spin) / 6 * Math.PI * 2, k = ease(clamp(out * 1.6 - i * .1));
@@ -173,7 +174,7 @@ export function mount(root, { THREE, calm, small }) {
       W0.style.transform = `translate(calc(-50% + ${drift}vw),calc(-50% + ${(1 - inn) * 90 - ou * 90}svh)) rotate(${(1 - inn) * 8 - ou * 8 - 2}deg)`;
       C0.style.opacity = Math.min(inn, 1 - ou); C0.style.transform = `translateY(${(1 - inn) * 40}px)`;
     });
-    msgs.forEach((m, i) => m.classList.toggle('on', s > .8 + i * .03 && s < .955));
+    msgs.forEach((m, i) => m.classList.toggle('on', s > .755 + i * .026 && s < .87));
     const dk = night > .5 && scrollY < sec.offsetHeight - 60, B = document.querySelector('.bar').style; B.setProperty('--bar', dk ? '#fff' : C.ink); B.setProperty('--ctabg', dk ? C.sun : C.ink); B.setProperty('--ctaink', dk ? C.ink : '#fff');
 
     cam.position.set(0, small ? 2.9 : 2.5, base * (1 - near)); cam.lookAt(0, small ? 1.25 : 1.62, 0);
@@ -188,7 +189,7 @@ export function mount(root, { THREE, calm, small }) {
   const up = e => {
     if (held === null) return; held = null; if (e.type === 'pointercancel' || moved > .03) return;
     const b = cv.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam);
-    const h = ray.intersectObjects(cards, false)[0]; if (h) location.href = WORK[h.object.userData.i].href;
+    const h = ray.intersectObjects(cards, false)[0]; if (h) visit(WORK[h.object.userData.i].href);
   };
   cv.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 

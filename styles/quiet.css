@@ -1,9 +1,11 @@
 :root{--bg:#f1f3f2;--ink:#16211d;--body:'Instrument Sans',system-ui,sans-serif;--chip:rgba(255,255,255,.92);--ctabg:#16211d;--ctaink:#f1f3f2}
 .q-l{position:absolute;inset:0;display:grid;align-content:center;padding:84px clamp(22px,9vw,150px) 84px;background:var(--lb);color:var(--li);overflow:hidden}
 .q-l:not(:first-child){will-change:clip-path}
-.q-t{font-size:clamp(28px,min(5.1vw,8.2svh),84px);line-height:1.2;letter-spacing:-.028em;font-weight:500;max-width:19em;text-wrap:pretty}
-.q-t a{text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.14em;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);transition:text-decoration-color .2s}
-.q-t a:hover{text-decoration-color:currentColor}
+.q-t{font-size:clamp(27px,min(4.9vw,8svh),80px);line-height:1.2;letter-spacing:-.028em;font-weight:500;max-width:19em;text-wrap:pretty}
+.q-t a{text-decoration:none}
+.w{display:inline-block;white-space:pre}
+.q-t a .w{background:linear-gradient(color-mix(in srgb,currentColor 42%,transparent) 0 0) 0 96%/100% .045em no-repeat;transition:background-size .25s}
+.q-t a:hover .w{background-size:100% .1em}
 .q-t a img{display:inline-block;width:1.5em;height:.82em;object-fit:cover;border-radius:.41em;vertical-align:-.08em;margin-right:.16em;transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .q-t a:hover img,.q-t a:focus-visible img{width:3.1em}
 .stop{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--dot);margin-left:.05em}

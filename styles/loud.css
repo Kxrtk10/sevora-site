@@ -1,6 +1,6 @@
 :root{--bg:#ffc21a;--ink:#1a1160;--pink:#ff3f8e;--green:#19c37d;--body:'Anek Latin',system-ui,sans-serif;--head:'Modak','Anek Latin',sans-serif;--round:14px;--chip:#fff;--chipink:#1a1160;--chipline:3px solid #1a1160;--ctabg:#1a1160;--ctaink:#fff}
 #panel h2,.tile b{font-family:var(--head);font-weight:400}
-.lo{height:920vh}
+.lo{height:1080vh}
 .lo .stage{background:var(--sky,#ffc21a)}
 .lo canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;touch-action:pan-y}
 .lo canvas.hot{pointer-events:auto;cursor:pointer}
