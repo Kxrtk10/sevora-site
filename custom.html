@@ -1147,7 +1147,7 @@ const cv=document.getElementById('world');
 let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:innerWidth>900,alpha:false,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('fallback')}
 if(renderer){
 const mobile=innerWidth<=900;
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));renderer.setClearColor(0x0b0a09,1);
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0x0b0a09,1);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);cam.position.set(0,0,9);
 const world=new THREE.Group();scene.add(world);
 

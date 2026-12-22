@@ -464,7 +464,7 @@ html.sev-hold #status{opacity:0}
     <div class="visit">
       <div><b>Address</b><span>2nd floor, Botanical Garden Road, Kondapur, Hyderabad 500084</span></div>
       <div><b>Hours</b><span>Mon–Sat 9:30 am – 8:30 pm</span><span>Sunday 10 am – 1 pm</span></div>
-      <div><b>Phone</b><span>+91 40 4455 2011 (answered 24/7)</span></div>
+      <div><b>Phone</b><span><a href="../../demos/voice.html?biz=clinic">Call our 24/7 AI receptionist →</a></span></div>
     </div>
   </div>
 </section>
@@ -515,7 +515,9 @@ function drawFrame(idx){
   const W=seq.width,H=seq.height,iw=img.naturalWidth,ih=img.naturalHeight;
   const s=W/H>=1.1?Math.max(W/iw,H/ih):W/iw*1.08;
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
-  ctx.drawImage(img,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);
+  /* phones: lift the object into the upper part of the screen so the hero copy at the bottom never sits on top of it */
+  const cy=W/H>=1.1?H/2:H*.29;
+  ctx.drawImage(img,(W-iw*s)/2,cy-ih*s/2,iw*s,ih*s);
 }
 sizeSeq();addEventListener('resize',()=>{sizeSeq();drawFrame(Math.round(current*(N-1)))});
 if(POSTER.startsWith('data:')){const p=new Image();p.onload=()=>{if(!ok(frames[0]))frames[0]=p};p.src=POSTER}
@@ -624,7 +626,7 @@ TREAT.forEach(t=>{const o=document.createElement('option');o.textContent=t.n;fTr
     err.textContent='';
     const f=e.target;if(window.SEVORA_LIVE){try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})}catch(_){}}
     const d=days[day],esc=s=>s.replace(/[<>&]/g,'');
-    document.getElementById('book-card').innerHTML=`<div class="ok" role="status"><span class="label">Booked</span><h3>See you ${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]} at ${fmtT(time)}.</h3><p>${esc(fTreat.value)} for ${esc(n)}. Your confirmation is on its way to WhatsApp, and we'll send a reminder the evening before.</p><p>Need to change it? Reply 2 to that message, or call +91 40 4455 2011.</p></div>`});
+    document.getElementById('book-card').innerHTML=`<div class="ok" role="status"><span class="label">Booked</span><h3>See you ${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]} at ${fmtT(time)}.</h3><p>${esc(fTreat.value)} for ${esc(n)}. Your confirmation is on its way to WhatsApp, and we'll send a reminder the evening before.</p><p>Need to change it? Reply 2 to that message, or call our 24/7 line.</p></div>`});
   drawDays();drawSlots();
 })();
 
