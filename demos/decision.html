@@ -46,8 +46,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .mode.live i{background:var(--sage);box-shadow:0 0 8px var(--sage)}
 
 .hero{padding-block:40px 26px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:end}
-h1{font-family:var(--display);font-weight:330;font-size:clamp(34px,4.6vw,60px);line-height:1.02;letter-spacing:-.018em;margin-top:10px;text-wrap:balance}
-h1 em{font-style:italic;color:var(--gold2)}
+h1,.hero .ttl{font-family:var(--display);font-weight:330;font-size:clamp(34px,4.6vw,60px);line-height:1.02;letter-spacing:-.018em;margin-top:10px;text-wrap:balance}
+h1 em,.hero .ttl em{font-style:italic;color:var(--gold2)}
 .sub{color:var(--mute);max-width:600px;margin-top:14px;font-size:16px}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .proof{display:grid;gap:12px;border-left:1px solid var(--line2);padding-left:22px}
@@ -273,17 +273,26 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
 .mine{margin-bottom:14px;border:1px solid var(--line);border-radius:14px}.mine summary{padding:13px 15px;cursor:pointer;font-size:15px;color:var(--bone2)}.mineb{display:grid;gap:12px;padding:2px 15px 15px}.mineb label{display:grid;gap:6px;font-size:14px;color:var(--bone2)}.mineb input,.mineb textarea{width:100%;font:inherit;font-size:16px;color:var(--bone);background:var(--ink2);border:1px solid var(--line2);border-radius:11px;padding:11px 13px}.mineb .row{display:flex;flex-wrap:wrap;gap:8px}
 .ask,.askf,.mine{min-width:0}.ask>*{min-width:0;max-width:100%}.askf input{min-width:0;flex:1 1 0;width:0}
 </style>
+<link rel="stylesheet" href="film.css">
+<style>.film .ch3d p{margin:0}#start{scroll-margin-top:8px}.film .scrim{opacity:var(--sc,1)}@media(min-width:821px){.film.on .ch3d{bottom:6vh}.film.on .ch3d.low{max-width:none;width:min(1160px,calc(100vw - 48px));grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;bottom:4vh}.ch3d.low::before{content:'';position:absolute;z-index:-1;inset:-46px -100vw -10vh;background:linear-gradient(0deg,rgba(11,10,9,.95) 35%,transparent)}.ch3d.low p{font-size:17px}}@media(max-width:820px){.film .oncard:not(.mid){display:none!important}}.overfilm .right{min-width:0}@media(max-width:820px){.overfilm #allDemos{display:none}}</style>
 
-<header class="wrap bar">
+<div class="overfilm"><header class="wrap bar">
   <a class="brand" href="../automations.html#demos" id="homeLink"><b>SEVORA</b><span>Decision Desk</span></a>
   <div class="right"><a class="btn" id="allDemos" href="../automations.html#demos">All demos</a><span class="mode" id="mode"><i></i><span>Demo</span></span><a class="btn primary" href="#contact">Get this for your business</a></div>
-</header>
+</header></div>
+<div class="film" data-reel="decision" data-n="101" data-fit=".52" data-clear="1"><div class="stage3d"><canvas aria-hidden="true"></canvas><div class="scrim"></div>
+    <div class="ch3d" data-a="0" data-b="0.2"><h1>Your agents do the homework. <em>You make the call.</em></h1><p>Every week, a few decisions really matter. Scroll to see how they reach your desk.</p><div class="acts3d"><a class="btn primary" href="#start">Try it</a></div></div>
+    <div class="ch3d" data-a="0.25" data-b="0.43"><h2>It starts as <em>scattered facts.</em></h2><p>Sales, costs, reviews, rent. All true, and none of them telling you what to do.</p></div>
+    <div class="ch3d" data-a="0.47" data-b="0.7"><h2>Agents <em>join the dots.</em></h2><p>One digs up the facts, one does the money, and one argues against the idea.</p></div>
+    <div class="ch3d low" data-a="0.75" data-b="1"><h2>You get <em>a clear answer.</em></h2><p>With the cost, the risk and the worst case worked out. One tap to approve.</p><div class="acts3d"><a class="btn primary" href="#start">Make a decision</a></div></div>
+    <div class="oncard" data-at=".62,0.248,0.545,0.13;1,0.216,0.56,0.155"><b>Open on Sundays?</b><span>Try it first</span></div><div class="oncard mid" data-at=".62,0.501,0.53,0.13;1,0.502,0.55,0.17"><b>Hire a second barista?</b><span>Do it</span></div><div class="oncard" data-at=".62,0.75,0.54,0.13;1,0.787,0.555,0.155"><b>Raise every price?</b><span>Wait</span></div>
+    <div class="bar3d"><i></i></div></div></div>
 
-<main class="wrap">
+<main class="wrap" id="start">
   <div class="hero">
     <div>
       <p class="eyebrow">Agent networks · for owners</p>
-      <h1>A team of agents runs your business. <em>You make the calls in one tap.</em></h1>
+      <h2 class="ttl">A team of agents runs your business. <em>You make the calls in one tap.</em></h2>
       <p class="sub">Seven AI agents study your sales, costs, reviews and market every week. They bring you decisions with the money, the risk and the worst case worked out. Approve one and they carry it out. Routine work runs on its own, at the level of freedom you choose.</p>
       <div class="ctas">
         <button class="btn primary" type="button" id="watch"><span class="play">▶</span>Watch a Monday morning · 45 sec</button>
@@ -674,5 +683,6 @@ resetAll();contact();setMode();
 })();
 </script>
 
+<script src="reel.js"></script>
 </body>
 </html>

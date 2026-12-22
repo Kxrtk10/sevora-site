@@ -42,8 +42,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .bar .right{display:flex;align-items:center;gap:10px}
 
 .hero{padding-block:42px 24px;display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:end}
-h1{font-family:var(--display);font-weight:330;font-size:clamp(36px,5vw,64px);line-height:1.01;letter-spacing:-.02em;margin-top:10px;text-wrap:balance}
-h1 em{font-style:italic;color:var(--gold2)}
+h1,.hero .ttl{font-family:var(--display);font-weight:330;font-size:clamp(36px,5vw,64px);line-height:1.01;letter-spacing:-.02em;margin-top:10px;text-wrap:balance}
+h1 em,.hero .ttl em{font-style:italic;color:var(--gold2)}
 .sub{color:var(--mute);max-width:620px;margin-top:14px;font-size:16px}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .proof{display:grid;gap:12px;border-left:1px solid var(--line2);padding-left:22px}
@@ -201,17 +201,26 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
 .own{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;background:var(--card)}.own form{display:flex;flex-wrap:wrap;gap:8px}.own input{flex:1 1 240px;min-width:0;font:inherit;font-size:16px;color:var(--bone);background:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:11px 18px;min-height:44px}.own b{font-weight:550}.own small{color:var(--mute);font-size:14px}.own [hidden]{display:none}
 .curve[hidden]{display:none}
 </style>
+<link rel="stylesheet" href="film.css">
+<style>.film .ch3d p{margin:0}#start{scroll-margin-top:8px}.overfilm .right{min-width:0}@media(max-width:820px){.overfilm #allDemos{display:none}}</style>
 
-<header class="wrap bar">
+<div class="overfilm"><header class="wrap bar">
   <a class="brand" href="../automations.html#demos" id="homeLink"><b>SEVORA</b><span>Business Autopilot</span></a>
   <div class="right"><a class="btn" id="allDemos" href="../automations.html#demos">All demos</a><a class="btn primary" href="#contact">Get this for your business</a></div>
-</header>
+</header></div>
+<div class="film" data-reel="autopilot" data-n="120" data-fit=".72"><div class="stage3d"><canvas aria-hidden="true"></canvas><div class="scrim"></div>
+    <div class="ch3d" data-a="0" data-b="0.2"><h1>Your whole business, <em>running itself.</em></h1><p>It’s 5:50 in the morning. Nobody’s in yet. Scroll to walk in.</p><div class="acts3d"><a class="btn primary" href="#start">Watch a full day</a></div></div>
+    <div class="ch3d" data-a="0.25" data-b="0.46"><h2>The day is planned <em>before you wake up.</em></h2><p>A manager agent checks bookings, stock and staff, then gives every agent its job.</p></div>
+    <div class="ch3d" data-a="0.51" data-b="0.72"><h2>Problems get caught <em>while they’re small.</em></h2><p>Low on milk, a cook off sick, a late payment. The agents fix it and pass the work along.</p></div>
+    <div class="ch3d" data-a="0.77" data-b="1"><h2>You open the doors. <em>Everything’s ready.</em></h2><p>They only stop to ask when it’s your money or your name on the line.</p><div class="acts3d"><a class="btn primary" href="#start">Watch a full day</a></div></div>
+    <span class="mk" data-at=".24,.6,.2;.44,.66,.12">Manager: today is planned</span><span class="mk" data-at=".5,.66,.42;.7,.72,.45">Stock: milk reordered</span><span class="mk" data-at=".78,.5,.5;.97,.5,.52">Staff: cover found for today</span>
+    <div class="bar3d"><i></i></div></div></div>
 
-<main class="wrap">
+<main class="wrap" id="start">
   <div class="hero">
     <div>
       <p class="eyebrow">Agent network · the whole business, end to end</p>
-      <h1>Your whole business, <em>running itself.</em></h1>
+      <h2 class="ttl">Your whole business, <em>running itself.</em></h2>
       <p class="sub">Eight AI agents run a full day like a real team. They take orders and calls, restock before you run out, cover sick staff, chase payments, close the books and win back unhappy customers, passing work to each other as they go. You approve three things from your phone.</p>
       <div class="ctas">
         <button class="btn primary" type="button" id="playHero"><span class="play">▶</span>Watch a full day · 90 sec</button>
@@ -611,5 +620,6 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.f
 })();
 </script>
 
+<script src="reel.js"></script>
 </body>
 </html>
