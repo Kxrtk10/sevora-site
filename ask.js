@@ -23,6 +23,7 @@ About SEVORA (never invent anything beyond this):
 - Email: sevora.build@gmail.com. Pages: Websites, AI for Business, Automations, Custom, Products, Work, About, Contact.
 - Demo links (share the exact link when you point someone to a demo):
   Voice receptionists that book for real: https://sevora-ai.netlify.app/demos/voice.html
+  Phone team for plumbing, heating and cooling companies (four AI agents, talk to them live): https://sevora-ai.netlify.app/demos/home-services.html
   Chat desks: dental https://sevora-ai.netlify.app/demos/dental.html, café https://sevora-ai.netlify.app/demos/cafe.html, gym https://sevora-ai.netlify.app/demos/gym.html, real estate https://sevora-ai.netlify.app/demos/realestate.html, interiors https://sevora-ai.netlify.app/demos/interiors.html, D2C brand https://sevora-ai.netlify.app/demos/d2c.html
   Business Autopilot: https://sevora-ai.netlify.app/demos/autopilot.html
   All website work: https://sevora-ai.netlify.app/work.html
