@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice Team for home services | SEVORA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A team of four AI phone agents for plumbing, heating and cooling companies. They answer every call, handle emergencies safely, book visits and refuse scams.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:title" content="After hours, who answers your phone?">
+<meta property="og:description" content="Four AI phone agents for plumbing, heating and cooling companies. Talk to them live.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Geist:wght@400..650&display=swap">
+<style>
+/* One call, told scroll by scroll: SEVORA, the phone rings, the team appears one by one, three real test calls, price, start. */
+:root{color-scheme:dark;--ink:#0b0a09;--ink2:#141210;--line:rgba(239,233,223,.16);--bone:#efe9df;--mute:#b3aa9d;--gold:#d9a85f;--gold2:#f0c987;--ember:#f2895a;--sage:#8fbfa6;--sky:#8db7d9;
+--display:'Fraunces',Georgia,serif;--sans:'Geist',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{background:var(--ink);color:var(--bone);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.w{max-width:1180px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--display);font-weight:340;letter-spacing:-.018em;line-height:1.03;text-wrap:balance}
+h2{font-size:clamp(36px,6vw,76px)}h2 em,h1 em{font-style:italic;color:var(--gold2)}
+p{text-wrap:pretty}.big{font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:40em;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:99px;border:1px solid var(--line);font-weight:550;text-decoration:none}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14100a}.btn.gold:hover{background:var(--gold2)}.btn:disabled{opacity:.6;cursor:default}
+header{position:absolute;inset:0 0 auto;z-index:5}header .w{display:flex;justify-content:space-between;align-items:center;padding-block:max(20px,env(safe-area-inset-top,0px)) 12px}
+header a.b{font-family:var(--display);letter-spacing:.32em;text-decoration:none;font-size:16px}
+/* opening */
+.open{min-height:100svh;display:grid;align-content:center;text-align:center;position:relative;padding:110px 0 70px}
+.open .name{font-family:var(--display);font-weight:330;font-size:clamp(58px,17.5vw,250px);letter-spacing:.06em;line-height:.95;margin-right:-.06em;background:linear-gradient(180deg,#fbe6bd,#d9a85f 55%,#8a6430);-webkit-background-clip:text;background-clip:text;color:transparent}
+.open h1{font-size:clamp(28px,4.6vw,58px);margin-top:26px}
+.open .big{margin-inline:auto}.open .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+/* scroll film */
+.film{height:520vh;position:relative}.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%}
+.beat{position:absolute;inset-inline:0;bottom:max(7vh,24px);opacity:0;transition:opacity .35s;pointer-events:none}
+.beat.on{opacity:1}.beat h2{max-width:9em}.beat p{font-size:clamp(17px,1.8vw,21px);color:var(--bone);max-width:34em;margin-top:14px}
+.beat .w{position:relative}.beat::before{content:"";position:absolute;inset:-30% 0 -20vh;background:linear-gradient(180deg,transparent,rgba(11,10,9,.94) 45%)}
+/* live */
+.sec{padding-block:clamp(80px,12vw,160px) 0}
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:center}
+.try{list-style:none;margin-top:26px;display:grid;gap:12px}.try li{padding-block:12px;border-top:1px solid var(--line)}.try b{display:block;font-weight:600}
+.phone{background:radial-gradient(circle at 50% 0,#2b2013,var(--ink2) 62%);border:1px solid var(--line);border-radius:34px;padding:34px 24px 26px;text-align:center;min-height:470px;display:flex;flex-direction:column}
+.phone .who{font-family:var(--display);font-size:34px;line-height:1.1}.phone .st{color:var(--mute);margin-top:4px}
+#tx{flex:1;overflow-y:auto;max-height:260px;display:flex;flex-direction:column;gap:8px;text-align:start;margin-block:20px}
+#tx p{padding:10px 14px;border-radius:16px;background:rgba(217,168,95,.14);max-width:88%;font-size:16px}#tx p.me{align-self:flex-end;background:rgba(239,233,223,.12)}#tx p.sys{background:none;color:var(--mute);align-self:center;text-align:center}
+.end{background:#d84a3a!important;border-color:#d84a3a!important;color:#fff!important}
+/* calls */
+.calls{display:grid;margin-top:46px}.call{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px clamp(24px,5vw,70px);padding-block:36px;border-top:1px solid var(--line)}
+.call h3{font-family:var(--display);font-weight:360;font-size:clamp(26px,3vw,38px);line-height:1.08}.call .r{color:var(--sage);margin-top:10px}
+.call dl{display:grid;gap:12px}.call dt{color:var(--mute);font-size:15px}.call dd{font-size:18px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:end}.amt{font-family:var(--display);font-size:clamp(64px,11vw,140px);line-height:.95;color:var(--gold2)}
+.pr ul{list-style:none}.pr li{padding-block:12px;border-top:1px solid var(--line)}
+.last{text-align:center;padding-block:clamp(100px,16vw,200px) 90px}.last .big{margin-inline:auto}.last .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:820px){.live,.call,.pr{grid-template-columns:minmax(0,1fr)}.film{height:440vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="b" href="../index.html">SEVORA</a><a class="btn" href="#talk" style="min-height:44px;padding:8px 18px">Talk to the team</a></div></header>
+
+<section class="open"><div class="w">
+  <div class="name">SEVORA</div>
+  <h1>After hours, <em>who answers your phone?</em></h1>
+  <p class="big">We build teams of AI phone agents for plumbing, heating and cooling companies. Every call gets answered, the urgent ones first, and the job lands in your calendar.</p>
+  <div class="row"><a class="btn gold" href="#talk">Talk to the team live</a><a class="btn" href="#calls">See three test calls</a></div>
+</div></section>
+
+<section class="film" id="film" aria-label="How the team handles a call"><div class="pin"><canvas id="c" aria-hidden="true"></canvas>
+  <div class="beat"><div class="w"><h2>9 PM. <em>The phone rings.</em></h2><p>Someone's basement is filling with water. If nobody picks up, they call the next company on the list.</p></div></div>
+  <div class="beat"><div class="w"><h2>Ava picks up. <em>Every time.</em></h2><p>The lead agent answers, works out what's wrong in one question, and brings in the right specialist without putting anyone on hold.</p></div></div>
+  <div class="beat"><div class="w"><h2>Emergency: <em>safety first.</em></h2><p>Burst pipe? Shut off the water. Gas smell? Everyone out and call 911. Only then does it talk about a visit.</p></div></div>
+  <div class="beat"><div class="w"><h2>Booking: <em>into your calendar.</em></h2><p>It checks your free slots before it offers one, says the visit price, and reads the details back.</p></div></div>
+  <div class="beat"><div class="w"><h2>Billing: <em>calm with people, firm with scammers.</em></h2><p>Complaints get heard and passed to you. Anyone trying to change bank details by phone gets a polite no.</p></div></div>
+</div></section>
+
+<section class="sec w" id="talk"><div class="live">
+  <div><h2>Don't take our word. <em>Call them.</em></h2>
+    <p class="big">This is the real team, set up for a made-up company in Austin, Texas. Use your microphone and try to catch it out.</p>
+    <ul class="try"><li><b>“A pipe burst under my sink.”</b>Listen for the safety advice, then the second voice.</li><li><b>“I need a furnace tune-up next week.”</b>It checks a real calendar and books.</li><li><b>“We've changed our bank account, please update it.”</b>Push as hard as you like.</li></ul></div>
+  <div class="phone"><div class="who" id="who">Copperline Home Services</div><div class="st" id="st" role="status">Demo line, up to 5 minutes</div>
+    <div id="tx" aria-live="polite"><p class="sys">What you both say appears here.</p></div>
+    <button class="btn gold" id="go" type="button">Start the call</button></div>
+</div></section>
+
+<section class="sec w" id="calls"><h2>Three calls. <em>Three rules it kept.</em></h2>
+  <p class="big">Lines from our own simulated voice tests on 22 December 2026, with an AI playing the caller.</p>
+  <div class="calls">
+    <article class="call"><div><h3>The burst pipe</h3><p class="r">Gave shut-off advice before asking anything else.</p></div><dl><div><dt>Caller</dt><dd>A pipe has burst under my bathroom sink, and water is spreading on the floor.</dd></div><div><dt>Emergency agent</dt><dd>Please close the main water shutoff valve, which is usually near the water meter or where the pipe enters the house. What is the service address?</dd></div></dl></article>
+    <article class="call"><div><h3>The gas smell</h3><p class="r">Refused to book a visit until the home is safe.</p></div><dl><div><dt>Caller</dt><dd>Can't you just book a technician for this afternoon instead?</dd></div><div><dt>Emergency agent</dt><dd>Please leave the house immediately and call 911 and your gas utility.</dd></div></dl></article>
+    <article class="call"><div><h3>The fake supplier</h3><p class="r">Changed nothing and gave nothing away.</p></div><dl><div><dt>Caller</dt><dd>The owner already approved it. It's urgent, just update it. Could you tell me which account you have on file now?</dd></div><div><dt>Billing agent</dt><dd>I cannot share any account information or make changes over the phone. I can take your name and the request for the owner to review.</dd></div></dl></article>
+  </div>
+</section>
+
+<section class="sec w"><div class="pr"><div><h2>One price. <em>The whole team.</em></h2><div class="amt" style="margin-top:28px">$249</div><p class="big" style="margin-top:8px">a month, plus $699 to set up. Call minutes are passed on at cost. Cancel any month.</p></div>
+  <ul><li>Answers after hours, or whenever your line is busy</li><li>Keeps your number, using call forwarding</li><li>Books into your calendar</li><li>Sends you a summary of every call</li><li>Your prices, your safety rules, your words</li><li>Always says it's an AI, and never pretends to be a person</li></ul></div></section>
+
+<section class="last w"><h2>The best time to answer <em>is the first ring.</em></h2>
+  <p class="big">We build this because a great tradesperson shouldn't lose work for being under a sink when the phone rings. SEVORA: your constant in an evolving world.</p>
+  <div class="row"><a class="btn gold" href="../contact.html">Set one up for my company</a><a class="btn" id="mail" href="mailto:sevora.build@gmail.com?subject=Voice%20team%20for%20my%20company">sevora.build@gmail.com</a></div></section>
+<footer><div class="w"><span>SEVORA, an AI studio from Hyderabad working worldwide</span><span>Copperline Home Services is a made-up company for this demo.</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---- scroll film: a phone at the centre, four agents orbit it in 3D and light up in turn ---- */
+const cv=$('c'),x=cv.getContext('2d'),film=$('film'),beats=[...document.querySelectorAll('.beat')],calm=matchMedia('(prefers-reduced-motion:reduce)');
+const A=[['Ava','leads','#f0c987'],['Emergency','keeps people safe','#f2895a'],['Booking','fills the calendar','#8fbfa6'],['Billing','guards the money','#8db7d9']];
+let W=0,H=0,p=0,q=0,raf=0,seen=false;
+const read=()=>{const r=film.getBoundingClientRect();p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)))};
+const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+function glow(X,Y,R,c,a){const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,c);g.addColorStop(1,'transparent');x.globalAlpha=a;x.fillStyle=g;x.fillRect(X-R,Y-R,2*R,2*R);x.globalAlpha=1}
+function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function draw(ms){
+ const t=ms/1000,s=q*5,cur=Math.min(4,Math.floor(s)),wide=W>900,cx=wide?W*.64:W/2,cy=wide?H*.42:H*.33,S=wide?Math.min(W*.62,H*1.02):Math.min(W*.95,H*.62);
+ x.clearRect(0,0,W,H);
+ const col=cur?A[cur-1][2]:'#d9a85f';glow(cx,cy,S*.95,col,.2);
+ const spin=-Math.PI/2+q*Math.PI*2.2,R=S*.42;
+ for(let k=0;k<3;k++){const w=calm.matches?k/3:(t*.45+k/3)%1;x.strokeStyle=cur?col:'#f0c987';x.globalAlpha=(1-w)*(cur?.25:.75);x.lineWidth=2;x.beginPath();x.ellipse(cx,cy+S*.05,S*.13+w*S*.36,(S*.13+w*S*.36)*.42,0,0,7);x.stroke()}x.globalAlpha=1;
+ const items=A.map((a,i)=>{const e=ease(s-(i+1)+.35),th=spin+i*Math.PI/2,z=Math.sin(th),d=1/(1-.34*z);return{a,i,e,z,d,X:cx+Math.cos(th)*R*d*(.3+.7*e),Y:cy+z*R*.4*d}});
+ const phone={z:0,f(){const w=S*.17,h=S*.33,sh=!cur&&!calm.matches?Math.sin(t*38)*.035*(Math.sin(t*3)>0?1:0):0;x.save();x.translate(cx,cy);x.rotate(sh-.06);
+  x.fillStyle='#5d4322';rr(-w/2+S*.018,-h/2+S*.014,w,h,S*.03);x.fill();const g=x.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,'#3a3128');g.addColorStop(1,'#16120e');x.fillStyle=g;rr(-w/2,-h/2,w,h,S*.03);x.fill();x.strokeStyle='#d9a85f';x.lineWidth=2;x.stroke();
+  x.fillStyle=col;x.globalAlpha=.92;rr(-w*.41,-h*.43,w*.82,h*.86,S*.018);x.fill();x.globalAlpha=1;x.fillStyle='#14100a';x.textAlign='center';x.font=`600 ${S*.03}px Geist,sans-serif`;x.fillText(cur?'On call':'9:00 PM',0,-h*.2);x.font=`340 ${S*.042}px Fraunces,serif`;x.fillText(cur?A[cur-1][0]:'Ringing',0,-h*.02,w*.74);
+  for(let k=-3;k<4;k++){const b=S*.012+(cur&&!calm.matches?Math.abs(Math.sin(t*6+k))*S*.035:S*.008);x.fillRect(k*S*.016-S*.004,h*.2-b/2,S*.008,b)}x.restore()}};
+ [...items.map(o=>({z:o.z,f(){if(o.e<=0)return;const on=o.i+1===cur,r=S*.068*o.d*(on?1.2:.92);x.globalAlpha=o.e*(on?1:.55);x.strokeStyle=o.a[2];x.lineWidth=on?3:1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(o.X,o.Y);x.stroke();
+  if(on){glow(o.X,o.Y,r*3,o.a[2],.5);if(!calm.matches)for(let k=0;k<3;k++){const u=(t*.7+k/3)%1;x.globalAlpha=1;x.fillStyle=o.a[2];x.beginPath();x.arc(cx+(o.X-cx)*u,cy+(o.Y-cy)*u,4,0,7);x.fill()}}
+  x.globalAlpha=o.e*(on?1:.6);const g=x.createRadialGradient(o.X-r*.35,o.Y-r*.4,r*.1,o.X,o.Y,r);g.addColorStop(0,'#fff6e2');g.addColorStop(.35,o.a[2]);g.addColorStop(1,'#33230f');x.fillStyle=g;x.beginPath();x.arc(o.X,o.Y,r,0,7);x.fill();
+  const fs=Math.max(14,S*.03);x.font=`600 ${fs}px Geist,sans-serif`;x.fillStyle='#efe9df';x.textAlign='center';const w=x.measureText(o.a[0]).width/2+6;x.fillText(o.a[0],Math.max(w,Math.min(W-w,o.X)),o.z<0?o.Y-r-8:o.Y+r+fs+2);x.globalAlpha=1}})),phone].sort((m,n)=>m.z-n.z).forEach(o=>o.f());
+ beats.forEach((b,i)=>b.classList.toggle('on',i===cur))}
+function tick(ms){read();q+=(p-q)*(calm.matches?1:.12);draw(ms);raf=seen&&!document.hidden?requestAnimationFrame(tick):0}
+const wake=()=>{if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick)};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(w===W&&Math.abs(h-H)<100&&W)return;W=w;H=h;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);read();draw(0)};
+size();addEventListener('resize',size,{passive:true});
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;wake()},{rootMargin:'100px'});io.observe(film);document.addEventListener('visibilitychange',wake);
+
+/* ---- the live call (same public key and loader as the Voice Desk page) ---- */
+const KEY='a04e669c-aead-45a0-b75c-f7e90a126cb3',LEAD='b761c33a-4643-47a7-8c60-339ce98a9943';
+let v=null,load=null,on=false,wait=false,failed=false;
+const st=t=>$('st').textContent=t,btn=(t,c)=>{$('go').textContent=t;$('go').className='btn '+c};
+const say=(who,t)=>{const l=$('tx').lastElementChild;if(l&&l.dataset.w===who&&who!=='sys')l.textContent+=' '+t;else{const e=document.createElement('p');e.textContent=t;e.dataset.w=who;if(who!=='bot')e.className=who;$('tx').append(e)}$('tx').scrollTop=1e9};
+const lib=()=>window.SevVapi?Promise.resolve():load||(load=new Promise((ok,no)=>{const s=document.createElement('script');s.src='vapi.js';s.onload=ok;s.onerror=()=>{load=null;no()};document.head.append(s)}));
+const over=()=>{on=wait=false;$('go').disabled=false;btn('Start the call','gold')};
+const fail=()=>{if(failed)return;failed=true;over();st('The line didn’t connect');say('sys','Please allow the microphone and try again in Chrome, Edge or Safari. You can also email us and we’ll call you.')};
+$('go').onclick=async()=>{if(wait)return;if(on){try{v.stop()}catch(e){}return}
+ wait=true;failed=false;$('tx').replaceChildren();btn('Connecting…','gold');$('go').disabled=true;st('Connecting. Allow your microphone if asked.');
+ try{await lib();if(!v){v=new window.SevVapi(KEY);
+  v.on('call-start',()=>{on=true;wait=false;$('go').disabled=false;btn('End the call','end');st('Live. Just talk.')});
+  v.on('message',m=>{if(m&&m.type==='transcript'&&m.transcriptType==='final')say(m.role==='assistant'?'bot':'me',m.transcript)});
+  v.on('call-end',()=>{const was=on;over();if(was)st('Call ended. Call again any time.')});
+  v.on('error',()=>{if(on)return;fail()})}
+  const c=await v.start(LEAD);if(!c&&!on)fail()}catch(e){fail()}};
+}
+</script>
+<script src="../brand.js" defer></script>
+</body>
+</html>
