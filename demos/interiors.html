@@ -789,7 +789,7 @@ return {define,K};
 
 </script>
 <script>
-/* Studio Desk — interior designers (demo studio: Atelier Nine) */
+/* Studio Desk — interior designers (demo studio: Atelier Kova) */
 SEV.define(K=>{
 const {$,esc,inr,inrS,wait}=K;
 const SQFT={'2 BHK':1250,'3 BHK':1850,'4 BHK':2600,'Villa':4200};
@@ -840,7 +840,7 @@ const L={
 const T=()=>K.t();
 
 let S;
-const PROJ=[{n:'Reddy residence',w:'3 BHK · Kokapet One',stage:'Carpentry',pct:62,img:'room'},{n:'Shah villa',w:'Villa · Narsingi',stage:'Design & 3D',pct:18,img:'sketch'},{n:'Iyer apartment',w:'2 BHK · Gachibowli',stage:'Styling',pct:90,img:'dining'},{n:'Mehta residence',w:'4 BHK · Financial District',stage:'Site prep',pct:30,img:'before'}];
+const PROJ=[{n:'Reddy residence',w:'3 BHK · Kokapet',stage:'Carpentry',pct:62,img:'room'},{n:'Shah villa',w:'Villa · Narsingi',stage:'Design & 3D',pct:18,img:'sketch'},{n:'Iyer apartment',w:'2 BHK · Gachibowli',stage:'Styling',pct:90,img:'dining'},{n:'Mehta residence',w:'4 BHK · Financial District',stage:'Site prep',pct:30,img:'before'}];
 const MILE=[{n:'Reddy residence',m:'After carpentry (40%)',amt:840000},{n:'Mehta residence',m:'Materials ordered (40%)',amt:1120000},{n:'Iyer apartment',m:'Handover (10%)',amt:150000}];
 const SEEDL=[{n:'Kiran & Asha',w:'4 BHK · full home · Bespoke',v:'₹58 L – 82 L',st:2},{n:'Rohit V.',w:'2 BHK · kitchen & wardrobes',v:'₹4 L – 6 L',st:1},{n:'Farah N.',w:'Villa · full home · Signature',v:'₹44 L – 57 L',st:0}];
 function freshCal(){const now=new Date();return Array.from({length:DAYS},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1+i);return {d,slots:TIMES.map((t,j)=>({t,who:((i*2+j)%4)===1?'Visit':null}))}})}
@@ -915,7 +915,7 @@ const tools={
 
 return {
  product:'Studio Desk',title:'Studio Desk — SEVORA',cta:'Get this for your studio',sideLabel:'What the studio sees',sideTag:'this week, live',
- brand:{name:'Atelier Nine',area:'Level 2, Kokapet One, Kokapet, Hyderabad',avatar:'sketchsq'},
+ brand:{name:'Atelier Kova',area:'Kokapet, Hyderabad',avatar:'sketchsq'},
  customer:{name:'Sneha',phone:'+91 98••• ••902'},
  items:[{name:'Essential',price:750,p2:950,img:'bedroom',aka:['essential','basic']},{name:'Signature',price:1050,p2:1350,img:'room',aka:['signature']},{name:'Bespoke',price:1500,p2:2100,img:'dining',aka:['bespoke','luxury','premium']}],
  editor:{label:'Finishes (name · ₹ per sq ft, from)',intro:'Put in your studio and its finish levels. The estimate, chat and studio view all become yours.',max:4,namePh:'Finish',pricePh:'₹/sq ft',toField:p=>p,fromField:v=>Math.round(v),blank:{img:'room'}},

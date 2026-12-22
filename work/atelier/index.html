@@ -4,10 +4,10 @@
 <script src="../../frame-cache.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Atelier Nine, Kokapet: interior design and build for apartments and villas in Hyderabad. Estimate your home and book a free site visit.">
+<meta name="description" content="Atelier Kova, Kokapet: interior design and build for apartments and villas in Hyderabad. Estimate your home and book a free site visit.">
 <link rel="preload" as="image" href="frames/frame-001.webp">
 <script>window.SEVORA_LIVE=true;</script>
-<title>Atelier Nine</title>
+<title>Atelier Kova</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -239,7 +239,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <span class="half t"></span><span class="half b"></span>
   <span class="bar"><i id="obar"></i></span>
   <div class="in" id="oin">
-    <span class="mark" id="omark">Atelier Nine</span>
+    <span class="mark" id="omark">Atelier Kova</span>
     <span class="tag" id="otag">Interiors designed and built in Kokapet, Hyderabad</span>
   </div>
   <div class="cue" id="ocue"><span>Scroll to enter</span><i></i></div>
@@ -247,7 +247,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </div>
 
 <nav id="nav"><div class="row">
-  <a class="logo" href="#top">Atelier <i>Nine</i></a>
+  <a class="logo" href="#top">Atelier <i>Kova</i></a>
   <div class="links"><a href="#top">House tour</a><a href="#before">Before and after</a><a href="#estimate">Estimate</a></div>
   <a class="btn btn-sage" href="#visit">Book a site visit</a>
 </div></nav>
@@ -259,7 +259,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="pins" id="pins"></div>
 
     <div class="stop" data-stop="0">
-      <span class="where">Atelier Nine · Interiors in Kokapet</span>
+      <span class="where">Atelier Kova · Interiors in Kokapet</span>
       <h1>Every home we finish starts as a drawing.</h1>
       <p>Scroll to walk through a 3BHK we handed over this spring, from the first sketch to the balcony, with what went into every room.</p>
       <span class="hint"><i></i>Scroll to start the tour</span>
@@ -385,7 +385,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div>
       <h2 class="split">Book a site visit.</h2>
       <p class="fade" style="--d:.2s">We'll come to your flat or villa, measure up and talk through what you have in mind. The visit is free in Kokapet, Narsingi, Gachibowli and the Financial District.</p>
-      <div class="addr fade" style="--d:.3s"><b>Atelier Nine studio</b><span>Level 2, Kokapet One, Kokapet, Hyderabad 500075</span><span>Mon–Sat, 10 am – 7 pm · <a href="tel:+914048009999">+91 40 4800 9999</a></span></div>
+      <div class="addr fade" style="--d:.3s"><b>Atelier Kova studio</b><span>Kokapet, Hyderabad · a concept studio</span><span>Mon–Sat, 10 am – 7 pm · <a href="../../contact.html" style="white-space:nowrap">Enquiries via SEVORA</a></span></div>
     </div>
     <div id="formbox" class="fade" style="--d:.25s">
       <form name="visit" method="POST" data-netlify="true" netlify-honeypot="bot" id="vform">
@@ -403,7 +403,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </div>
 </section>
 
-<footer><span class="big split" aria-hidden="true">Atelier <i>Nine</i></span><div class="wrap"><span>© 2026 Atelier Nine Interiors · Kokapet, Hyderabad</span><span>Concept studio · site by SEVORA</span></div></footer>
+<footer><span class="big split" aria-hidden="true">Atelier <i>Kova</i></span><div class="wrap"><span>© 2026 Atelier Kova Interiors · Kokapet, Hyderabad</span><span>Concept studio · site by SEVORA</span></div></footer>
 
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -530,8 +530,8 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,sele
 const opener=document.getElementById('opener'),obar=document.getElementById('obar'),opct=document.getElementById('opct');
 const omark=document.getElementById('omark'),otag=document.getElementById('otag'),oin=document.getElementById('oin'),ocue=document.getElementById('ocue');
 const halves=opener.querySelectorAll('.half');
-// split the wordmark into letters; "Nine" in italic gold
-omark.innerHTML=[...'Atelier Nine'].map((c,i)=>c===' '?'<span class="sp"></span>':`<span class="ch${i>7?' it':''}">${c}</span>`).join('');
+// split the wordmark into letters; "Kova" in italic gold
+omark.innerHTML=[...'Atelier Kova'].map((c,i)=>c===' '?'<span class="sp"></span>':`<span class="ch${i>7?' it':''}">${c}</span>`).join('');
 const letters=[...omark.querySelectorAll('.ch')];
 function firstLegLoaded(){if(!LEGS.length)return 1;const [a,b]=LEGS[0],st=(LITE&&!EMB)?2:1;let c=0,t=0;for(let i=a;i<=b;i+=st){t++;if(frames[i])c++}return c/t}
 function openerProgress(){const k=firstLegLoaded();obar.parentElement.style.setProperty('--p',k.toFixed(3));opct.textContent=k<1?`Preparing the tour · ${Math.round(k*100)}%`:'Tour ready'}
