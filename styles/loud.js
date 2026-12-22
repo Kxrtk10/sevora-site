@@ -147,7 +147,7 @@ export function scene(el, { THREE, small }) {
   function resize(w, h) { W = w; H = h; const a = W / H; r.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 1.75)); r.setSize(W, H, false); cam.aspect = a; base = Math.max(12, 3.55 / (Math.tan(16 * Math.PI / 180) * a)); cam.updateProjectionMatrix(); }
   const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
   const row = (rows, p) => { let i = 0; while (i < rows.length - 2 && p > rows[i + 1][0]) i++; const a = rows[i], b = rows[i + 1], k = ease(span(p, a[0], b[0])); return a.slice(1).map((v, n) => typeof v === 'string' ? mix(v, b[n + 1], k) : lerp(v, b[n + 1], k)); };
-  const PI = Math.PI, SKY = [[0, C.sun], [.11, C.sun], [.16, C.sky], [.3, C.sky], [.35, C.leaf], [.52, C.leaf], [.57, C.night], [.71, C.night], [.755, C.day], [.89, C.day], [.93, C.pink], [1, C.pink]];
+  const PI = Math.PI, SKY = [[0, C.sun], [.11, C.sun], [.135, '#fff3cf'], [.16, C.sky], [.3, C.sky], [.35, C.leaf], [.52, C.leaf], [.57, C.night], [.71, C.night], [.755, C.day], [.89, C.day], [.93, C.pink], [1, C.pink]];
   //            at   turn        x                   z     doors
   const MOVE = [[0, -.42, 0, 0, 0], [.1, -.32, 0, 0, 0], [.17, .62, small ? -.3 : -1.6, 0, 0], [.29, .5, small ? -.3 : -1, 0, 0], [.335, PI / 2, 0, -1, 0], [.37, PI / 2, 0, -3.2, 1], [.505, PI / 2, 0, -3.2, 1], [.53, PI / 2, 0, -1, 0], [.585, PI * 2 - .5, small ? 0 : -1.4, 0, 0], [.7, PI * 2 - .22, small ? 0 : -1.4, 0, 0], [.75, PI * 2, 0, 0, 0], [.89, PI * 2, 0, 0, 0], [.925, PI * 1.5 + .2, 0, -5, 0], [1, PI * 1.5, 0, 8, 0]];
   //           at   height look  distance side
