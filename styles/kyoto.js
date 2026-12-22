@@ -17,7 +17,7 @@ export function scene(el, { THREE, small }) {
   const say = captions(el, [
     { a: -1, b: .04, c: 'mid kopen', h: `<div class="plate"><b lang="ja">常</b><h1>SEVORA</h1><p>${WHAT}</p></div>` },
     { a: .10, b: .165, c: 'top', h: `<h2>${SAY[3]}</h2><p>SEVORA is a small studio that helps any business work better with technology.</p>` },
-    ...SHOW.slice(0, 3).map((w, i) => ({ a: .262 + i * .072, b: .262 + (i + 1) * .072 - .008, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">Step inside</a>` })),
+    ...SHOW.slice(0, 3).map((w, i) => ({ a: .262 + i * .072, b: .262 + (i + 1) * .072 - .008, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">${w.go || 'Step inside'}</a>` })),
     { a: .525, b: .575, c: 'top', h: '<h2>Things break</h2><p>A missed call. A slow website. A day lost to paperwork.</p>' },
     { a: .60, b: .685, c: 'top', h: `<h2>We mend them in gold</h2><p>In Japan it’s called kintsugi: the repair becomes the most beautiful part. ${STEPS[1]} ${STEPS[2]}</p>` },
     { a: .735, b: .785, c: 'mid', h: `<h2>${WHY}</h2>` },
@@ -26,7 +26,7 @@ export function scene(el, { THREE, small }) {
   ]);
   const sayC = captions(el, [ // the city has its own clock, 0 to 1
     { a: .05, b: .18, c: 'card', h: '<h2>Then the world lit up</h2><p>New screens, new habits, new ways to buy. We help you be part of it.</p>' },
-    ...SHOW.slice(3).map((w, i) => ({ a: .215 + i * .115, b: .215 + (i + 1) * .115 - .02, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">Step inside</a>` })),
+    ...SHOW.slice(3).map((w, i) => ({ a: .215 + i * .115, b: .215 + (i + 1) * .115 - .02, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">${w.go || 'Step inside'}</a>` })),
     { a: .70, b: .87, c: 'card', h: '<h2>Be the one they stop for</h2><p>Thousands of people pass by every day. We give them a reason to walk in.</p>' }
   ]);
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); r.outputColorSpace = THREE.LinearSRGBColorSpace;

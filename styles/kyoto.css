@@ -27,3 +27,8 @@
 .kopen .plate b{font-size:clamp(44px,9svh,86px)}
 .kopen .plate p{margin:.7em auto 0;font-size:clamp(16px,1.5vw,21px)}
 @media(max-width:760px){.kopen .plate{padding:.9em .7em 1em}.kopen .plate h1{font-size:15.2vw}}
+
+/* try: six shopfronts on a night street, each with its cloth above the door */
+.tail[data-w=kyoto] .try{background:#1b0c40;color:#fff}.tail[data-w=kyoto] .tl{gap:34px 26px}.tail[data-w=kyoto] .ti{--c:#ff2e88;background:#120726;padding:0 20px 22px;box-shadow:0 0 0 2px var(--c),0 0 26px -4px var(--c);transition:box-shadow .35s}.tail[data-w=kyoto] .ti:hover{box-shadow:0 0 0 3px var(--c),0 0 54px 0 var(--c)}.tail[data-w=kyoto] .ti:nth-child(2){--c:#ffcf33}.tail[data-w=kyoto] .ti:nth-child(3){--c:#17dcff}.tail[data-w=kyoto] .ti:nth-child(4){--c:#5dffa8}.tail[data-w=kyoto] .ti:nth-child(5){--c:#a58bff}.tail[data-w=kyoto] .ti:nth-child(6){--c:#ff5a3c}.tail[data-w=kyoto] .ti::before{content:'';width:calc(100% + 40px);margin:0 -20px;height:34px;background:linear-gradient(90deg,transparent calc(100% - 4px),#120726 0) 0 0/20% 100%,linear-gradient(#d9391c,#b52a12)}.tail[data-w=kyoto] .ti img{width:calc(100% + 40px);max-width:none;margin:-10px -20px 8px}.tail[data-w=kyoto] .ti i{background:#d9391c;color:#fff}
+@media(min-width:761px){.tail[data-w=kyoto] .ti.lead{padding:0 24px 0 0}.tail[data-w=kyoto] .ti.lead img{width:100%;margin:0;border-bottom:0}.tail[data-w=kyoto] .ti.lead i{margin-bottom:26px}.tail[data-w=kyoto] .ti.lead b{padding-top:26px}}
+@media(min-width:761px){.tail[data-w=kyoto] .ti.lead::before{grid-column:1/-1;width:calc(100% + 24px);margin:0 -24px 0 0}.tail[data-w=kyoto] .ti.lead img{grid-row:2/5;margin-top:-14px}}

@@ -13,10 +13,10 @@ const AT = [.095, .165, .235, .345, .41, .475], HOLD = .062;
 export function scene(el, { THREE, small }) {
   el.innerHTML = `<canvas class="tcv" aria-hidden="true"></canvas>
     <div class="tx" data-a="-1" data-b=".062"><h1 class="t-name">SEVORA</h1><p class="t-sub">${WHAT}</p><p>The world keeps moving. We help you keep up.</p></div>
-    ${SHOW.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p} ${w.y}</p><a href="${w.href}">Step inside</a></div></div>`).join('')}
+    ${SHOW.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p} ${w.y}</p><a href="${w.href}">${w.go || 'Step inside'}</a></div></div>`).join('')}
     ${[[.068, .088, SAY[3]], [.32, .336, SAY[0]], [.539, .562, SAY[1]], [.678, .705, WHY], [.806, .836, SAY[4]]].map(q => `<div class="tx quote" data-a="${q[0]}" data-b="${q[1]}"><h2>${q[2]}</h2></div>`).join('')}
     <div class="tx motto" data-a=".968" data-b="2"><h2>${MOTTO}</h2></div>
-    <div class="tx" data-a=".572" data-b=".672"><h2 style="max-width:16em">This is what a phone call looks like</h2><p>Our AI helpers pick up, listen and book for you, day or night. Try any of our eleven demos.</p><div class="agents"><a href="${BASE}demos/voice.html">Talk to one</a><a href="${BASE}demos/autopilot.html">Watch eight run a café</a><a href="${BASE}demos/pitch.html">Practise a pitch</a><a href="${BASE}automations.html#demos">See all eleven</a></div></div>
+    <div class="tx" data-a=".572" data-b=".672"><h2 style="max-width:16em">This is what a phone call looks like</h2><p>Our AI helpers pick up, listen and book for you, day or night. Try any of our twelve demos.</p><div class="agents"><a href="${BASE}demos/voice.html">Talk to one</a><a href="${BASE}demos/autopilot.html">Watch eight run a café</a><a href="${BASE}demos/pitch.html">Practise a pitch</a><a href="${BASE}automations.html#demos">See all twelve</a></div></div>
     <div class="tx slab" data-a=".712" data-b=".80"><h2>We build, then we stay</h2><p>You tell us the problem. We build the smallest thing that fixes it. We watch how it does, and make it better.</p></div>
     <div class="tx" data-a=".842" data-b=".898"><h2>From Hyderabad to anywhere</h2><p>Wherever your business is, we can work with you. One small studio, built to travel.</p></div>
     <p class="t-hint">Scroll to fly</p>`;

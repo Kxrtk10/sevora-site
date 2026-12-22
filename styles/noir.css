@@ -25,3 +25,13 @@
 @media(max-width:760px){.scene>.ct.nwhat{padding:0 44px}}
 .ct.nwhat p{background:#0a0a0a;padding:.5em .9em;width:fit-content;max-width:none}
 @media(max-width:760px){.ct.nwhat p{max-width:15em}}
+
+/* try: half the squares lit, half dark; touch one and it switches */
+.tail[data-w=noir] .try{background:#fff;padding-left:0;padding-right:0;padding-bottom:0}.tail[data-w=noir] .try h2{padding:0 max(22px,5vw)}.tail[data-w=noir] .tl{gap:0;border-top:1px solid #0a0a0a}.tail[data-w=noir] .ti{padding:0 max(22px,2.4vw) 34px;background:#fff;color:#0a0a0a;transition:background .35s,color .35s}.tail[data-w=noir] .ti img{width:calc(100% + 2*max(22px,2.4vw));max-width:none;margin:0 calc(-1*max(22px,2.4vw)) 14px;filter:grayscale(1) contrast(1.12)}.tail[data-w=noir] .ti i{background:#0a0a0a;color:#fff;transition:background .35s,color .35s,transform .25s}.tail[data-w=noir] .ti:nth-child(odd){background:#0a0a0a;color:#fff}.tail[data-w=noir] .ti:nth-child(odd) i{background:#fff;color:#0a0a0a}
+@media(hover:hover){.tail[data-w=noir] .ti:hover{background:#0a0a0a;color:#fff}.tail[data-w=noir] .ti:hover i{background:#fff;color:#0a0a0a}.tail[data-w=noir] .ti:nth-child(odd):hover{background:#fff;color:#0a0a0a}.tail[data-w=noir] .ti:nth-child(odd):hover i{background:#0a0a0a;color:#fff}}
+@media(min-width:761px){.tail[data-w=noir] .ti.lead{padding:0 24px 0 0}.tail[data-w=noir] .ti.lead img{width:100%;margin:0;border-bottom:0}.tail[data-w=noir] .ti.lead i{margin-bottom:26px}.tail[data-w=noir] .ti.lead b{padding-top:26px}}
+.tail[data-w=noir] .ti:nth-child(3),.tail[data-w=noir] .ti:nth-child(6){background:#0a0a0a;color:#fff}
+/* the last square is dark too, so its button is light */
+.tail[data-w=noir] .ti:nth-child(6) i{background:#fff;color:#0a0a0a}
+@media(hover:hover){.tail[data-w=noir] .ti:nth-child(6):hover{background:#fff;color:#0a0a0a}.tail[data-w=noir] .ti:nth-child(6):hover i{background:#0a0a0a;color:#fff}}
+@media(max-width:760px){.scene>.ct.nwhat{left:18px;right:88px;width:auto;transform:none;text-align:left}.scene>.ct.nwhat p{margin:0}}

@@ -32,3 +32,8 @@
 @media(max-width:760px){[data-w=tide]>.tx.motto{top:auto!important;bottom:max(26px,3svh)!important;padding:0 64px}[data-w=tide]>.tx.motto h2{font-size:30px!important;max-width:9em}}
 [data-w=tide] .t-name{font:600 clamp(104px,min(24vw,40svh),420px)/.84 var(--head);letter-spacing:-.01em;margin:0}[data-w=tide]>.tx .t-sub{font-size:clamp(20px,2.2vw,32px);font-weight:500}
 @media(max-width:760px){[data-w=tide] .t-name{font-size:33vw}}
+
+/* try: six hexagon islands in deep water */
+.tail[data-w=tide] .try{background:#061a33;color:#eaf7ff}.tail[data-w=tide] .tl{gap:44px 30px}.tail[data-w=tide] .ti{align-items:center;text-align:center}.tail[data-w=tide] .ti img{width:min(78%,270px);aspect-ratio:.88;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:scale .6s cubic-bezier(.2,.7,.2,1)}.tail[data-w=tide] .ti:hover img{scale:1.05}.tail[data-w=tide] .ti i{background:#ffd28a;color:#0c2b45;margin-top:4px}.tail[data-w=tide] .ti.lead{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,5vw,80px);text-align:left;align-items:start;justify-items:start}.tail[data-w=tide] .ti.lead img{grid-row:1/4;width:clamp(260px,30vw,430px);height:auto;max-height:none;aspect-ratio:.88}.tail[data-w=tide] .ti.lead b{align-self:end}.tail[data-w=tide] .ti.lead i{margin-top:10px}
+@media(max-width:760px){.tail[data-w=tide] .ti:nth-child(n){grid-column:1/-1}.tail[data-w=tide] .ti.lead{display:flex;text-align:center}.tail[data-w=tide] .ti.lead img{width:78vw}}
+@media(max-width:760px){.tail[data-w=tide] .ti.lead{align-items:center}.tail[data-w=tide] .ti.lead b,.tail[data-w=tide] .ti.lead i{align-self:center}}

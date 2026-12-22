@@ -65,3 +65,6 @@
 .calm .bar[data-w=press]{--chip:#fff3ea;--chipline:1px solid #1c1719;--ctabg:#1c1719;--ctaink:#f6dccb;--bar:#1c1719}
 .clip.lead{background:#1c1719;color:#f6dccb;font-size:calc(var(--cl)*.07)}
 @media(min-width:761px){.reel h2{left:auto!important;right:max(24px,6vw);text-align:right}}
+
+/* try: the situations-wanted page, ruled into columns */
+.tail[data-w=press] .try{background:var(--paper);color:#1c1719}.tail[data-w=press] .try h2{max-width:none;text-align:center;border-block:3px double #1c1719;padding:.18em 0 .22em}.tail[data-w=press] .tl{gap:0 34px}.tail[data-w=press] .ti{padding:18px 0 24px;border-bottom:1px solid #1c1719;position:relative}.tail[data-w=press] .ti:not(.lead) img{display:none}.tail[data-w=press] .ti.lead img{filter:grayscale(1) contrast(1.15) sepia(.18);mix-blend-mode:multiply}.tail[data-w=press] .ti i{background:var(--blue);color:#fff}

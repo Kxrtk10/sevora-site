@@ -117,3 +117,17 @@ body:has(#panel:not([hidden])) a.ask{display:none}
 .inside em{font-style:normal;font-size:clamp(17px,1.4vw,21px);max-width:24em}.inside u{text-decoration:none;font-weight:600;background:#e2ae5c;color:#17110a;padding:13px 22px;border-radius:var(--round,22px)}
 @media(max-width:760px){.inside{grid-template-columns:1fr}.inside img{height:auto;aspect-ratio:16/10}.inside span{padding:22px 22px 44px}}
 .tail[data-w=loud] .inside b{font-weight:400}
+
+/* six things to try: the bones. Each style's own file gives them their look */
+.try{padding:clamp(70px,12svh,130px) max(22px,5vw);background:var(--bg);color:var(--ink);font-family:var(--body)}
+.try h2{font:var(--hw,600) clamp(40px,6vw,96px)/1 var(--head,var(--body));letter-spacing:-.02em;text-wrap:balance;max-width:12em}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:clamp(28px,5svh,54px)}
+.ti{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-decoration:none;min-width:0;color:inherit}.ti:nth-child(n+5){grid-column:span 3}
+.ti img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}.ti b{font:var(--hw,600) clamp(25px,2.3vw,36px)/1.08 var(--head,var(--body));letter-spacing:-.01em}.ti span{text-wrap:pretty;font-size:17px;line-height:1.42;max-width:27em}
+.ti i{font-style:normal;font-weight:600;min-height:46px;display:inline-flex;align-items:center;padding:0 20px;margin-top:auto;border-radius:var(--round,23px);background:var(--ink);color:var(--bg);transition:transform .25s}.ti:hover i{transform:translateX(5px)}.ti:active i{transform:scale(.96)}
+/* the lead: picture on one side, words on the other */
+.ti.lead{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;gap:14px clamp(22px,3.4vw,52px)}.ti.lead img{grid-row:1/4;height:100%;max-height:52svh}.ti.lead b{align-self:end;font-size:clamp(36px,4.6vw,74px)}.ti.lead span{font-size:clamp(17px,1.5vw,22px)}.ti.lead i{margin:0;align-self:start;justify-self:start}
+@media(max-width:760px){.tl{gap:26px}.ti:nth-child(n){grid-column:1/-1}.ti.lead{display:flex}.ti.lead img{height:auto;max-height:none}.ti.lead b{align-self:auto}.ti.lead i{align-self:flex-start}}
+#trybtn{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);height:52px;min-width:52px;padding:0 18px;display:grid;grid-auto-flow:column;gap:.28em;place-content:center;border-radius:var(--round,26px);background:var(--ctabg,#16211d);color:var(--ctaink,#fff);font:600 16px/1.05 var(--body,system-ui);text-decoration:none;box-shadow:0 0 0 1px var(--ctaink,#fff);transition:opacity .3s,transform .3s,visibility .3s}#trybtn.gone{opacity:0;visibility:hidden;transform:translateY(12px)}
+@media(max-width:760px){#trybtn{width:52px;padding:0;text-align:center;grid-auto-flow:row;gap:0;font-size:15px}#trybtn span{display:none}}
+body:has(#panel:not([hidden])) #trybtn{display:none}

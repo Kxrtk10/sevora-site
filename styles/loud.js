@@ -145,7 +145,7 @@ export function scene(el, { THREE, small }) {
     const out = ease(span(p, .35, .4)) * (1 - ease(span(p, .5, .528))); dragV *= .93; if (held === null) drag += dragV;
     const spin = span(p, .385, .505) * 5 + drag, R = small ? 2.9 : 3.9; ring.visible = out > .002; let best = 0, bz = -9;
     if (ring.visible) cards.forEach((m, i) => { const a = (i - spin) / 6 * PI * 2, k = ease(clamp(out * 1.6 - i * .1)), X = Math.sin(a) * R, Z = Math.cos(a) * R; if (Z > bz) { bz = Z; best = i; } m.position.set(X * k, lerp(.9, (small ? 2.5 : 2.75) + Math.sin(t * 1.4 + i) * .05, k), lerp(-2, Z * .9 + .6, k)); m.rotation.y = a * k + (1 - k) * 6; m.scale.setScalar(Math.max(.001, k * (small ? .86 : 1))); });
-    if (out > .6 && best !== front) { front = best; const w = SHOW[best]; pickT.textContent = `${w.n}. ${w.p}`; openit.href = w.href; openit.setAttribute('aria-label', 'Open ' + w.n); }
+    if (out > .6 && best !== front) { front = best; const w = SHOW[best]; pickT.textContent = `${w.n}. ${w.p}`; openit.href = w.href; openit.textContent = w.go || 'Open it'; openit.setAttribute('aria-label', 'Open ' + w.n); }
     cv.classList.toggle('hot', out > .8);
 
     CHAPS.forEach((c, i) => { const inn = i ? ease(span(p, c.a - .025, c.a + .012)) : (opt.enter === undefined ? 1 : ease(span(enter, .5, 1))), ou = ease(span(p, c.b - .012, c.b + .022)), on = inn > 0 && ou < 1 && !(opt.mute && i >= opt.mute);

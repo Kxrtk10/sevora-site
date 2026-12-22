@@ -22,7 +22,7 @@ export function scene(el, { THREE, small }) {
     { a: .452, b: .50, c: 'top', h: `<h2>You bring the problem</h2><p>In your own words, no technical language. ${STEPS[1]}</p>` },
     { a: .53, b: .572, c: 'top', h: `<h2>${SAY[4]}</h2><p>${WHY}</p>` },
     { a: .595, b: .618, c: 'top', h: '<h2>Every business has its own tune</h2><p>Here are six of ours. Tap a key, it plays.</p>' },
-    ...SHOW.map((w, i) => ({ a: S0 + i * SH, b: S0 + (i + 1) * SH - .006, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">Step inside</a>` })),
+    ...SHOW.map((w, i) => ({ a: S0 + i * SH, b: S0 + (i + 1) * SH - .006, c: 'card', h: `<h2>${w.n}</h2><p>${w.y}</p><a class="go" href="${w.href}">${w.go || 'Step inside'}</a>` })),
     { a: .812, b: .872, c: 'mid nplate', h: `<h2>Someone always<br>answers</h2><p>AI helpers for the calls, chats and bookings you can’t get to.</p><div class="list">${HELPERS.slice(0, 4).map(h => `<a href="${h[0]}">${h[1]}</a>`).join('')}</div>` },
     { a: .935, b: 2, c: 'mid nmot', h: `<h2 style="max-width:8em;font-size:clamp(30px,min(5vw,8.6svh),82px)">${MOTTO}</h2>` }
   ]);

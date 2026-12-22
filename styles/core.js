@@ -19,13 +19,24 @@ export const WORK = [
 
 /* our AI teams. Each picture is a small 3D world from agents.html */
 export const TEAMS = [
-  { s: 'phone',  n: 'The phone team',     h: 'demos/home-services.html', kind: 'Voice agents',   p: 'Four AI voices who answer every call and pass it to the right one.', y: 'Emergencies kept safe, jobs booked, scammers refused. Even at 2 AM.' },
+  { s: 'phone',  n: 'The voice team',     h: 'demos/home-services.html', kind: 'Voice agents',   p: 'Four AI voices who answer every call and pass it to the right one.', y: 'Emergencies kept safe, jobs booked, scammers refused. Even at 2 AM.' },
   { s: 'house',  n: 'Business Autopilot', h: 'demos/autopilot.html',     kind: 'Agent team',     p: 'Eight AI workers who run a whole business day together.', y: 'Orders, stock, staff and bills handled. The owner taps three times.' },
   { s: 'growth', n: 'Growth Desk',        h: 'demos/growth.html',        kind: 'Agent team',     p: 'Five AI agents who find the people who need you and write to them.', y: 'One writes, one tears it apart. Nothing is sent until you say yes.' },
   { s: 'scales', n: 'Decision Desk',      h: 'demos/decision.html',      kind: 'Agent team',     p: 'AI agents who weigh your next big decision before you make it.', y: 'The likely gain, the worst case, and one clear card to say yes or no to.' },
   { s: 'pitch',  n: 'Pitch Practice',     h: 'demos/pitch.html',         kind: 'Our product',    p: 'An AI buyer who listens, doubts you and pushes back.', y: 'Practise out loud, then see the exact moment you won or lost them.' }
-].map(t => ({ ...t, href: BASE + t.h, img: `media/teams/${t.s}.webp`, vid: `media/teams/${t.s}.mp4` }));
+].map(t => ({ ...t, go: 'Try it', href: BASE + t.h, img: `media/teams/${t.s}.webp`, vid: `media/teams/${t.s}.mp4` }));
 export const INSIDE = window.SEV_INSIDE || 'agents.html';
+/* the six things to try first, in this order, in every style */
+export const TRY = [
+  ['demos/home-services.html', 'phone', 'The voice team', 'Four AI voices answer every call and pass it to the right one.'],
+  ['demos/autopilot.html', 'house', 'Business Autopilot', 'Eight AI workers run your day. You tap yes or no.'],
+  ['demos/decision.html', 'scales', 'Decision Desk', 'See the likely gain and the worst case before you choose.'],
+  ['demos/growth.html', 'growth', 'Growth Desk', 'Finds who needs you and writes a message worth answering.'],
+  ['demos/pitch.html', 'pitch', 'Pitch Practice', 'Practise on an AI buyer, so you don’t lose the real one.'],
+  ['demos/voice.html', 'voice', 'Voice receptionist', 'Picks up at 2 AM and books the visit while you sleep.']
+];
+const TRYH = { quiet: 'Six things you can try now.', press: 'Six workers seek employment', loud: 'Go on, press one!', noir: 'Six lights are already on', kyoto: 'Six doors, all open', tide: 'Six places to land' };
+const tries = k => `<section class="try" id="try" aria-label="AI you can try now"><h2>${TRYH[k] || TRYH.quiet}</h2><div class="tl">${TRY.map(([h, i, n, b], q) => `<a class="ti${q ? '' : ' lead'}" href="${BASE + h}"${BASE ? ' target="_blank" rel="noopener"' : ''}><img src="media/teams/${i}.webp" alt="" width="960" height="600" loading="lazy"><b>${n}</b><span>${b}</span><i>Try it</i></a>`).join('')}</div></section>`;
 const by = (l, k) => l.find(x => x.s === k);
 /* what every style puts on show: four AI teams and two websites, so nobody thinks we only make websites */
 export const SHOW = [by(TEAMS, 'phone'), by(WORK, 'tessera'), by(TEAMS, 'house'), by(TEAMS, 'growth'), by(WORK, 'kaapi'), by(TEAMS, 'pitch')];
@@ -36,7 +47,7 @@ export const WHAT = 'AI teams, voice agents and websites for any business.';
 export const WHY = 'Too many good businesses are told to be afraid of AI. We started SEVORA to turn that fear into help.';
 export const SAY = ['Every big name was once a small name that kept going.', 'Technology should serve people. Never the other way round.', 'Good work should never go unseen.', 'The world won’t slow down. You don’t have to run alone.', 'Small is how every great thing starts.'];
 export const HELPERS = [
-  ['demos/home-services.html', 'The phone team', 'Four voices. One answers, three specialise.', 'Talk to them'],
+  ['demos/home-services.html', 'The voice team', 'Four voices. One answers, three specialise.', 'Talk to them'],
   ['demos/voice.html', 'Night receptionist', 'Answers calls at 2 AM and books the visit.', 'Hear a call'],
   ['demos/cafe.html', 'Café concierge', 'Takes orders and table bookings by chat.', 'Order something'],
   ['demos/dental.html', 'Clinic front desk', 'Fills the diary and reminds people to come.', 'Book a visit'],
@@ -124,7 +135,6 @@ async function ready(key) {
 /* what everyone gets when motion is off or 3D is missing: the same facts, standing still */
 function plain(key) {
   return `<section class="plain"><h1 class="pl-name">SEVORA</h1><p class="pl-why">${WHAT} ${MOTTO}. ${WHY}</p>
-    <h2>AI teams you can try</h2><div class="pl-grid">${TEAMS.map(w => `<a href="${w.href}"><img src="${w.img}" alt=""><b>${w.n}</b><span>${w.p}</span></a>`).join('')}</div>
     <h2>Websites to walk through</h2><div class="pl-grid">${WORK.map(w => `<a href="${w.href}"><img src="${w.img}" alt=""><b>${w.n}</b><span>${w.p}</span></a>`).join('')}</div>
     <h2>AI helpers you can try</h2><ul>${HELPERS.map(h => `<li><a href="${h[0]}">${h[1]}</a>. ${h[2]}</li>`).join('')}</ul>
     <h2>Our own products</h2><ul>${PRODUCTS.map(h => `<li><b>${h[0]}</b>. ${h[1]}</li>`).join('')}</ul>
@@ -142,9 +152,9 @@ function paint(key, kit) {
   $('panel').hidden = true; $('pick').setAttribute('aria-expanded', 'false'); html.style.overflow = '';
   scrollTo(0, 0);
   const ctx = { THREE: kit.THREE, small: innerWidth < 760, key }, m = kit.m;
-  const tail = document.createElement('div'); tail.className = 'tail'; tail.dataset.w = m.tailOf || key; tail.innerHTML = `<a class="inside" href="${INSIDE}"${BASE ? ' target="_blank" rel="noopener"' : ''}><img src="media/teams/house.webp" alt="" width="960" height="600" loading="lazy"><span><b>Go inside our AI teams</b><em>Five small 3D worlds that show how they work, one real job at a time.</em><u>Step in</u></span></a>` + (m.tail || (() => ''))(ctx);
+  const tail = document.createElement('div'); tail.className = 'tail'; tail.dataset.w = m.tailOf || key; tail.innerHTML = tries(m.tailOf || key) + `<a class="inside" href="${INSIDE}"${BASE ? ' target="_blank" rel="noopener"' : ''}><img src="media/teams/house.webp" alt="" width="960" height="600" loading="lazy"><span><b>Go inside our AI teams</b><em>Five small 3D worlds that show how they work, one real job at a time.</em><u>Step in</u></span></a>` + (m.tail || (() => ''))(ctx);
   let sec = null, scene = null, s = 0, tone = '';
-  if (kit.calm) { root.innerHTML = plain(key); if (!tail.querySelector('form')) tail.innerHTML = `<section class="plain" id="talk"><h2>Tell us what you need</h2>${enquiry(key)}</section>`; }
+  if (kit.calm) { root.innerHTML = plain(key); if (!tail.querySelector('form')) tail.innerHTML += `<section class="plain" id="talk"><h2>Tell us what you need</h2>${enquiry(key)}</section>`; }
   else {
     root.innerHTML = `<h1 class="sr">SEVORA, a product studio in Hyderabad</h1><section class="film" style="height:${ctx.small ? m.len[1] : m.len[0]}vh"><div class="stage"><div class="scene" data-w="${key}"></div></div></section>`;
     sec = root.querySelector('.film'); scene = m.scene(root.querySelector('.scene'), ctx);
@@ -220,6 +230,11 @@ export function films(root) {
   root.querySelectorAll('video[data-src]').forEach(v => { if (!reduce.matches) io.observe(v); });
   return () => io.disconnect();
 }
+
+/* a small button that is always there, so the demos are one tap away at any point of the film */
+const tb = document.createElement('a'); tb.id = 'trybtn'; tb.href = '#try'; tb.innerHTML = 'Try <span>our </span>AI'; tb.setAttribute('aria-label', 'Try our AI: six demos'); document.body.append(tb);
+tb.onclick = e => { e.preventDefault(); const f = document.getElementById('try'); if (f) glide(f.getBoundingClientRect().top + scrollY - 30); };
+addEventListener('scroll', () => { const f = document.getElementById('try'); tb.classList.toggle('gone', !!f && f.getBoundingClientRect().top < innerHeight * .7); }, { passive: true });
 
 /* ---------- top bar ---------- */
 $('prev').onclick = () => step(-1);
