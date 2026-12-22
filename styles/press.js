@@ -38,7 +38,7 @@ export function mount(root, { calm }) {
         <h1>Small studio teaches websites to move</h1>
         <p class="deck">Towers rise, coffee pours and a gym builds itself, all as you scroll.</p>
         ${film(w.tessera)}<p class="capn">Tessera Heights, a concept site by the studio, photographed mid-scroll.</p>
-        <div class="cols"><p>Most business websites sit still and hope. SEVORA builds the other kind: sites you walk through, with booking and enquiries built in.</p><p>The studio also trains AI agents that answer phones, take orders and follow up, so the owner can go home. Six sites and nine agents are open to try, inside.</p></div><i class="shade"></i></div>
+        <div class="cols"><p>Most business websites sit still and hope. SEVORA builds the other kind: sites you walk through, with booking and enquiries built in.</p><p>The studio also trains AI agents that answer phones, take orders and follow up, so the owner can go home. Six sites and eleven AI demos are open to try, inside.</p></div><i class="shade"></i></div>
       <div class="pg back p2"><h2>Places to Visit</h2><div class="arts">${WORK.map(x => `<a href="${x.href}">${film(x)}<h3>${x.n}</h3><p>${x.kind}. Step inside</p></a>`).join('')}</div><i class="shade"></i></div>
     </article>
   </div><p class="p-hint">Scroll to pick up the paper</p></div></section>`;

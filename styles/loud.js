@@ -11,7 +11,7 @@ const CHAPS = [
   { w: '2 AM', wc: C.sky, cc: '#fff', a: .77, b: .955, t: 'Somebody calls. Somebody answers. You stay asleep.', btn: '<a class="lbtn" href="demos/voice.html">Hear the call</a>' }
 ];
 const STICKERS = [
-  ['round', C.sun, '9<small>agents to try</small>', 4, 6, -8], ['', C.leaf, 'HORN OK<br>PLEASE', 26, 2, 5], ['', C.sky, 'No<br>templates', 53, 8, -6],
+  ['round', C.sun, '11<small>AI demos to try</small>', 4, 6, -8], ['', C.leaf, 'HORN OK<br>PLEASE', 26, 2, 5], ['', C.sky, 'No<br>templates', 53, 8, -6],
   ['hex', '', '<img src="media/brand/sevora-icon-512.png" alt="SEVORA" width="132" height="132" style="border-radius:28px" loading="lazy">', 77, 3, 9],
   ['', C.white, 'ClinicFlow<small>for clinics, in the making</small>', 6, 46, 6], ['', C.sun, 'Astra<small>for students, in the making</small>', 36, 40, -4], ['', C.red, 'FuelFlow<small>for food and mood, in the making</small>', 58, 50, 4],
   ['round', C.leaf, 'Made in<br>Hyderabad', 78, 58, -10], ['', C.sky, 'Runs on<br>chai', 24, 74, -7]
