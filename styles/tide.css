@@ -30,3 +30,5 @@
 @media(max-width:760px){.scene>.quote{top:88px}.motto h2,.quote h2{font-size:clamp(34px,10.6vw,46px)}.scene>.motto{padding:0 50px}.motto h2{font-size:30px}.scene>.slab{top:auto!important;left:14px;right:80px;max-width:none;padding:16px 18px 18px}.slab h2,.slab.site h2{font-size:38px}.slab p{font-size:16px}.slab.site{grid-template-columns:1fr}
 .site{grid-template-columns:1fr}.scene>.tx{top:80px}.tend{grid-template-columns:1fr}.tx h2{font-size:clamp(44px,14.5vw,64px)}.agents{font-size:16px}}
 @media(max-width:760px){[data-w=tide]>.tx.motto{top:auto!important;bottom:max(26px,3svh)!important;padding:0 64px}[data-w=tide]>.tx.motto h2{font-size:30px!important;max-width:9em}}
+[data-w=tide] .t-name{font:600 clamp(104px,min(24vw,40svh),420px)/.84 var(--head);letter-spacing:-.01em;margin:0}[data-w=tide]>.tx .t-sub{font-size:clamp(20px,2.2vw,32px);font-weight:500}
+@media(max-width:760px){[data-w=tide] .t-name{font-size:33vw}}

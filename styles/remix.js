@@ -1,7 +1,7 @@
 /* REMIX. All six worlds, one trip, no cuts. Each world hands you to the next through something that belongs to both:
    the full stop opens onto the newspaper's desk, the photograph in the paper is driven over by the supercar,
    the car's front flip lands in the sea, paper doors slide shut over the water and open on a Japanese sunrise,
-   the mended bowl fades into black, and in the black a pawn becomes a queen. It ends on one line: the motto. */
+   that morning grows into a neon city, the mended bowl fades into a midnight street, and the dark turns to light. It ends on one line: the motto. */
 import { clamp, lerp, ease, span, show, dress } from './core.js';
 import * as quiet from './quiet.js';
 import * as press from './press.js';
@@ -12,7 +12,7 @@ import * as noir from './noir.js';
 export const uses = ['quiet', 'press', 'loud', 'tide', 'kyoto', 'noir'];
 export const fonts = [...quiet.fonts, ...press.fonts, ...loud.fonts, ...tide.fonts, ...kyoto.fonts, ...noir.fonts];
 export const needs3D = true;
-export const len = [3700, 3400];
+export const len = [4400, 4000];
 export const tailOf = 'noir', tail = noir.tail, tailTone = noir.tailTone;
 
 export function scene(el, ctx) {
@@ -23,7 +23,7 @@ export function scene(el, ctx) {
   eq.style.setProperty('--dot', '#2a564f'); let W = 1;
 
   function set(all, t, dt, rush) {
-    let tone = {}, who = 'quiet'; const p = all / .68;   // the first four worlds share the first two thirds
+    let tone = {}, who = 'quiet'; const p = all / .572;   // the first four worlds share the first part
     // 1. one small dot
     const qp = span(p, 0, .1) * .12;
     if (show(eq, p < .1)) tone = Q.set(qp, t, dt, 0, { solo: true });
@@ -33,7 +33,7 @@ export function scene(el, ctx) {
       if (p > .088) { tone = o; who = 'press'; }
     }
     // 4. the sea is already there, under the car, before it lands
-    if (show(et, p > .565 && all < .588)) {
+    if (show(et, p > .565 && all < .495)) {
       const o = T.set(p < .64 ? lerp(.128, .165, span(p, .565, .64)) : lerp(.165, .575, span(p, .64, .868)), t, dt, rush * 1.4, { mute: .16, splash: span(p, .612, .622) * (1 - span(p, .625, .67)) * 2.6 });
       tone = o; who = 'tide';
     }
@@ -45,15 +45,15 @@ export function scene(el, ctx) {
       if (p > .295 && p < .59) { tone = o; who = 'loud'; }
     }
     // 5. paper doors close over the water, then open on another morning
-    if (show(ek, all > .56 && all < .832)) {
-      const shut = span(all, .562, .586), o = K.set(shut < 1 ? 0 : lerp(.012, .712, span(all, .59, .816)), t, dt, 0, { shut });
+    if (show(ek, all > .47 && all < .804)) {
+      const shut = span(all, .473, .493), o = K.set(shut < 1 ? 0 : lerp(.012, .776, span(all, .496, .79)), t, dt, 0, { shut });
       if (shut > .75) { who = 'kyoto'; tone = o || kyoto.tailTone; }
     }
     // 6. the dark around the mended bowl becomes a black page, and the board opens
-    if (show(en, all > .813)) {
-      en.style.opacity = ease(span(all, .814, .826)); const walk = lerp(0, .50, span(all, .828, .925)), spin = ease(span(all, .925, .942));
-      const o = N.set(spin < 1 ? walk : lerp(.79, 1, span(all, .942, 1)), t, dt, 0, spin < 1 ? { spin } : {}); en.style.pointerEvents = all < .82 ? 'none' : '';
-      if (all > .82) { tone = o; who = 'noir'; }
+    if (show(en, all > .785)) {
+      en.style.opacity = ease(span(all, .786, .798)); const walk = lerp(.157, .565, span(all, .797, .925)), spin = ease(span(all, .925, .945));
+      const o = N.set(spin < 1 ? walk : lerp(.81, 1, span(all, .945, 1)), t, dt, 0, spin < 1 ? { spin } : {}); en.style.pointerEvents = all < .79 ? 'none' : '';
+      if (all > .792) { tone = o; who = 'noir'; }
     }
     dress(who); return tone;
   }

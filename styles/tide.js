@@ -1,7 +1,7 @@
 /* TIDE. One sea of hexagon columns, six states. It is water at sunrise, it curls up into a tunnel around you, it speaks,
    it stands up as a night city, it rolls into a planet, and it settles as the SEVORA mark.
    Every shape is one formula on the graphics chip bending the same columns, so nothing is ever swapped or loaded. */
-import { MOTTO, WHY, SAY, WORK, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
+import { MOTTO, WHAT, WHY, SAY, WORK, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
 export const fonts = ['500 80px "Barlow C"', '400 18px "Barlow"'];
 export const needs3D = true;
 export const len = [2000, 1850];
@@ -12,7 +12,7 @@ export const tail = () => `<section class="tend" id="talk"><div><h2>So, what’s
 const AT = [.095, .165, .235, .345, .41, .475], HOLD = .062;
 export function scene(el, { THREE, small }) {
   el.innerHTML = `<canvas class="tcv" aria-hidden="true"></canvas>
-    <div class="tx" data-a="-1" data-b=".062"><h2>The world keeps moving</h2><p>We help you keep up, with websites, AI helpers and products that are easy to use. For any business, big or small.</p></div>
+    <div class="tx" data-a="-1" data-b=".062"><h1 class="t-name">SEVORA</h1><p class="t-sub">${WHAT}</p><p>The world keeps moving. We help you keep up.</p></div>
     ${WORK.map((w, i) => `<div class="tx site${i > 2 ? ' slab' : ''}" data-a="${AT[i]}" data-b="${AT[i] + HOLD}"><h2>${w.n}</h2><div><p>${w.p} ${w.y}</p><a href="${w.href}">Step inside</a></div></div>`).join('')}
     ${[[.068, .088, SAY[3]], [.32, .336, SAY[0]], [.539, .562, SAY[1]], [.678, .705, WHY], [.806, .836, SAY[4]]].map(q => `<div class="tx quote" data-a="${q[0]}" data-b="${q[1]}"><h2>${q[2]}</h2></div>`).join('')}
     <div class="tx motto" data-a=".968" data-b="2"><h2>${MOTTO}</h2></div>

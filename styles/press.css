@@ -7,7 +7,7 @@
 .desk{background:radial-gradient(90% 80% at 50% 40%,#2c5a53,#1b3b37);perspective:2200px}
 .sheet{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2 + 14px) 0 0 calc(var(--w)/-2);background:var(--paper);padding:calc(var(--w)*.045) calc(var(--w)*.05);display:flex;flex-direction:column;font-size:calc(var(--w)*.027);line-height:1.34;box-shadow:0 18px 50px rgba(0,0,0,.3)}
 .mast{text-align:center;border-bottom:3px double;padding-bottom:.35em;margin-bottom:.6em}
-.mast b{display:block;font:600 calc(var(--w)*.138)/.95 var(--head);letter-spacing:-.03em;white-space:nowrap}
+.mast b{display:block;font:600 calc(var(--w)*.245)/.86 var(--head);letter-spacing:-.01em;white-space:nowrap}.mast small{display:block;font-size:calc(var(--w)*.034);margin-bottom:.35em}
 .mast span{display:flex;justify-content:space-between;border-top:1px solid;margin-top:.55em;padding-top:.3em}
 .sheet h1{font-size:calc(var(--w)*.098);margin-bottom:.2em}
 .sheet .deck{font-size:1.18em;line-height:1.25;margin-bottom:.55em}
@@ -64,3 +64,4 @@
 .p-hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#f6dccb;font-size:17px}
 .calm .bar[data-w=press]{--chip:#fff3ea;--chipline:1px solid #1c1719;--ctabg:#1c1719;--ctaink:#f6dccb;--bar:#1c1719}
 .clip.lead{background:#1c1719;color:#f6dccb;font-size:calc(var(--cl)*.07)}
+@media(min-width:761px){.reel h2{left:auto!important;right:max(24px,6vw);text-align:right}}

@@ -23,3 +23,7 @@
 .kveil{position:absolute;inset:0;z-index:2;pointer-events:none}
 .scene[data-w=kyoto] .ct.top h2{max-width:11em;font-size:clamp(32px,min(4.4vw,8svh),74px)}
 @media(max-width:760px){.ct p.jp{font-size:15px}}
+.kopen .plate h1{font:600 clamp(52px,min(10vw,19svh),168px)/.95 var(--head);letter-spacing:.01em;color:#1a1c2c;margin:0}
+.kopen .plate b{font-size:clamp(44px,9svh,86px)}
+.kopen .plate p{margin:.7em auto 0;font-size:clamp(16px,1.5vw,21px)}
+@media(max-width:760px){.kopen .plate{padding:.9em .7em 1em}.kopen .plate h1{font-size:15.2vw}}

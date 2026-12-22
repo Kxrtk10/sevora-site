@@ -8,7 +8,7 @@ export function scene(el, { small }) {
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const slats = [...Array(2)].flatMap((_, k) => PRODUCTS.flatMap((p, i) => [`<a class="slat ${(i + k) % 2 ? '' : 'b'}" href="${p[2]}">${p[0]}</a>`, `<div class="slat ${(i + k) % 2 ? '' : 'b'}"><small>${p[1]}</small></div>`]));
   el.innerHTML = `
-  <div class="pr desk"><article class="sheet"><div class="mast"><b>The Daily Sevora</b><span><i style="font-style:normal">${today}</i><i style="font-style:normal">${MOTTO}</i></span></div>
+  <div class="pr desk"><article class="sheet"><div class="mast"><small>The daily paper of a small studio</small><b>SEVORA</b><span><i style="font-style:normal">${today}</i><i style="font-style:normal">${MOTTO}</i></span></div>
     <h1>Small studio teaches websites to move</h1><p class="deck">Towers rise, coffee pours and a gym builds itself, all as you scroll.</p>
     <div class="photo"><video muted loop playsinline preload="none" poster="${w.tessera.img}" data-src="${w.tessera.vid}"></video></div>
     <div class="cols"><p>Most business websites sit still and hope. SEVORA builds the other kind: sites people walk through, enjoy and book from. The studio also makes AI helpers that answer calls and take orders, so the owner can go home.</p></div></article><p class="p-hint">Scroll to pick up the paper</p></div>

@@ -19,6 +19,7 @@ export const WORK = [
 
 /* the words that matter most, said in every style */
 export const MOTTO = 'Your constant in an evolving world';
+export const WHAT = 'Websites, AI helpers and products for any business.';
 export const WHY = 'Too many good businesses are told to be afraid of AI. We started SEVORA to turn that fear into help.';
 export const SAY = ['Every big name was once a small name that kept going.', 'Technology should serve people. Never the other way round.', 'Good work should never go unseen.', 'The world won’t slow down. You don’t have to run alone.', 'Small is how every great thing starts.'];
 export const HELPERS = [
@@ -38,8 +39,8 @@ export const STYLES = {
   quiet:     { n: 'Quiet',     d: 'For people who like it simple. The journey of one dot.', b: '#f1f3f2', i: '#16211d', art: '<path d="M14 26h50M14 38h62M14 50h34" stroke="#16211d" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="#d93a1e"/>' },
   press:     { n: 'Press',     d: 'For people who trust paper. It folds, pops up and flies.', b: '#f3d6c3', i: '#1c1719', art: '<path d="M24 14h52v64H24z" fill="#fbe6d8" stroke="#1c1719" stroke-width="1.5"/><path d="M30 24h40M30 60h18M30 66h18M52 60h18M52 66h18M30 72h18" stroke="#1c1719" stroke-width="2"/><path d="M30 31h40v22H30z" fill="#1c1719"/>' },
   loud:      { n: 'Loud',      d: 'For people who hate boring. A supercar, no brakes.', b: '#ff3f8e', i: '#1a1160', art: '<path d="M16 28h44v32H16z" fill="#ffc21a" stroke="#1a1160" stroke-width="3"/><path d="M60 38h16l8 10v12H60z" fill="#19c37d" stroke="#1a1160" stroke-width="3"/><circle cx="30" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/><circle cx="70" cy="63" r="7" fill="#fff" stroke="#1a1160" stroke-width="3"/>' },
-  noir:      { n: 'Noir',      d: 'For people who love black and white. A pawn becomes a queen.', b: '#ffffff', i: '#0a0a0a', art: '<path d="M20 20h15v15H20zM50 20h15v15H50zM35 35h15v15H35zM65 35h15v15H65zM20 50h15v15H20zM50 50h15v15H50zM35 65h15v15H35zM65 65h15v15H65z" fill="#0a0a0a"/>' },
-  kyoto:     { n: 'Kyoto',     d: 'For people who love craft. Broken things, mended in gold.', b: '#1f3157', i: '#ffffff', art: '<circle cx="50" cy="40" r="20" fill="#e2401f"/><path d="M14 34h72l-3 8H17zM22 48h56v6H22zM30 42h7v40h-7zM63 42h7v40h-7z" fill="#ffffff"/>' },
+  noir:      { n: 'Noir',      d: 'For people who love black and white. From midnight to a butterfly.', b: '#ffffff', i: '#0a0a0a', art: '<path d="M0 0h50v90H0z" fill="#0a0a0a"/><path d="M50 22c-26 0-30 34-12 44v8h12z" fill="#fff"/><path d="M50 22c26 0 30 34 12 44v8H50z" fill="#0a0a0a"/>' },
+  kyoto:     { n: 'Japan',     d: 'For people who love craft and city lights. Old temples to neon streets.', b: '#1f3157', i: '#ffffff', art: '<circle cx="50" cy="40" r="20" fill="#e2401f"/><path d="M14 34h72l-3 8H17zM22 48h56v6H22zM30 42h7v40h-7zM63 42h7v40h-7z" fill="#ffffff"/>' },
   tide:      { n: 'Tide',      d: 'For people who want tomorrow. A sea that becomes a tunnel, a city, a planet.', b: '#a8d8f2', i: '#0c2b45', art: '<g fill="#1c7fa8">' + [[20,62,16],[33,56,26],[46,60,18],[59,50,36],[72,57,24]].map(([x,y,h]) => `<path d="M${x-7} ${y}l7-4 7 4v${h}h-14z"/><path d="M${x-7} ${y}l7-4 7 4-7 4z" fill="#e9fbff"/>`).join('') + '</g>' }
 };
 const ORDER = Object.keys(STYLES);
@@ -109,7 +110,7 @@ async function ready(key) {
 }
 /* what everyone gets when motion is off or 3D is missing: the same facts, standing still */
 function plain(key) {
-  return `<section class="plain"><h1>${MOTTO}</h1><p class="pl-why">SEVORA helps any business work better with technology. ${WHY}</p>
+  return `<section class="plain"><h1 class="pl-name">SEVORA</h1><p class="pl-why">${WHAT} ${MOTTO}. ${WHY}</p>
     <h2>Websites to walk through</h2><div class="pl-grid">${WORK.map(w => `<a href="${w.href}"><img src="${w.img}" alt=""><b>${w.n}</b><span>${w.p}</span></a>`).join('')}</div>
     <h2>AI helpers you can try</h2><ul>${HELPERS.map(h => `<li><a href="${h[0]}">${h[1]}</a>. ${h[2]}</li>`).join('')}</ul>
     <h2>Our own products</h2><ul>${PRODUCTS.map(h => `<li><b>${h[0]}</b>. ${h[1]}</li>`).join('')}</ul>
