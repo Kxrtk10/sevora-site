@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEVORA X-Ray | A free check-up for your website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Type your website address and see what customers, AI assistants and India's new data law see. A free, honest report in plain words, in about a minute.">
+<meta name="theme-color" content="#07090b">
+<meta property="og:title" content="We X-ray websites. Try yours.">
+<meta property="og:description" content="What do customers, AI assistants and the new data law see on your site? Free, in plain words.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/brand/favicon-64.png">
+<style>
+/* One idea: your website goes through an X-ray. The solid page passes a beam of light and its bones show. Four stops, then your own report. */
+@font-face{font-family:Fraunces;src:url(media/fonts/site/fraunces.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Fraunces;src:url(media/fonts/site/fraunces-i.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}
+@font-face{font-family:Geist;src:url(media/fonts/site/geist.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:dark;--ink:#07090b;--ink2:#0f1317;--line:rgba(214,232,240,.17);--bone:#eef3f4;--mute:#a7b4ba;--gold:#d9a85f;--gold2:#f0c987;--ray:#8fdcf0;--good:#8fd0a8;--bad:#ff9c7a;
+--display:Fraunces,Georgia,serif;--sans:Geist,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--ink)}body{background:var(--ink);color:var(--bone);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid var(--ray);outline-offset:3px}
+.w{max-width:1180px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));position:relative}
+h1,h2,h3{font-family:var(--display);font-weight:340;letter-spacing:-.018em;line-height:1.04;text-wrap:balance}h2{font-size:clamp(38px,6.2vw,80px)}h1 em,h2 em{color:var(--ray);font-style:italic}
+p{text-wrap:pretty}.big{font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:38em;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:14px;border:1px solid var(--line);font-weight:600;text-decoration:none}
+.btn.go{background:var(--gold);border-color:var(--gold);color:#14100a}.btn.go:hover{background:var(--gold2)}.btn:disabled{opacity:.6;cursor:default}
+header{position:absolute;inset:0 0 auto;z-index:5}header .w{display:flex;justify-content:space-between;align-items:center;padding-block:max(18px,env(safe-area-inset-top,0px)) 12px}header a{font-family:var(--display);letter-spacing:.3em;text-decoration:none;min-height:44px;display:flex;align-items:center}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden}#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#film{height:620vh;position:relative}
+.beat{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s;display:grid;align-items:end;padding-bottom:max(6vh,26px)}.beat.on{opacity:1}.beat.on form,.beat.on a{pointer-events:auto}
+.beat::before{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(180deg,transparent,rgba(7,9,11,.95) 40%)}
+.beat .w{margin-block:0;width:100%}.beat p{font-size:clamp(18px,1.9vw,22px);max-width:32em;margin-top:12px}.beat h2{max-width:10em}
+.first{align-items:end}.name{font-family:var(--display);font-weight:330;font-size:clamp(60px,17vw,220px);line-height:.9;letter-spacing:.05em;margin-left:-.04em;background:linear-gradient(180deg,#fff,#bfe9f4 45%,#d9a85f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.first h1{font-size:clamp(30px,4.6vw,58px);margin-top:12px}
+.ask{display:flex;gap:10px;margin-top:22px;max-width:620px}.ask input{flex:1;min-width:0;min-height:54px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(7,9,11,.82)}.ask input::placeholder,.lead input::placeholder{color:#8d9aa0}
+.hint{color:var(--mute);font-size:15px;margin-top:10px;min-height:24px}.hint.err{color:var(--bad)}
+@media(min-width:900px){.beat:not(.first){align-items:center;padding:0}.beat:not(.first)::before{inset:0 40% 0 0;background:linear-gradient(90deg,rgba(7,9,11,.9),transparent)}.beat:not(.first) h2{max-width:7em}.beat:not(.first) p{max-width:23em}}
+.sec{padding-block:clamp(90px,13vw,170px) 0}
+/* report */
+#report{scroll-margin-top:10px}.head{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,5vw,64px);align-items:center;margin-top:40px}
+.num{font-family:var(--display);font-size:clamp(110px,22vw,250px);line-height:.8;font-weight:330;color:var(--ray);font-variant-numeric:lining-nums}.num small{display:block;font:500 16px/1.4 var(--sans);color:var(--mute);margin-top:18px;letter-spacing:0}
+.say{font-family:var(--display);font-size:clamp(23px,2.8vw,36px);line-height:1.28;font-weight:350}
+.bars{display:grid;gap:22px;margin-top:54px}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline}.bar b{font-size:20px}.bar span{color:var(--mute)}.bar strong{font-family:var(--display);font-size:32px;font-weight:360;grid-row:span 2;align-self:center}
+.bar i{grid-column:1/-1;height:9px;border-radius:9px;background:rgba(214,232,240,.12);overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:var(--s);border-radius:9px;background:var(--c);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.fixes{margin-top:26px}.fix{display:grid;grid-template-columns:72px 1fr;gap:10px 18px;padding-block:26px;border-top:1px solid var(--line)}.fix>b{font-family:var(--display);font-weight:340;font-size:54px;line-height:1;color:var(--gold2)}.fix h3{font-size:clamp(24px,3vw,34px)}.fix p{margin-top:8px}.fix .ev{color:var(--mute);font-size:15.5px;overflow-wrap:anywhere}
+details{margin-top:34px;border-top:1px solid var(--line)}summary{padding:18px 0;font-weight:600;cursor:pointer}.all{list-style:none;display:grid;gap:14px;padding-bottom:12px}.all li{display:grid;grid-template-columns:26px 1fr;gap:10px}.all em{font-style:normal;font-weight:700}.all span{display:block;color:var(--mute);font-size:15.5px;overflow-wrap:anywhere}
+.law{margin-top:44px;padding:30px clamp(20px,4vw,44px);border-radius:24px;background:linear-gradient(120deg,#2b1f0f,#14110c)}.law b{font-family:var(--display);font-size:clamp(46px,8vw,88px);font-weight:340;line-height:1.1;color:var(--gold2);display:block;margin-bottom:10px}
+.lead{margin-top:44px;padding:clamp(24px,4vw,48px);border-radius:24px;background:var(--ink2);border:1px solid var(--line)}.lead h3{font-size:clamp(28px,4vw,48px)}.lead form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.lead label{display:grid;gap:6px;font-size:15px;color:var(--mute)}.lead input{min-height:52px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--ink);color:var(--bone);min-width:0}.lead .full{grid-column:1/-1}.lead .fine{font-size:15px;color:var(--mute)}
+.hp{position:absolute;left:-9999px}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:46px;border-top:1px solid var(--line)}.offer{padding:30px 26px 30px 0}.offer+.offer{border-left:1px solid var(--line);padding-left:26px}.offer h3{font-size:30px}.offer .p{font-family:var(--display);font-size:clamp(38px,4.4vw,58px);line-height:1.1;color:var(--gold2);margin:10px 0}.offer p{color:var(--mute)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,80px);align-items:end}
+.last{text-align:center;padding-block:clamp(110px,16vw,200px) 90px}.last .ask{margin-inline:auto}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--mute);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.head,.why,.offers{grid-template-columns:minmax(0,1fr)}.offer,.offer+.offer{padding:24px 0;border-left:0}.offer+.offer{border-top:1px solid var(--line)}.lead form{grid-template-columns:minmax(0,1fr)}.fix{grid-template-columns:44px 1fr}.fix>b{font-size:40px}#film{height:560vh}}
+@media(max-width:430px){.ask{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="index.html">SEVORA</a><a href="#offers" style="font-family:var(--sans);letter-spacing:0">What it costs</a></div></header>
+<main>
+<section id="film" aria-label="How the X-ray works"><div id="stage">
+  <div class="beat first on"><div class="w"><div class="name">SEVORA</div><h1>Get your website <em>X-rayed.</em></h1>
+    <form class="ask" data-ask><input name="url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" aria-label="Your website address" placeholder="yourbusiness.com" required><button class="btn go">X-ray my site</button></form>
+    <p class="hint" role="status">Free. No sign-up. A plain-words report in about a minute.</p></div></div>
+  <div class="beat"><div class="w"><h2>First, <em>the front door.</em></h2><p>It's 11 PM and someone wants to book. Can they call, message or pick a time? Or is the shop dark?</p></div></div>
+  <div class="beat"><div class="w"><h2>Then, <em>what AI sees.</em></h2><p>People ask ChatGPT where to go. It can only suggest a place it can read. We check if it can read yours.</p></div></div>
+  <div class="beat"><div class="w"><h2>Then, <em>the promises.</em></h2><p>Your form asks for a name and a number. Do you say why? From 13 May 2027, India's data law expects you to.</p></div></div>
+  <div class="beat"><div class="w"><h2>Last, <em>the phone test.</em></h2><p>That's where most people will meet you. We check that it fits, loads and looks finished.</p></div></div>
+</div></section>
+
+<section class="sec" id="report" aria-live="polite"><div class="w">
+  <h2 id="rt">We X-rayed <em>ourselves first.</em></h2>
+  <p class="big" id="rs">Our own website scored 52. Below is that first report, from 23 December 2026. We fixed what it found the same day, and the same checks now give it 85.</p>
+  <div id="out"></div>
+</div></section>
+
+<section class="sec" id="offers"><div class="w"><h2>See it free. <em>Fix it once.</em></h2>
+  <div class="offers">
+    <div class="offer"><h3>X-Ray</h3><div class="p">Free</div><p>The full report, as often as you like. Keep it, fix it yourself, or show it to whoever built your site.</p></div>
+    <div class="offer"><h3>Fix Pack</h3><div class="p" data-in="₹14,999" data-us="$249">$249</div><p>We fix everything the X-ray found on your current site, then X-ray it again to prove it.</p></div>
+    <div class="offer"><h3>Night Watch</h3><div class="p" data-in="₹2,999 a month" data-us="$49 a month">$49 a month</div><p>We X-ray your site every week and put things right before customers notice.</p></div>
+  </div></div></section>
+
+<section class="sec"><div class="w why"><h2>Good businesses shouldn't <em>be invisible.</em></h2><div><p class="big" style="color:var(--bone)">Big companies have teams who check these things. The bakery, the clinic and the workshop don't. So we built the machine and left the door open.</p><p class="big">Small, honest repairs add up. That's how trust is built.</p></div></div></section>
+
+<section class="last"><div class="w"><h2>Your constant <em>in an evolving world.</em></h2>
+  <form class="ask" data-ask style="margin-top:34px"><input name="url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" aria-label="Your website address" placeholder="yourbusiness.com" required><button class="btn go">X-ray my site</button></form><p class="hint" role="status"></p></div></section>
+</main>
+<footer><div class="w"><span>© 2026 SEVORA</span><span><a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span><span>The X-ray reads public pages only. It's a guide, not legal advice.</span></div></footer>
+
+<script>
+(() => {
+const API = window.XRAY_API || 'https://sevora-core.onrender.com', $ = s => document.querySelector(s), out = $('#out');
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const col = s => s >= 80 ? 'var(--good)' : s >= 55 ? 'var(--gold)' : 'var(--bad)';
+if (/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) document.querySelectorAll('[data-in]').forEach(e => e.textContent = e.dataset.in);
+
+/* everything from a stranger's website goes in as text, never as HTML */
+function show(r, sample) {
+  out.replaceChildren();
+  const h = el('div', 'head'), n = el('div', 'num', r.score); n.append(el('small', '', 'out of 100')); h.append(n, el('p', 'say', r.summary)); out.append(h);
+  const b = el('div', 'bars');
+  r.areas.forEach(a => { const d = el('div', 'bar'), i = el('i'); i.style.setProperty('--c', col(a.score)); i.style.setProperty('--s', '0%');
+    d.append(el('b', '', a.name), el('strong', '', a.score == null ? '?' : a.score), el('span', '', a.ask), i); b.append(d); setTimeout(() => i.style.setProperty('--s', (a.score || 0) + '%'), 60); });
+  out.append(b);
+  const by = Object.fromEntries(r.findings.map(f => [f.id, f]));
+  if (r.top.length) { const s = el('div', 'fixes'); const t = el('h2', '', 'Fix these first'); t.style.cssText = 'margin:64px 0 26px;font-size:clamp(32px,4.6vw,58px)'; s.append(t);
+    r.top.forEach((id, i) => { const f = by[id], d = el('div', 'fix'), x = el('div'); x.append(el('h3', '', f.title), el('p', '', f.fix), el('p', 'ev', 'What we saw: ' + f.evidence)); d.append(el('b', '', i + 1), x); s.append(d); }); out.append(s); }
+  if (r.dpdp_days) { const l = el('div', 'law'); l.append(el('b', '', r.dpdp_days + ' days'), el('p', '', "until the main duties of India's data protection rules start, on 13 May 2027. If you collect names, numbers or emails, they cover you too, whatever your size.")); out.append(l); }
+  const d = el('details'), u = el('ul', 'all'); d.append(el('summary', '', `See all ${r.findings.length} checks`));
+  r.findings.forEach(f => { const li = el('li'), m = el('em', '', f.ok === true ? '✓' : f.ok === false ? '✕' : '?'); m.style.color = f.ok === true ? 'var(--good)' : f.ok === false ? 'var(--bad)' : 'var(--mute)'; m.setAttribute('aria-label', f.ok === true ? 'Good' : f.ok === false ? 'Fix' : "Couldn't tell"); const x = el('div', '', f.ok === null ? "We couldn't tell: " + ({answer: 'does something answer questions?', bots: 'are AI assistants allowed in?'}[f.id] || f.title) : f.title); x.append(el('span', '', f.evidence)); li.append(m, x); u.append(li); });
+  d.append(u); out.append(d);
+  if (!sample) lead(r);
+}
+function lead(r) {
+  const s = el('div', 'lead'); s.innerHTML = `<h3>Want us to fix it?</h3><p class="big">Leave your details and Kartik will write back himself within one working day, with a fixed price and no pressure.</p>
+  <form><label>Your name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><input class="hp" name="bot" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="full fine">We use your name and email only to reply about this report. Ask us to delete them any time at sevora.build@gmail.com. <a href="privacy.html">Privacy</a></p><button class="btn go full">Ask for a price</button><p class="full hint" role="status"></p></form>`;
+  const f = s.querySelector('form'), hint = s.querySelector('.hint');
+  f.addEventListener('submit', async e => { e.preventDefault(); const bt = f.querySelector('button'); bt.disabled = true; hint.className = 'full hint'; hint.textContent = 'Sending…';
+    const fix = r.findings.filter(x => x.ok === false).map(x => '- ' + x.title).join('\n');
+    try { const q = await fetch(API + '/leads', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({name: f.name.value, email: f.email.value, bot: f.bot.value, business: r.host, need: 'Website X-Ray', page: '/xray.html', message: `X-Ray of ${r.url}\nScore ${r.score}/100 (${r.areas.map(a => a.name + ' ' + (a.score ?? '?')).join(', ')})\n\nTo fix:\n${fix}`})});
+      if (!q.ok) throw 0; f.replaceChildren(el('p', 'say full', 'Got it. Look out for an email from Kartik.')); }
+    catch { bt.disabled = false; hint.classList.add('err'); hint.textContent = "That didn't send. Please email sevora.build@gmail.com and we'll pick it up."; } });
+  out.append(s);
+}
+const steps = ['Opening your site…', 'Trying the front door…', 'Reading it the way AI does…', 'Checking what you promise people…', 'Holding it up to a phone…', 'Still going. Some sites take a little longer…'];
+let busy = false;
+document.querySelectorAll('[data-ask]').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault(); if (busy) return; busy = true;
+  const hint = f.nextElementSibling, bt = f.querySelector('button'), url = f.url.value.trim(); bt.disabled = true; hint.className = 'hint'; let i = 0; hint.textContent = steps[0]; window.scanning = true;
+  const tm = setInterval(() => hint.textContent = steps[Math.min(++i, steps.length - 1)], 2600);
+  try {
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 90000);
+    const q = await fetch(API + '/xray', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url}), signal: ac.signal}); clearTimeout(to);
+    const r = await q.json().catch(() => ({}));
+    if (!q.ok) throw new Error(typeof r.detail === 'string' ? r.detail : 'x');
+    $('#rt').textContent = r.host; $('#rs').textContent = `We read ${r.pages_read} page${r.pages_read > 1 ? 's' : ''}, the way a visitor would. Here's what we found.`;
+    show(r); hint.textContent = 'Done. Your report is ready.'; $('#report').scrollIntoView();
+  } catch (x) { hint.classList.add('err'); hint.textContent = x.message && x.message.length > 14 && !/fetch|abort|load/i.test(x.message) ? x.message : "The X-ray machine isn't answering right now. Please try again in a minute."; }
+  clearInterval(tm); window.scanning = false; bt.disabled = false; busy = false;
+}));
+fetch('media/xray-sevora.json').then(r => r.json()).then(r => { if (!out.firstChild) show(r, true); }).catch(() => {});
+})();
+</script>
+<script type="module">
+import * as T from './vendor/three-0.160.0.module.min.js';
+const stage = document.getElementById('stage'), film = document.getElementById('film'), beats = [...document.querySelectorAll('.beat')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let R; try { R = new T.WebGLRenderer({antialias: true, alpha: true, powerPreference: 'high-performance'}); } catch { R = null; }
+const mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), cl = t => Math.min(1, Math.max(0, t));
+let p = 0, goal = 0;
+const dial = () => { goal = cl(scrollY / (film.offsetHeight - innerHeight)); };
+const beat = q => { const k = Math.min(4, Math.floor(q * 5 + .12)); beats.forEach((b, i) => b.classList.toggle('on', i === k)); };
+addEventListener('scroll', dial, {passive: true}); dial();
+if (!R) { addEventListener('scroll', () => beat(goal), {passive: true}); beat(goal); }
+else {
+  R.setPixelRatio(Math.min(devicePixelRatio, 1.75)); R.localClippingEnabled = true; stage.prepend(R.domElement);
+  const S = new T.Scene(), C = new T.PerspectiveCamera(32, 1, .1, 60), G = new T.Group(); S.add(G); S.fog = new T.Fog(0x07090b, 11, 22);
+  S.add(new T.HemisphereLight(0xdfeff5, 0x2a1c0c, 1.5)); const key = new T.DirectionalLight(0xffe2b3, 2.6); key.position.set(3, 4, 6); S.add(key); const rim = new T.PointLight(0x8fdcf0, 30, 12); rim.position.set(-3, 0, 3); S.add(rim);
+  const below = new T.Plane(new T.Vector3(0, -1, 0), 0), above = new T.Plane(new T.Vector3(0, 1, 0), 0);   // solid keeps what is under the beam, bones what is over it
+  const parts = [];
+  // [x, y, w, h, depth, colour, area]: a small website built from blocks
+  const add = (x, y, w, h, d, c, a, z = 0) => {
+    const g = new T.BoxGeometry(w, h, d), s = new T.Mesh(g, new T.MeshStandardMaterial({color: c, roughness: .55, metalness: .12, clippingPlanes: [below]}));
+    const e = new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({color: 0x8fdcf0, transparent: true, opacity: .95, clippingPlanes: [above]}));
+    const f = new T.Mesh(g, new T.MeshBasicMaterial({color: 0x8fdcf0, transparent: true, opacity: .05, blending: T.AdditiveBlending, depthWrite: false, clippingPlanes: [above]}));
+    const o = new T.Group(); o.add(s, e, f); o.position.set(x, y, z); o.userData = {x, y, z, a, e, f, s}; G.add(o); parts.push(o); return o; };
+  add(0, 0, 3.1, 4.5, .12, 0x1b2126, -1, -.12);                    // the page
+  add(0, 2.02, 2.86, .26, .1, 0x2b343b, -1); [-1.27, -1.13, -.99].forEach((x, i) => add(x, 2.02, .08, .08, .06, [0xff9c7a, 0xf0c987, 0x8fd0a8][i], -1, .09));
+  add(0, 1.2, 2.86, 1.18, .1, 0xd9a85f, 3); add(-.55, 1.42, 1.4, .17, .1, 0xfff3dc, 1, .11); add(-.8, 1.14, .9, .1, .08, 0xfff3dc, 1, .11);
+  add(-.87, .82, .76, .24, .14, 0x14100a, 0, .13);                 // the call button
+  [-.98, 0, .98].forEach((x, i) => { add(x, .02, .9, .92, .1, [0x3d5a66, 0x5b4a33, 0x3d5a66][i], 3); add(x - .1, -.25, .56, .07, .06, 0xeef3f4, 1, .09); add(x - .16, -.36, .44, .05, .06, 0xa7b4ba, 1, .09); });
+  add(-.74, -1.2, 1.38, 1.12, .1, 0x26323a, 2); [-.92, -1.17].forEach(y => add(-.74, y, 1.12, .17, .07, 0xeef3f4, 2, .1)); add(-1.0, -1.47, .6, .19, .1, 0x8fdcf0, 2, .12);
+  add(.74, -1.2, 1.38, 1.12, .1, 0x222a30, 1); [-.88, -1.05, -1.22, -1.39].forEach((y, i) => add(.74 - i * .06, y, 1.1 - i * .12, .07, .06, 0xa7b4ba, 1, .09));
+  add(0, -2.02, 2.86, .24, .1, 0x2b343b, 2); add(1.12, -1.72, .3, .3, .16, 0x8fd0a8, 0, .24);
+  const beam = new T.Mesh(new T.PlaneGeometry(4.6, 1.7), new T.MeshBasicMaterial({color: 0x8fdcf0, transparent: true, opacity: .32, side: 2, blending: T.AdditiveBlending, depthWrite: false})); beam.rotation.x = -Math.PI / 2; S.add(beam);
+  const lip = new T.Mesh(new T.BoxGeometry(4.6, .018, .018), new T.MeshBasicMaterial({color: 0xe8fbff})); lip.position.z = .85; S.add(lip);
+  const N = innerWidth < 700 ? 260 : 520, dp = new Float32Array(N * 3); for (let i = 0; i < N; i++) { dp[i * 3] = (Math.random() - .5) * 13; dp[i * 3 + 1] = (Math.random() - .5) * 9; dp[i * 3 + 2] = (Math.random() - .5) * 8 - 1; }
+  const dust = new T.Points(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(dp, 3)), new T.PointsMaterial({color: 0xbfe9f4, size: .022, transparent: true, opacity: .5})); S.add(dust);
+  let W = 1, H = 1, wide = false;
+  const size = () => { W = stage.clientWidth; H = stage.clientHeight; wide = W > 900; R.setSize(W, H, false); C.aspect = W / H; C.updateProjectionMatrix(); }; addEventListener('resize', size); size();
+  // where the page turns and how far the blocks lift at each stop: opening, door, AI, promises, phone
+  const POSE = [{ry: -.5, rx: .12, z: 10.6, y: .0}, {ry: .55, rx: .08, z: 7.6, y: .1}, {ry: -.62, rx: .16, z: 8.4, y: .05}, {ry: .42, rx: -.1, z: 7.8, y: .5}, {ry: -.22, rx: .05, z: 9.6, y: 0}];
+  let last = 0, vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(stage);
+  const lit = new T.Color(0xf0c987), ray = new T.Color(0x8fdcf0), up = new T.Vector3();
+  function draw(ms) {
+    requestAnimationFrame(draw); if (!vis || document.hidden) return;
+    const dt = Math.min(.05, (ms - last) / 1000); last = ms; p = calm ? goal : p + (goal - p) * (1 - Math.exp(-dt * 7)); beat(p);
+    const f = p * 5 - .38, i = cl(f / 4) * 4, a = Math.floor(Math.min(3.999, i)), t = ease(i - a), A = POSE[a], B = POSE[a + 1], tm = calm ? 0 : ms / 1000;
+    const near = wide ? 1 : 1.62; C.position.set(0, 0, mix(A.z, B.z, t) * near); C.lookAt(0, 0, 0);
+    G.rotation.y = mix(A.ry, B.ry, t) + Math.sin(tm * .5) * .05; G.rotation.x = mix(A.rx, B.rx, t) + Math.sin(tm * .37) * .03;
+    const right = wide ? mix(1.9, 2.25, cl(i)) : 0, high = wide ? 0 : 1.75; G.position.set(right, high + mix(A.y, B.y, t) * .3, 0);
+    const phone = ease(cl(i - 3)); G.scale.set(mix(1, .56, phone), 1, 1);
+    const sweep = window.scanning ? Math.sin(tm * 3.2) * 2.5 : i < .6 ? mix(Math.sin(tm * .7) * 1.6 - .1, 0, cl(i / .6)) : mix(0, -2.7, ease(cl((i - .6) / 1.4))), y = G.position.y + mix(sweep, 2.9, phone);
+    below.constant = y; above.constant = -y; beam.position.set(right, y, 0); lip.position.set(right, y, .85); beam.material.opacity = lip.visible ? .3 : 0; const hid = phone > .5 || i > 1.9 && !window.scanning; beam.visible = lip.visible = !hid;
+    const foc = Math.round(i) - 1;
+    parts.forEach((o, k) => { const u = o.userData, on = u.a === foc && foc >= 0 && foc < 3 ? 1 : 0; u.k = (u.k || 0) + (on - (u.k || 0)) * Math.min(1, dt * 4 + (calm ? 1 : 0));
+      const spread = cl(i) * (1 - phone); o.position.z = u.z * (1 + spread * 3.2) + u.k * .55 + (calm ? 0 : Math.sin(tm + k) * .012); u.e.material.color.copy(ray).lerp(lit, u.k); u.f.material.color.copy(u.e.material.color); u.f.material.opacity = .05 + u.k * .3; u.e.material.opacity = foc >= 0 && foc < 3 ? .35 + u.k * .65 : .9; });
+    dust.rotation.y = tm * .02 + p; R.render(S, C);
+  }
+  requestAnimationFrame(draw);
+}
+</script>
+</body></html>

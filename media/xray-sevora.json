@@ -1,0 +1,234 @@
+{
+ "host": "sevora-ai.netlify.app",
+ "url": "https://sevora-ai.netlify.app/",
+ "title": "SEVORA",
+ "score": 52,
+ "areas": [
+  {
+   "key": "front",
+   "name": "Front door",
+   "ask": "Can a customer reach you right now?",
+   "score": 46
+  },
+  {
+   "key": "ai",
+   "name": "Found by AI",
+   "ask": "Can ChatGPT and friends recommend you?",
+   "score": 50
+  },
+  {
+   "key": "privacy",
+   "name": "Privacy",
+   "ask": "Do you treat people's details with care?",
+   "score": 27
+  },
+  {
+   "key": "look",
+   "name": "First look",
+   "ask": "Does the site work for people on a phone?",
+   "score": 87
+  }
+ ],
+ "findings": [
+  {
+   "area": "front",
+   "id": "call",
+   "ok": false,
+   "weight": 3,
+   "title": "No tap-to-call number",
+   "evidence": "No phone link in the page code",
+   "fix": "Make the phone number a button people can tap.",
+   "service": "website"
+  },
+  {
+   "area": "front",
+   "id": "whatsapp",
+   "ok": false,
+   "weight": 1,
+   "title": "No WhatsApp button",
+   "evidence": "No WhatsApp link in the page code",
+   "fix": "Add a WhatsApp button. Many people would rather type than call.",
+   "service": "website"
+  },
+  {
+   "area": "front",
+   "id": "booking",
+   "ok": false,
+   "weight": 3,
+   "title": "Nobody can book online",
+   "evidence": "No booking tool or booking link on the pages we read",
+   "fix": "Let people pick a time themselves, even at midnight.",
+   "service": "voice"
+  },
+  {
+   "area": "front",
+   "id": "answer",
+   "ok": true,
+   "weight": 4,
+   "title": "Something answers questions on the site",
+   "evidence": "Found a voice agent",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "front",
+   "id": "form",
+   "ok": true,
+   "weight": 2,
+   "title": "There is a way to write to you",
+   "evidence": "Found a contact form",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "ai",
+   "id": "bots",
+   "ok": null,
+   "weight": 4,
+   "title": "We couldn't read the site's rules for AI assistants",
+   "evidence": "The robots.txt file did not open",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "ai",
+   "id": "readable",
+   "ok": true,
+   "weight": 4,
+   "title": "AI can read your home page",
+   "evidence": "1895 words are readable on the home page without running its code",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "ai",
+   "id": "label",
+   "ok": false,
+   "weight": 4,
+   "title": "No name tag that tells AI what you are",
+   "evidence": "No business details in structured data on the pages we read",
+   "fix": "Add a hidden name tag with your name, place, hours and services.",
+   "service": "ai"
+  },
+  {
+   "area": "ai",
+   "id": "summary",
+   "ok": false,
+   "weight": 2,
+   "title": "Your page doesn't introduce itself properly",
+   "evidence": "Title: “SEVORA”. Description: 141 letters",
+   "fix": "Write a clear title and a one-line description of who you help.",
+   "service": "ai"
+  },
+  {
+   "area": "ai",
+   "id": "answers",
+   "ok": true,
+   "weight": 2,
+   "title": "You answer common questions",
+   "evidence": "Found questions and answers",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "privacy",
+   "id": "lock",
+   "ok": true,
+   "weight": 3,
+   "title": "The connection is locked",
+   "evidence": "The site opened at https://sevora-ai.netlify.app/",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "privacy",
+   "id": "policy",
+   "ok": false,
+   "weight": 4,
+   "title": "No privacy page",
+   "evidence": "No link to a privacy page on the pages we read",
+   "fix": "Add a page that says what you collect and why.",
+   "service": "privacy"
+  },
+  {
+   "area": "privacy",
+   "id": "notice",
+   "ok": false,
+   "weight": 4,
+   "title": "Your form takes personal details without saying why",
+   "evidence": "1 form asking for personal details, 0 with a privacy note beside it",
+   "fix": "Add one clear line by the form: what you collect, why, and how to say stop.",
+   "service": "privacy"
+  },
+  {
+   "area": "look",
+   "id": "phone",
+   "ok": true,
+   "weight": 4,
+   "title": "Built to fit a phone",
+   "evidence": "Found the phone setting",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "look",
+   "id": "weight",
+   "ok": true,
+   "weight": 2,
+   "title": "The page code is light",
+   "evidence": "308 KB of page code before any pictures load",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "look",
+   "id": "share",
+   "ok": true,
+   "weight": 2,
+   "title": "Looks good when shared",
+   "evidence": "Found a preview picture",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "look",
+   "id": "alt",
+   "ok": false,
+   "weight": 2,
+   "title": "Pictures aren't described",
+   "evidence": "3 of 6 pictures have no description",
+   "fix": "Describe each picture. It helps blind visitors, Google and AI.",
+   "service": "website"
+  },
+  {
+   "area": "look",
+   "id": "unfinished",
+   "ok": true,
+   "weight": 3,
+   "title": "Nothing looks unfinished",
+   "evidence": "No placeholder text on the pages we read",
+   "fix": "",
+   "service": ""
+  },
+  {
+   "area": "look",
+   "id": "headline",
+   "ok": true,
+   "weight": 2,
+   "title": "There is a clear headline",
+   "evidence": "“SEVORA”",
+   "fix": "",
+   "service": ""
+  }
+ ],
+ "top": [
+  "label",
+  "policy",
+  "call"
+ ],
+ "pages_read": 1,
+ "india": true,
+ "dpdp_days": null,
+ "summary": "What sevora-ai.netlify.app does best is the first look. What needs the most work is privacy. Start here: add a page that says what you collect and why.",
+ "summary_by": "rules"
+}
