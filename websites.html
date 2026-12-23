@@ -10,9 +10,8 @@
 <meta charset="utf-8">
 <title>Immersive Websites · SEVORA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,50;1,9..144,300..600,50&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" href="media/fonts/site/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="media/fonts/site/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Fraunces;src:url(media/fonts/site/fraunces.woff2) format("woff2");font-weight:300 600;font-display:swap}@font-face{font-family:Fraunces;src:url(media/fonts/site/fraunces-i.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}@font-face{font-family:Geist;src:url(media/fonts/site/geist.woff2) format("woff2");font-weight:300 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(media/fonts/site/geist-mono.woff2) format("woff2");font-weight:400 500;font-display:swap}</style>
 <style>
 /* Layout: a fixed WebGL world (a still "core" inside 22k drifting points that re-form chapter by chapter) with editorial chapters floating on the left; proof of work as stacked, playing site cards. Single deliberate dark look. */
 :root{
@@ -54,7 +53,7 @@ main,footer{position:relative;z-index:2}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(11,10,9,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+nav.solid{background:#0b0a09;border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--sans);font-weight:600;letter-spacing:.32em;font-size:14px}
 .logo svg{width:26px;height:26px}.logo img{height:37px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(217,168,95,.25))}
@@ -1105,14 +1104,14 @@ document.querySelectorAll('[data-hscroll]').forEach(row=>{
 <script type="module">
 /* ---------- the world: a still core inside a field that keeps re-forming ---------- */
 let THREE;
-try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){document.documentElement.classList.add('fallback')}
+try{THREE=await import('./vendor/three-0.160.0.module.min.js')}catch(e){document.documentElement.classList.add('fallback')}
 if(THREE){
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=document.getElementById('world');
 let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:innerWidth>900,alpha:false,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('fallback')}
 if(renderer){
 const mobile=innerWidth<=900;
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0x0b0a09,1);
+let PR=Math.min(devicePixelRatio||1,1.5);renderer.setPixelRatio(PR);renderer.setClearColor(0x0b0a09,1);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);cam.position.set(0,0,9);
 const world=new THREE.Group();scene.add(world);
 
@@ -1268,7 +1267,7 @@ const cmat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uCol:{value:new T
   vec3 base=vec3(.045,.04,.036);vec3 key=vec3(1.,.95,.86)*pow(max(dot(vN,normalize(vec3(-.5,.7,.6))),0.),18.)*.55;
   vec3 col=base+key+uCol*f*1.35+uCol*band*f*.35+vec3(.6,.62,1.)*pow(f,5.)*.25;gl_FragColor=vec4(col,1.);}`});
 /* the centrepiece: our five-hexagon mark as a gold medallion that turns gently (replaces the old planet) */
-const markTex=new THREE.TextureLoader().load('media/brand/sevora-mark.png');markTex.colorSpace=THREE.SRGBColorSpace;markTex.anisotropy=4;
+const markTex=new THREE.TextureLoader().load('media/brand/sevora-mark.webp');markTex.colorSpace=THREE.SRGBColorSpace;markTex.anisotropy=4;
 const sphere=new THREE.Mesh(new THREE.PlaneGeometry(1.86,2.3),new THREE.MeshBasicMaterial({map:markTex,transparent:true,opacity:mobile?.38:1,depthWrite:false,side:THREE.DoubleSide}));core.add(sphere);
 const shine=new THREE.Mesh(sphere.geometry,new THREE.MeshBasicMaterial({map:markTex,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));sphere.add(shine);   // a second, additive copy makes the gold glow
 const heroEl=document.getElementById('hero');let heroIn=false,auraT=-9;
@@ -1334,6 +1333,8 @@ function frame(){
   {const q=Math.min(1,window.SEVORA_ASC||0);lmat.uniforms.uQ.value=.05+q*.98;nmat.uniforms.uQ.value=.05+q*.98;
    net.position.y=(mobile?2.6:3.3)-q*(mobile?5.2:6.6);net.rotation.y=0;net.rotation.x=0;
    const w=Math.max(0,Math.min(1,(q-.55)/.45));clrT.copy(clr0).lerp(clr1,w*w);renderer.setClearColor(clrT,1);}
+  if(frame.n>2&&document.documentElement.classList.contains('sev-film')){requestAnimationFrame(frame);return}   // the opening film covers everything: leave the phone free to play it smoothly
+  frame.n=(frame.n||0)+1;frame.s=(frame.s||0)+Math.min(dt,.1);frame.c=(frame.c||0)+1;if(frame.c>=45){if(frame.s/45>.021&&PR>.7&&frame.n>90){PR=Math.max(.7,PR*.82);renderer.setPixelRatio(PR);size();pmat.uniforms.uSize.value*=.82}frame.s=0;frame.c=0}   // slower than 48 frames a second: draw fewer pixels
   renderer.render(scene,cam);requestAnimationFrame(frame)}
 frame();
 }}

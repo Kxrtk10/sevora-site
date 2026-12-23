@@ -29,7 +29,7 @@ export function scene(el, { small }) {
   // cards standing on the pages: page, across, down
   const SPOT = [[0, .3, .3], [1, .7, .3], [0, .68, .62], [1, .32, .62], [0, .3, .97], [1, .7, .97]];
   const stands = SHOW.map((x, i) => { const a = document.createElement('a'); a.className = 'stand'; a.href = x.href; a.innerHTML = `<img src="${x.img}" alt=""><b>${x.n}</b>`; halves[SPOT[i][0]].append(a); return a; });
-  const trees = [[0, .06, .5, '#0f7a55'], [0, .5, .12, '#1b3f9c'], [1, .93, .55, '#0f7a55'], [1, .5, .1, '#d93a1e'], [0, .52, .9, '#0f7a55'], [1, .5, .86, '#1b3f9c']].map(([k, x, y, c]) => { const i = document.createElement('i'); i.className = 'tree'; i.style.setProperty('--g', c); i._ = [x, y]; halves[k].append(i); return i; });
+  const trees = [[0, .07, .46, 'pine-5', 1.5], [0, .5, .08, 'oak-7', 1.35], [1, .93, .46, 'maple-11', 1.4], [1, .5, .07, 'pine-5', 1.55], [0, .05, .8, 'birch-17', 1.25], [1, .96, .8, 'oak-23', 1.3]].map(([k, x, y, c, z]) => { const i = document.createElement('i'); i.className = 'tree'; i.style.backgroundImage = `url(media/press/${c}.webp)`; i._ = [x, y, z]; halves[k].append(i); return i; });
   const skyT = q('h2', sky), clips = qa('.clip'), plane = q('.plane'), wings = qa('.plane i'), drum = q('.drum'), sl = qa('.slat');
   const letter = q('.letter'), mid = q('.mid'), flaps = qa('.flap'), stop = films(el);
   let W = 1, H = 1, R = 300, ph = { x: 0, y: 0, k: 4 };
@@ -44,7 +44,7 @@ export function scene(el, { small }) {
     const bw = small ? W * 1.02 : Math.min(W * .68, H * 1.2), bh = bw * (small ? 1.15 : .66), cw = bw * (small ? .29 : .19);
     book.style.setProperty('--bw', bw + 'px'); book.style.setProperty('--bh', bh + 'px'); book.style.setProperty('--cw', cw + 'px');
     stands.forEach((c, i) => { c.style.left = SPOT[i][1] * bw / 2 - cw / 2 + 'px'; c.style.bottom = bh * (1 - SPOT[i][2]) + 'px'; });
-    trees.forEach(t => { const z = cw * .6; t.style.cssText += `;left:${t._[0] * bw / 2 - z / 2}px;bottom:${bh * (1 - t._[1])}px;width:${z}px;height:${z * 1.5}px`; });
+    trees.forEach(t => { const z = cw * .6 * t._[2]; t.style.cssText += `;left:${t._[0] * bw / 2 - z / 2}px;bottom:${bh * (1 - t._[1])}px;width:${z}px;height:${z * 1.5}px`; });
     const cl = Math.min(W * .78, H * .62, 520); sky.style.setProperty('--cl', cl + 'px'); sky.style.perspective = '900px';
     pop.style.perspective = small ? '760px' : '1700px'; R = small ? Math.min(H * .42, W * .68) : H * .52; const dh = 2 * R * Math.tan(Math.PI / sl.length); drum.style.setProperty('--dh', dh + 'px'); drum.style.setProperty('--dw', Math.max(W * 1.5, 700) + 'px');
     sl.forEach((x, i) => { x.style.transform = `rotateX(${-i * 360 / sl.length}deg) translateZ(${R}px)`; });

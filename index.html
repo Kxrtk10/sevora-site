@@ -10,9 +10,8 @@
 <meta charset="utf-8">
 <title>SEVORA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,50;1,9..144,300..600,50&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" href="media/fonts/site/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="media/fonts/site/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Fraunces;src:url(media/fonts/site/fraunces.woff2) format("woff2");font-weight:300 600;font-display:swap}@font-face{font-family:Fraunces;src:url(media/fonts/site/fraunces-i.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}@font-face{font-family:Geist;src:url(media/fonts/site/geist.woff2) format("woff2");font-weight:300 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(media/fonts/site/geist-mono.woff2) format("woff2");font-weight:400 500;font-display:swap}</style>
 <style>
 /* Layout: a fixed WebGL world (a still "core" inside 22k drifting points that re-form chapter by chapter) with editorial chapters floating on the left; proof of work as stacked, playing site cards. Single deliberate dark look. */
 :root{
@@ -54,7 +53,7 @@ main,footer{position:relative;z-index:2}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(11,10,9,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+nav.solid{background:#0b0a09;border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--sans);font-weight:600;letter-spacing:.32em;font-size:14px}
 .logo svg{width:26px;height:26px}.logo img{height:37px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(217,168,95,.25))}
@@ -435,11 +434,11 @@ body.menu-open{overflow:hidden}
 .lab article:hover .lthumb img{transform:scale(1);filter:none}
 
 /* origin: Sreenivasa + Altiora -> SEVORA */
-.origin{position:relative;height:200vh}
+.origin{position:relative;height:125vh}
 .o-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
 .o-in{width:100%;display:grid;gap:clamp(18px,4vh,40px);justify-items:center;text-align:center}
 .o-stage{position:relative;width:100%;height:clamp(150px,30vw,330px)}
-.o-stage span{position:absolute;left:0;top:0;font-family:var(--display);font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 50;font-size:clamp(38px,8.4vw,136px);line-height:1;letter-spacing:.04em;color:var(--bone);will-change:transform,opacity,filter;white-space:pre}
+.o-stage span{position:absolute;left:0;top:0;font-family:var(--display);font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 50;font-size:clamp(38px,8.4vw,136px);line-height:1;letter-spacing:.04em;color:var(--bone);will-change:transform,opacity;white-space:pre}
 .o-stage span.keep{color:var(--bone)}
 .o-stage.done span.keep{color:var(--gold2);text-shadow:0 0 40px rgba(217,168,95,.35)}
 .o-caps{position:relative;height:84px;width:min(560px,100%)}
@@ -733,10 +732,10 @@ form,.lab article{background-color:rgba(16,15,13,.94)}
 /* SEVORA in other styles: four doors to styles.html */
 .moods{display:grid;grid-template-columns:repeat(8,1fr);gap:44px 18px;max-width:1080px;margin:0 auto}.mood{grid-column:span 2}.mood:nth-child(5){grid-column:2/span 2}
 .mood{display:block;text-decoration:none;color:var(--bone)}
-.mood i{display:block;aspect-ratio:3/4;overflow:hidden;clip-path:polygon(50% 0,100% 19%,100% 81%,50% 100%,0 81%,0 19%);background:#1b1815}
-.mood img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mood i{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;clip-path:polygon(50% 0,100% 19%,100% 81%,50% 100%,0 81%,0 19%);background:linear-gradient(160deg,#ffe6ae,#c98f3f 40%,#6d4418 75%,#e2ae5c)}
+.mood img{position:absolute;inset:2.5px;width:calc(100% - 5px);height:calc(100% - 5px);object-fit:cover;clip-path:polygon(50% 0,100% 19%,100% 81%,50% 100%,0 81%,0 19%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .mood:hover img,.mood:focus-visible img{transform:scale(1.08)}
-.mood b{display:block;margin-top:16px;font-weight:500;font-size:20px;text-align:center}
+.mood b{display:block;margin-top:14px;font-family:var(--display);font-weight:340;font-size:27px;line-height:1.1;letter-spacing:-.01em;color:var(--gold2);text-align:center}
 .mood span{display:block;color:var(--mute);font-size:15px;line-height:1.45;text-align:center;max-width:24ch;margin:4px auto 0}
 .restyle{font-size:14px;color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(217,168,95,.5);padding:4px 0;white-space:nowrap;margin-right:8px}
 .restyle:hover{border-color:var(--gold)}
@@ -794,11 +793,11 @@ html.sev-film{overflow:hidden}
   <div class="smp-top"><div><h2 class="d h2">Automation is a washing machine <em>for your business.</em></h2>
     <p class="smp-lead">You put the clothes in, press a button and get on with your life. You don’t stand there turning the water by hand.</p>
     <p class="smp-lead">We build the same thing for phone calls, orders, bookings and bills. You press the button. The small jobs do themselves.</p></div>
-    <div class="smp-art" data-washer></div></div>
+    <div class="smp-art"><video data-washer muted loop playsinline preload="none" poster="media/gold/washer.webp" width="720" height="840" aria-label="A gold washing machine turning a phone, messages, bills and a calendar"></video><b data-o="t" aria-hidden="true">20 jobs</b></div></div>
   <div class="smp-words">
-    <div><h3>Automation</h3><p>A small job that finishes itself.</p><p class="eg">Someone fills in your form at midnight. They get a reply and a booking. You were asleep.</p></div>
-    <div><h3>AI helper</h3><p>A computer program that can read, write and talk, like a new team member who has learnt your rules. Some people call it an “AI agent”.</p><p class="eg">A customer asks, “Do you have it in blue?” It checks, and answers.</p></div>
-    <div><h3>A team of helpers</h3><p>Several helpers with one job each, passing work along, like a kitchen. Some people call it a “multi-agent system”.</p><p class="eg">One takes the order, one checks the stock, one sends the bill.</p></div>
+    <div><img src="media/gold/job.webp" alt="" width="400" height="362" loading="lazy"><h3>Automation</h3><p>A small job that finishes itself.</p><p class="eg">Someone fills in your form at midnight. They get a reply and a booking. You were asleep.</p></div>
+    <div><img src="media/gold/helper.webp" alt="" width="400" height="362" loading="lazy"><h3>AI helper</h3><p>A computer program that can read, write and talk, like a new team member who has learnt your rules. Some people call it an “AI agent”.</p><p class="eg">A customer asks, “Do you have it in blue?” It checks, and answers.</p></div>
+    <div><img src="media/gold/team.webp" alt="" width="400" height="362" loading="lazy"><h3>A team of helpers</h3><p>Several helpers with one job each, passing work along, like a kitchen. Some people call it a “multi-agent system”.</p><p class="eg">One takes the order, one checks the stock, one sends the bill.</p></div>
   </div>
   <div class="smp-calc"><div class="smp-in"><h3>How much of your life goes into small jobs?</h3>
     <label>Small jobs a day <output data-o="n">20</output><input type="range" min="2" max="80" value="20" data-r="n" aria-label="Small jobs a day"></label>
@@ -835,12 +834,12 @@ html.sev-film{overflow:hidden}
   <div class="wrap" style="width:100%">
     <div class="sec-h"><div><p class="label reveal">Where should we start?</p><h2 class="d h2 reveal" style="max-width:14ch">Tell us what you need. <em>We'll show you the way.</em></h2></div><p class="lede reveal" style="max-width:38ch">Whether you're curious about AI or ready to build, there's a page made for you.</p></div>
     <div class="spin cover" data-scroll data-title="Where to start" aria-label="Where to start"><div class="spin-track">
-      <div class="spin-it"><a class="door" href="ai-for-business.html"><span class="dph" style="background-image:url(media/together.webp)"></span><span class="label">New to AI</span><span class="q">What can AI actually do for my business?</span><span class="a">Plain-language answers for your industry. No jargon, no pressure.</span><span class="go">Explore <i>→</i></span></a></div>
-      <div class="spin-it"><a class="door" href="automations.html"><span class="dph" style="background-image:url(media/studio.webp)"></span><span class="label">Save time</span><span class="q">I want the boring work to do itself.</span><span class="a">AI helpers for the calls, messages, bookings and bills that eat your day.</span><span class="go">See automations <i>→</i></span></a></div>
-      <div class="spin-it"><a class="door" href="custom.html"><span class="dph" style="background-image:url(media/forge.webp)"></span><span class="label">Build something</span><span class="q">I need something made just for us.</span><span class="a">Your own software, built around the way you already work.</span><span class="go">Custom systems <i>→</i></span></a></div>
-      <div class="spin-it"><a class="door" href="websites.html"><span class="dph" style="background-image:url(media/atelier.webp)"></span><span class="label">Be seen</span><span class="q">I want a website people remember.</span><span class="a">Sites that feel like a place, with booking built in.</span><span class="go">Websites <i>→</i></span></a></div>
-      <div class="spin-it"><a class="door" href="products.html"><span class="dph" style="background-image:url(media/stocksage.webp)"></span><span class="label">Our products</span><span class="q">Show me what SEVORA has built.</span><span class="a">ClinicFlow for clinics, Astra for students, FuelFlow for you.</span><span class="go">Products <i>→</i></span></a></div>
-      <div class="spin-it"><a class="door" href="contact.html"><span class="dph" style="background-image:url(media/ember.webp)"></span><span class="label">Not sure yet</span><span class="q">I just want to talk to someone.</span><span class="a">Tell us what's slowing you down. A person replies within one working day.</span><span class="go">Start a conversation <i>→</i></span></a></div>
+      <div class="spin-it"><a class="door" href="ai-for-business.html"><span class="dph" data-bg="media/together.webp"></span><span class="label">New to AI</span><span class="q">What can AI actually do for my business?</span><span class="a">Plain-language answers for your industry. No jargon, no pressure.</span><span class="go">Explore <i>→</i></span></a></div>
+      <div class="spin-it"><a class="door" href="automations.html"><span class="dph" data-bg="media/studio.webp"></span><span class="label">Save time</span><span class="q">I want the boring work to do itself.</span><span class="a">AI helpers for the calls, messages, bookings and bills that eat your day.</span><span class="go">See automations <i>→</i></span></a></div>
+      <div class="spin-it"><a class="door" href="custom.html"><span class="dph" data-bg="media/forge.webp"></span><span class="label">Build something</span><span class="q">I need something made just for us.</span><span class="a">Your own software, built around the way you already work.</span><span class="go">Custom systems <i>→</i></span></a></div>
+      <div class="spin-it"><a class="door" href="websites.html"><span class="dph" data-bg="media/atelier.webp"></span><span class="label">Be seen</span><span class="q">I want a website people remember.</span><span class="a">Sites that feel like a place, with booking built in.</span><span class="go">Websites <i>→</i></span></a></div>
+      <div class="spin-it"><a class="door" href="products.html"><span class="dph" data-bg="media/stocksage.webp"></span><span class="label">Our products</span><span class="q">Show me what SEVORA has built.</span><span class="a">ClinicFlow for clinics, Astra for students, FuelFlow for you.</span><span class="go">Products <i>→</i></span></a></div>
+      <div class="spin-it"><a class="door" href="contact.html"><span class="dph" data-bg="media/ember.webp"></span><span class="label">Not sure yet</span><span class="q">I just want to talk to someone.</span><span class="a">Tell us what's slowing you down. A person replies within one working day.</span><span class="go">Start a conversation <i>→</i></span></a></div>
     </div></div>
     <div class="five-h reveal"><p class="label">What SEVORA builds</p><p class="five-l">Four services, one studio. Every live one has a working demo you can try.</p></div>
     <div class="five" data-hscroll>
@@ -996,13 +995,13 @@ html.sev-film{overflow:hidden}
   <div class="wrap">
     <div class="head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px"><div><p class="label reveal">Our alter egos</p><h2 class="d h2 reveal" style="margin-top:16px;max-width:14ch">One SEVORA. <em>Eight personalities.</em></h2></div><p class="lede reveal" style="max-width:42ch">This golden one is the original. The other seven say the same things in their own way: one whispers, one shouts, one only comes out at night. Tap the one that feels like you.</p></div>
     <div class="moods">
-      <a class="mood" href="styles.html?style=remix"><i><img src="media/styles/remix.webp" alt="" loading="lazy" width="480" height="640"></i><b>Remix</b><span>All of them at once. Can’t sit still.</span></a>
-      <a class="mood" href="styles.html?style=quiet"><i><img src="media/styles/quiet.webp" alt="" loading="lazy" width="480" height="640"></i><b>Quiet</b><span>Says little. Means all of it.</span></a>
-      <a class="mood" href="styles.html?style=press"><i><img src="media/styles/press.webp" alt="" loading="lazy" width="480" height="640"></i><b>Press</b><span>Old soul. Tells everything as a headline.</span></a>
-      <a class="mood" href="styles.html?style=loud"><i><img src="media/styles/loud.webp" alt="" loading="lazy" width="480" height="640"></i><b>Loud</b><span>Gen Z. Has a supercar. Won’t calm down.</span></a>
-      <a class="mood" href="styles.html?style=noir"><i><img src="media/styles/noir.webp" alt="" loading="lazy" width="480" height="640"></i><b>Noir</b><span>Night owl. Talks like an old film.</span></a>
-      <a class="mood" href="styles.html?style=kyoto"><i><img src="media/styles/kyoto.webp" alt="" loading="lazy" width="480" height="640"></i><b>Japan</b><span>Patient and gentle, until the neon comes on.</span></a>
-      <a class="mood" href="styles.html?style=tide"><i><img src="media/styles/tide.webp" alt="" loading="lazy" width="480" height="640"></i><b>Tide</b><span>Already living in the year after next.</span></a>
+      <a class="mood" href="styles.html?style=remix"><i><img src="media/styles/gold/remix.webp" alt="" loading="lazy" width="480" height="640"></i><b>Remix</b><span>All of them at once. Can’t sit still.</span></a>
+      <a class="mood" href="styles.html?style=quiet"><i><img src="media/styles/gold/quiet.webp" alt="" loading="lazy" width="480" height="640"></i><b>Quiet</b><span>Says little. Means all of it.</span></a>
+      <a class="mood" href="styles.html?style=press"><i><img src="media/styles/gold/press.webp" alt="" loading="lazy" width="480" height="640"></i><b>Press</b><span>Old soul. Tells everything as a headline.</span></a>
+      <a class="mood" href="styles.html?style=loud"><i><img src="media/styles/gold/loud.webp" alt="" loading="lazy" width="480" height="640"></i><b>Loud</b><span>Gen Z. Has a supercar. Won’t calm down.</span></a>
+      <a class="mood" href="styles.html?style=noir"><i><img src="media/styles/gold/noir.webp" alt="" loading="lazy" width="480" height="640"></i><b>Noir</b><span>Night owl. Talks like an old film.</span></a>
+      <a class="mood" href="styles.html?style=kyoto"><i><img src="media/styles/gold/kyoto.webp" alt="" loading="lazy" width="480" height="640"></i><b>Japan</b><span>Patient and gentle, until the neon comes on.</span></a>
+      <a class="mood" href="styles.html?style=tide"><i><img src="media/styles/gold/tide.webp" alt="" loading="lazy" width="480" height="640"></i><b>Tide</b><span>Already living in the year after next.</span></a>
     </div>
   </div>
 </section>
@@ -1204,14 +1203,17 @@ if(ost){const sec=ost.closest('.origin'),caps=[...sec.querySelectorAll('.o-cap')
     row(W1,SH*.5-h*1.02,K1,0);row(W2,SH*.5+h*.02,K2,3);
     let tx=(SW-w3)/2;const tgt=[...'SEVORA'].map(c=>{const p=tx;tx+=meas(c)[0];return p});
     L.forEach(o=>{o.tx=o.k>=0?tgt[o.k]:o.x;o.ty=SH*.5-h*.5;o.sp.style.left=o.x+'px';o.sp.style.top=o.y+'px';o.rx=(Math.random()-.5)*160;o.ry=-60-Math.random()*120});}
-  build();SEVresize(build);document.fonts&&document.fonts.ready.then(build);
-  const E=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  drawOrigin=()=>{const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;if(r.bottom<0||r.top>innerHeight)return;const p=reduce?1:Math.max(0,Math.min(1,-r.top/span));
-    const fade=E(Math.max(0,Math.min(1,(p-.3)/.25))),fly=E(Math.max(0,Math.min(1,(p-.5)/.3)));
-    for(const o of L){if(o.k<0){o.sp.style.opacity=1-fade;if(!TOUCH)o.sp.style.filter=`blur(${fade*10}px)`;o.sp.style.transform=`translate(${o.rx*fade}px,${o.ry*fade}px)`}
-      else{o.sp.style.transform=`translate(${(o.tx-o.x)*fly}px,${(o.ty-o.y)*fly}px) scale(${1+fly*.12})`}}
-    ost.classList.toggle('done',fly>.98);
-    caps.forEach(c=>{const [a,b]=c.dataset.r.split(',').map(Number);c.classList.toggle('on',p>=a&&p<b)})}}
+  let AN=[],TM=[],played=false;
+  const say=k=>caps.forEach((c,i)=>c.classList.toggle('on',i===k));
+  function rest(){AN.forEach(a=>a.cancel());AN=[];TM.forEach(clearTimeout);TM=[];played=false;ost.classList.remove('done');say(0)}
+  function end(){played=true;L.forEach(o=>{o.sp.style.opacity=o.k<0?0:1;if(o.k>=0)o.sp.style.transform=`translate(${o.tx-o.x}px,${o.ty-o.y}px) scale(1.12)`});ost.classList.add('done');say(2)}
+  function play(){if(played)return;played=true;say(0);
+    TM.push(setTimeout(()=>say(1),1300),setTimeout(()=>say(2),2900),setTimeout(()=>ost.classList.add('done'),3300));
+    L.forEach((o,n)=>{if(o.k<0)AN.push(o.sp.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translate(${o.rx}px,${o.ry}px) scale(.8)`}],{duration:1100,delay:1500+(n%7)*60,easing:'cubic-bezier(.5,0,.8,.4)',fill:'both'}));
+      else AN.push(o.sp.animate([{transform:'none'},{transform:`translate(${o.tx-o.x}px,${o.ty-o.y}px) scale(1.12)`}],{duration:1300,delay:2050+o.k*70,easing:'cubic-bezier(.65,0,.2,1)',fill:'both'}))})}
+  const again=()=>{const was=played;rest();build();if(was||reduce)end()};
+  again();SEVresize(again);document.fonts&&document.fonts.ready.then(again);
+  if(!reduce)new IntersectionObserver(es=>{const e=es[es.length-1];if(e.isIntersecting&&e.intersectionRatio>.55)play();else if(!e.isIntersecting){rest();L.forEach(o=>{o.sp.style.opacity='';o.sp.style.transform=''})}},{threshold:[0,.6]}).observe(ost)}
 /* product chapters: progress for photo-first reveal */
 const vis=[...document.querySelectorAll('.visual')];
 /* photo assembly: the image is first drawn by gold dots flying in from the world, then resolves into the real photo */
@@ -1370,10 +1372,11 @@ document.querySelectorAll('[data-hscroll]').forEach(row=>{
   let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;move()})},{passive:true});
   addEventListener('load',size);SEVresize(size);setTimeout(size,700);setTimeout(size,2000)})})();
 </script>
+<script>(()=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.backgroundImage=`url(${e.target.dataset.bg})`;o.unobserve(e.target)}}),{rootMargin:'900px 1400px'});document.querySelectorAll('.dph[data-bg]').forEach(e=>o.observe(e))})();</script>
 <script type="module">
 /* ---------- the world: a still core inside a field that keeps re-forming ---------- */
 let THREE;
-try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){document.documentElement.classList.add('fallback')}
+try{THREE=await import('./vendor/three-0.160.0.module.min.js')}catch(e){document.documentElement.classList.add('fallback')}
 if(THREE){
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=document.getElementById('world');
@@ -1550,7 +1553,7 @@ const cmat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uCol:{value:new T
   vec3 base=vec3(.045,.04,.036);vec3 key=vec3(1.,.95,.86)*pow(max(dot(vN,normalize(vec3(-.5,.7,.6))),0.),18.)*.55;
   vec3 col=base+key+uCol*f*1.35+uCol*band*f*.35+vec3(.6,.62,1.)*pow(f,5.)*.25;gl_FragColor=vec4(col,1.);}`});
 /* the centrepiece: our five-hexagon mark as a gold medallion that turns gently (replaces the old planet) */
-const markTex=new THREE.TextureLoader().load('media/brand/sevora-mark.png');markTex.colorSpace=THREE.SRGBColorSpace;markTex.anisotropy=4;
+const markTex=new THREE.TextureLoader().load('media/brand/sevora-mark.webp');markTex.colorSpace=THREE.SRGBColorSpace;markTex.anisotropy=4;
 const sphere=new THREE.Mesh(new THREE.PlaneGeometry(1.86,2.3),new THREE.MeshBasicMaterial({map:markTex,transparent:true,opacity:mobile?.38:1,depthWrite:false,side:THREE.DoubleSide}));core.add(sphere);
 const shine=new THREE.Mesh(sphere.geometry,new THREE.MeshBasicMaterial({map:markTex,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));sphere.add(shine);   // a second, additive copy makes the gold glow
 const heroEl=document.getElementById('hero');let heroIn=false,auraT=-9;
@@ -1576,7 +1579,7 @@ let pmx=-9,pmy=-9,lastMove=-9;addEventListener('pointermove',e=>{tmx=e.clientX/i
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3(),ndc=new THREE.Vector2();
 function size(){const W=cv.clientWidth||innerWidth,H=cv.clientHeight||innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}(window.SEVresize||(f=>addEventListener('resize',f)))(size);size();
 const cA=new THREE.Color(),cB=new THREE.Color(),tmp=new THREE.Color();
-const clock=new THREE.Clock();let shown=0,SB=0;const SZ0=pmat.uniforms.uSize.value;
+const clock=new THREE.Clock();let shown=0,SB=0;let SZ0=pmat.uniforms.uSize.value;const SZB=SZ0/PR;
 function frame(){
   const t=clock.getElapsedTime(),target=posAt();refreshStages(t);
   const dt=Math.min(.1,t-(frame.last||t));frame.last=t;fpos+=reduce?target-fpos:Math.max(-3*dt,Math.min(3*dt,(target-fpos)*(1-Math.exp(-dt*4.5))));
@@ -1618,6 +1621,8 @@ u.uSize.value=SZ0*(1+(mobile?-.22:.95*wf)*SB*rr+SB*1.3*(1-rr)*(1-rr))}
   {const q=Math.min(1,window.SEVORA_ASC||0);lmat.uniforms.uQ.value=.05+q*.98;nmat.uniforms.uQ.value=.05+q*.98;
    net.position.y=(mobile?2.6:3.3)-q*(mobile?5.2:6.6);net.rotation.y=0;net.rotation.x=0;
    const w=Math.max(0,Math.min(1,(q-.55)/.45));clrT.copy(clr0).lerp(clr1,w*w);renderer.setClearColor(clrT,1);}
+  if(frame.n>2&&document.documentElement.classList.contains('sev-film')){requestAnimationFrame(frame);return}   // the opening film covers everything: leave the phone free to play it smoothly
+  frame.n=(frame.n||0)+1;frame.s=(frame.s||0)+Math.min(dt,.1);frame.c=(frame.c||0)+1;if(frame.c>=45){if(frame.s/45>.021&&PR>.7&&frame.n>90){PR=Math.max(.7,PR*.82);renderer.setPixelRatio(PR);size();SZ0=SZB*PR}frame.s=0;frame.c=0}   // slower than 48 frames a second: draw fewer pixels
   renderer.render(scene,cam);requestAnimationFrame(frame)}
 frame();
 }}
@@ -1641,7 +1646,7 @@ frame();
   function fit(){const top=navH();v.style.top=top+'px';v.style.height=(innerHeight-top)+'px'}fit();addEventListener('resize',fit);
   v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');   // phones only autoplay silent, inline video
   const vb=document.getElementById('swordbg');
-  if(vb){vb.muted=true;vb.playsInline=true;vb.setAttribute('playsinline','');vb.src='media/sword/sword-'+(phone?'m':'d')+'.mp4';if(phone)vb.remove()}
+  if(vb&&phone)vb.remove();else if(vb){vb.muted=true;vb.playsInline=true;vb.setAttribute('playsinline','');vb.src='media/sword/sword-d.mp4'}   // the soft backdrop is for wide screens only; on phones it used to download the film twice
   v.addEventListener('playing',()=>{if(vb&&vb.isConnected){vb.playbackRate=v.playbackRate;vb.currentTime=v.currentTime;vb.play().catch(()=>{})}},{once:true});
   v.poster='media/sword/poster-'+(phone?'m':'d')+'.webp';v.src='media/sword/sword-'+(phone?'m':'d')+'.mp4';
   document.documentElement.classList.add('sev-film');

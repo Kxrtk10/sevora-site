@@ -41,10 +41,25 @@ export const showing = k => WORDS[k].show.map(s => [...TEAMS, ...WORK, ...OWN].f
 const card = (href, img, n, p, go, cls = '', st = '') => `<a class="ti ${cls}" href="${href}"${BASE ? ' target="_blank" rel="noopener"' : ''}><img src="${img}" alt="" width="960" height="600" loading="lazy"><b>${n}</b><span>${p}${st ? ` <small>${st}</small>` : ''}</span><i>${go}</i></a>`;
 const gallery = k => { const T = WORDS[k]; return `<section class="hub" id="all"><h2>${T.auto[0]}</h2><p>${T.auto[1]}</p><nav aria-label="What we make"><a href="#try">AI helpers</a><a href="#sites">Websites</a><a href="#ours">Our products</a></nav></section>
   <section class="try" id="try"><h2>${T.ai[0]}</h2><div class="tl">${TRY.map(([h, i, n], q) => card(BASE + h, `media/teams/${i}.webp`, n, T.ai[q + 1], 'Try it', q ? '' : 'lead')).join('')}</div></section>
-  <section class="try pics" id="sites"><h2>${T.web}</h2><div class="tl">${WORK.map(w => card(w.href, w.img, w.n, w.p, 'Walk in')).join('')}</div></section>
-  <section class="try pics" id="ours"><h2>${T.mine}</h2><div class="tl">${OWN.map((w, i) => card(w.href, w.img, w.n, T.own[i], 'Take a look', '', w.st)).join('')}</div></section>
+  <section class="try pics" id="sites"><div class="pin"><h2>${T.web}</h2><div class="tl">${WORK.map(w => card(w.href, w.img, w.n, w.p, 'Walk in')).join('')}</div></div></section>
+  <section class="try pics" id="ours"><div class="pin"><h2>${T.mine}</h2><div class="tl">${OWN.map((w, i) => card(w.href, w.img, w.n, T.own[i], 'Take a look', '', w.st)).join('')}</div></div></section>
   <section class="say1"><p>${T.q}</p></section>`; };
 
+/* phones: the row holds still and its cards slide past as you scroll down, so nobody has to find them by swiping. A sideways swipe works too. */
+export function slide(tail) {
+  if (innerWidth > 760 || matchMedia('(prefers-reduced-motion:reduce)').matches) return () => {};
+  const rows = [...tail.querySelectorAll('.pics')].map(sec => ({ sec, pin: sec.firstElementChild, tl: sec.querySelector('.tl'), d: 0, x: -1 }));
+  function size() { rows.forEach(o => { o.sec.style.height = ''; o.sec.classList.add('slides'); const h = o.pin.offsetHeight; o.d = o.tl.scrollWidth - innerWidth; if (h > innerHeight - 64 || o.d < 20) { o.sec.classList.remove('slides'); o.tl.style.transform = ''; o.d = 0; return; } o.top = Math.max(64, (innerHeight - h) / 2); o.pin.style.top = o.top + 'px'; o.sec.style.height = o.sec.offsetHeight + o.d + 'px'; o.run = o.sec.offsetHeight - h - parseFloat(getComputedStyle(o.sec).paddingTop) - parseFloat(getComputedStyle(o.sec).paddingBottom); }); move(); }
+  function move() { rows.forEach(o => { if (!o.d) return; const x = Math.round(Math.min(1, Math.max(0, (o.top - o.sec.getBoundingClientRect().top - parseFloat(getComputedStyle(o.sec).paddingTop)) / o.run)) * o.d); if (x !== o.x) { o.x = x; o.tl.style.transform = `translate3d(${-x}px,0,0)`; } }); }
+  let raf = 0; const on = () => { raf = raf || requestAnimationFrame(() => { raf = 0; move(); }); };
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', size); rows.forEach(o => {
+    let a = null; o.tl.addEventListener('touchstart', e => { a = [e.touches[0].clientX, e.touches[0].clientY, scrollY]; }, { passive: true });
+    o.tl.addEventListener('touchmove', e => { if (!a || !o.d) return; const dx = e.touches[0].clientX - a[0], dy = e.touches[0].clientY - a[1]; if (Math.abs(dx) > Math.abs(dy)) scrollTo({ top: a[2] - dx * o.run / o.d, behavior: 'instant' }); }, { passive: true });
+    o.tl.addEventListener('focusin', e => { if (o.d && e.target.matches(':focus-visible')) scrollTo({ top: scrollY + (Math.min(o.d, e.target.offsetLeft - 20) - o.x) * o.run / o.d, behavior: 'instant' }); });
+  });
+  size(); const t = setTimeout(size, 900); document.fonts && document.fonts.ready.then(size);
+  return () => { removeEventListener('scroll', on); removeEventListener('resize', size); clearTimeout(t); };
+}
 /* the words that matter most, said in every style */
 export const MOTTO = 'Your constant in an evolving world';
 export const WHAT = 'AI helpers, websites and products for any business.';
@@ -160,7 +175,8 @@ function paint(key, kit) {
     root.innerHTML = `<h1 class="sr">SEVORA, a product studio in Hyderabad</h1><section class="film" style="height:${ctx.small ? m.len[1] : m.len[0]}vh"><div class="stage"><div class="scene" data-w="${key}"></div></div></section>`;
     sec = root.querySelector('.film'); scene = m.scene(root.querySelector('.scene'), ctx);
   }
-  root.append(tail); const extra = m.wire && m.wire(root, ctx);
+  root.append(tail); const extra = m.wire && m.wire(root, ctx), unslide = slide(tail);
+  const tint = setInterval(() => { for (const e of document.elementsFromPoint(3, 78)) { if (e.closest('.bar')) continue; const c = getComputedStyle(e).backgroundColor; if (/^rgb\(/.test(c)) { const mt = document.querySelector('meta[name=theme-color]'); if (mt.content !== c) mt.content = c; return; } } }, 350);
   const say = o => { const k = JSON.stringify(o); if (k === tone) return; tone = k; for (const n in o) bar.style.setProperty('--' + n, o[n]); };
   live = {
     talk() { const f = tail.querySelector('#talk') || root.querySelector('#talk'); if (sec && sec.contains(f)) glide(sec.offsetHeight - innerHeight); else glide(f.getBoundingClientRect().top + scrollY - 40); },
@@ -172,9 +188,10 @@ function paint(key, kit) {
       if (!gone || Math.abs(goal - s) > .001) say(scene.set(s, t, dt, goal - s) || {});
       if (gone && m.tailTone) say(m.tailTone);
     },
-    destroy() { scene && scene.destroy && scene.destroy(); extra && extra(); }
+    destroy() { scene && scene.destroy && scene.destroy(); extra && extra(); unslide(); clearInterval(tint); }
   };
-  document.querySelector('meta[name=theme-color]').content = STYLES[key].b;
+  // the strip behind the phone's clock takes the colour of whatever is at the top of the page
+  const meta = document.querySelector('meta[name=theme-color]'); meta.content = STYLES[key].b;
   $('cur').textContent = STYLES[key].n; $('say').textContent = STYLES[key].n + ' SEVORA';
   live.resize(); const me = live; [350, 1400].forEach(d => setTimeout(() => { if (live === me) live.resize(); }, d));   // measure again once fonts have settled
 }
