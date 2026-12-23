@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09">
 <script>var SEVORA_WA="919849013025";</script>
+<script src="embed.js"></script>
 <script src="ai-web.js"></script>
 </head>
 <body>
@@ -610,8 +611,9 @@ $('#myF').onsubmit=async e=>{e.preventDefault();const q=$('#myIn').value.trim();
       report:{title:'Your day, example',rows:[['Revenue',inr(rev)],[unit[0].toUpperCase()+unit.slice(1),String(ord)],['Problems caught early',String(pr)]],tom:'These are example numbers. In your own setup they come from your real sales, calls and bookings.'},
       did:Object.keys(mins).filter(i=>mins[i]).map(i=>[ag[i][3],ag[i][1],mins[i]])};
     if(!$('#pick [data-b=mine]')){const n=$('#pick button').cloneNode(true);n.dataset.b='mine';$('#pick').append(n)}$('#pick [data-b=mine]').textContent='Yours';
-    ownMsg('');setBiz('mine');started=true;$('#stage').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(play,500)}
+    window.SEV_APP&&SEV_APP.send('done',{title:`Planned a day for ${BIZ.mine.name}`,detail:`${ev.length} events across 8 agents`});ownMsg('');setBiz('mine');started=true;$('#stage').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(play,500)}
   catch(err){ownMsg(aiErr(err))}b.disabled=false};
+window.SEV_APP&&SEV_APP.on('profile',p=>{const t=[p.type||p.name,p.where].filter(Boolean).join(' in ');if(t&&!$('#myIn').value)$('#myIn').value=t.slice(0,160)});
 if(AI)AI.limits().then(l=>{$('#own').hidden=!l.tools});
 let k0='cafe';try{k0=new URL(location.href).searchParams.get('biz')||'cafe'}catch(e){}
 setBiz(k0);contact();

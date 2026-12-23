@@ -10,7 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Geist:wght@400..650&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="film.css">
+<script src="embed.js"></script>
 <script src="ai-web.js"></script>
+<script src="prompts.js"></script>
 <script>var SEVORA_WA="919849013025";</script>
 <style>
 /* Layout: a working desk read top to bottom in three real steps. The signature is the edit trail: the critic strikes the first draft and the writer replaces it in view. */
@@ -138,23 +140,25 @@ $('#proF').onsubmit=async e=>{e.preventDefault();const notes=$('#notes').value.t
     let d=str((await AI.json(`You are the Writer. ${CH[ch]} ${LAW}${care}\n${ctx}\nBest angle: ${str(f.angle)}\n\nJSON: {"message":"the full message, with \\n for line breaks, signed with the seller's name"}`)).message,1600);
     if(!d)throw 0;let c,round=0;
     while(true){if(id!==run)return;line('Critic',round?'Checking the rewrite':'Reading it as the person who’d receive it');
-      c=await AI.json(`You are the Critic: the busy person receiving this ${ch} message, and also a strict fact-checker. 9 or 10 means you would reply. Most first drafts deserve 5 to 7.\n${ctx}\n\nMESSAGE:\n"""${d}"""\n\nCheck: is every claim supported by the notes or the seller's own words? Is it about them or about the seller? Is the ask small? Does it sound human? JSON: {"score":0-10,"unsupported":["any claim not supported, copied exactly"],"problem":"the biggest weakness, max 24 words","fix":"what to change, max 24 words"}`);
+      c=await AI.json(SEVPrompts.critic(ctx,ch,d));
       if(id!==run)return;const bad=arr(c.unsupported).map(x=>str(x,140)).filter(x=>x&&d.toLowerCase().includes(x.toLowerCase())),s=num(c.score);
       if((s>=8&&!bad.length)||round>=2){line('Critic',`Final score ${s} out of 10${bad.length?', with a claim to check':''}`,1);c.bad=bad;c.s=s;break}
       put(`<div class="draft old"><p class="small mute">Draft ${round+1}, scored ${s} out of 10</p><p class="body">${strike(d,bad)}</p><p class="crit">${bad.length?`Not backed up: “${esc(bad[0])}”. `:''}${esc(str(c.problem))}</p></div>`);
       line('Writer',`Rewriting, round ${round+2}`);
       const n=str((await AI.json(`You are the Writer. Rewrite this message so the Critic would reply. ${CH[ch]} ${LAW}${care}\n${ctx}\n\nCURRENT:\n"""${d}"""\nCRITIC: ${str(c.problem)} FIX: ${str(c.fix)}${bad.length?`\nREMOVE these unsupported claims: ${bad.join(' | ')}`:''}\n\nJSON: {"message":"the full rewritten message"}`)).message,1600);if(n)d=n;round++}
     line('Writer',round?`Done after ${round} rewrite${round>1?'s':''}`:'First draft passed',1);
-    put(`<div class="draft final"><p class="small ok">Ready for you, scored ${c.s} out of 10</p>${c.bad.length?`<p class="crit">Check this before sending: “${esc(c.bad[0])}”</p>`:''}<textarea id="fin" aria-label="Final message, editable">${esc(d)}</textarea><div class="row"><button class="btn primary" type="button" id="copy">Approve and copy</button><span class="small mute" id="cp">${made?'This prospect is made up, so there’s nobody to send it to.':'You send it yourself.'}</span></div></div>`);
+    put(`<div class="draft final"><p class="small ok">Ready for you, scored ${c.s} out of 10</p>${c.bad.length?`<p class="crit">Check this before sending: “${esc(c.bad[0])}”</p>`:''}<textarea id="fin" aria-label="Final message, editable">${esc(d)}</textarea><div class="row"><button class="btn primary" type="button" id="copy">Approve and copy</button>${window.SEV_APP?'<button class="btn" type="button" id="prac">Practise pitching them</button>':''}<span class="small mute" id="cp">${made?'This prospect is made up, so there’s nobody to send it to.':'You send it yourself.'}</span></div></div>`);
+    window.SEV_APP&&SEV_APP.send('done',{title:`${ch} message written`,detail:`Fit ${sc} out of 10, message scored ${c.s}`,notes,text:d});
     if(ch!=='Reddit'){line('Follow-up','Planning what to do if they don’t reply');
       const u=await AI.json(`You are the Follow-up agent. The seller sent this ${ch} message:\n"""${d}"""\n${ctx}\n${LAW}${care}\nWrite 2 short follow-ups for no reply. Each adds something new and useful, no guilt, no "just checking in". The second closes politely for good. JSON: {"f":[{"day":days after the first message,"text":"max 45 words"}]}`);if(id!==run)return;
       const l=arr(u.f).slice(0,2);line('Follow-up',`${l.length} follow-ups ready, then stop`,1);put(l.map(x=>`<div class="fu"><b>Day ${Math.max(2,Math.min(21,Math.round(+x.day||4)))}</b><p>${esc(str(x.text,500))}</p></div>`).join(''))}
   }catch(err){if(id===run){$$('#crew .spin').forEach(x=>x.remove());put(`<p class="msg">${esc(why(err))}</p>`)}}
   if(id===run)busy($('#proB'),false)};
-$('#work').onclick=async e=>{if(e.target.id!=='copy')return;const t=$('#fin');try{await navigator.clipboard.writeText(t.value);$('#cp').textContent='Copied. Paste it where you’ll send it.'}catch(x){t.select();$('#cp').textContent='Selected. Copy it from here.'}};
+window.SEV_APP&&SEV_APP.on('profile',p=>{const set=(id,v)=>{if(v&&!$(id).value)$(id).value=v};set('#sell',p.sell);set('#where',p.where);set('#me',[p.me,p.name].filter(Boolean).join(', '))});
+$('#work').onclick=async e=>{if(e.target.id==='prac'){SEV_APP.send('handoff',{to:'pitch',notes:$('#notes').value.trim()});return}if(e.target.id!=='copy')return;const t=$('#fin');try{await navigator.clipboard.writeText(t.value);$('#cp').textContent='Copied. Paste it where you’ll send it.'}catch(x){t.select();$('#cp').textContent='Selected. Copy it from here.'}};
 if(window.SEVORA_WA)$('#waBtn').href=`https://wa.me/${SEVORA_WA}?text=${encodeURIComponent('Hi SEVORA, I tried Growth Desk and would like to know more.')}`;
 })();
 </script>
-<script type="module" src="film.js"></script>
+<script type="module">if(!window.SEV_APP)import("./film.js")</script>
 </body>
 </html>

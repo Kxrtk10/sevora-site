@@ -1,7 +1,7 @@
 /* SEVORA scroll reel: plays a filmed camera move as you scroll. Used by Business Autopilot and Decision Desk.
    <div class="film" data-reel="autopilot" data-n="120" data-fit=".7">. If a frame isn't here yet, the nearest one is shown. */
 (() => {
-  const box = document.querySelector('[data-reel]'); if (!box) return;
+  const box = document.querySelector('[data-reel]'); if (!box || window.SEV_APP) return;
   const cv = box.querySelector('canvas'), g = cv.getContext('2d'), stage = box.querySelector('.stage3d'), chs = [...box.querySelectorAll('.ch3d')], marks = [...box.querySelectorAll('[data-at]')], bar = box.querySelector('.bar3d i');
   const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, SMALL = innerWidth < 820, N = +box.dataset.n, FIT = +box.dataset.fit || .7, img = new Array(N), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const PACK = window.REEL && window.REEL.map(b => URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))], { type: 'image/webp' })));

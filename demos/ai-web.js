@@ -3,6 +3,7 @@
    The demo's tools (book a slot, add to order...) still run here in the browser.
    If the AI can't be reached, the demo quietly falls back to its built-in demo mode. */
 (() => {
+  if (window.SEV_APP) return; // inside the SEVORA app, the app itself talks to the AI
   const API = 'https://sevora-core.onrender.com';
   const SITE = (location.pathname.split('/').pop() || '').replace('.html', '');
 

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09">
 <script>var SEVORA_WA="919849013025";</script>
+<script src="embed.js"></script>
 <script src="ai-web.js"></script>
 </head>
 <body>
@@ -583,7 +584,7 @@ async function ask(q){q=String(q).trim();if(!q||S.asking)return;S.asking=true;$(
     if(pre&&!(live&&!pre)){for(const [a,t] of [['coord','Split the question for research, finance and risk'],['research','Pulled your sales, costs and local data'],['finance','Worked out cost, impact and payback'],['risk','Modelled the worst case'],['coord','Wrote the recommendation']]){agState(a,'work',t);pulse(a==='coord'?'coord':a,a==='coord'?'research':'coord');await sleep(700);agState(a,'',AG.find(g=>g.id===a).r);log(a,t)}card={...pre.a}}
     else if(live){card=await liveAnalysis(q,log)}
     else{$('#w-'+id).remove();$('#askNote').textContent='On this public page the network answers the prepared questions above. In your own Decision Desk, any question gets a full analysis on your data.';S.asking=false;return}
-    card.id=id;S.extra[id]=card;$('#w-'+id).outerHTML=cardHTML(card,true);feed(`The network answered: <b>${esc(q)}</b>`,'ask')
+    card.id=id;S.extra[id]=card;$('#w-'+id).outerHTML=cardHTML(card,true);feed(`The network answered: <b>${esc(q)}</b>`,'ask');window.SEV_APP&&SEV_APP.send('done',{title:q.slice(0,120),detail:`${card.verdict||'Answered'}: ${String(card.title||'').slice(0,120)}`})
   }catch(e){$('#w-'+id)?.remove();$('#askNote').textContent=e&&e.code==='rate_limited'?'The network is busy. Try again in a minute.':'That analysis didn’t finish. Try again, or pick one of the prepared questions.'}
   S.asking=false}
 let MINE=null;
@@ -670,6 +671,7 @@ $('#runBtn').onclick=()=>{if(!story.on)runReview()};$('#approveLow').onclick=()=
 $('#askF').onsubmit=e=>{e.preventDefault();if(!story.on)ask($('#askIn').value)};
 $('#preQ').innerHTML=PREPARED.map((p,i)=>`<button type="button" data-pq="${i}">${esc(p.q)}</button>`).join('');
 $('#preQ').onclick=e=>{const b=e.target.closest('[data-pq]');if(b&&!story.on)ask(PREPARED[+b.dataset.pq].q)};
+window.SEV_APP&&SEV_APP.on('profile',p=>{const t=[p.type||p.name,p.where].filter(Boolean).join(' in ');if(!t)return;$('#mType').value=t.slice(0,160);$('#mData').value=[p.facts,p.sell].filter(Boolean).join(' ').slice(0,900);$('#mUse').click();$('#askIn').blur()});
 function resetAll(){if(MINE)$('#mBack').click();S={dec:[],extra:{},reviewed:false,track:TRACK.map(t=>t.slice())};AUTO.forEach((a,i)=>a.v=[2,2,1,0,0,0][i]);drawNet();drawAgents();drawAuto();$('#feed').innerHTML='';seedFeed();
   S.dec=decisions();$('#cards').innerHTML=S.dec.map(d=>cardHTML(d)).join('');$('#answers').innerHTML='';$('#askNote').textContent='';$('#runBtn').textContent='Replay this week’s review';refreshCount();drawTrack();feed('Weekly review finished at 7:02 AM: 3 decisions are waiting for you.');apStatic()}
 function setMode(){$('#mode').classList.toggle('live',live);$('#mode').lastChild.textContent=live?'Live AI':'Demo mode';askNote();$('#mine').hidden=!live}
@@ -679,7 +681,7 @@ $('#mBack').onclick=()=>{MINE=null;$('#mineS').textContent='Use my business inst
 function contact(){const C=window.SEV_CONTACT||{};const msg=encodeURIComponent('Hi SEVORA, I saw the Decision Desk demo and would like to know more.');
   if(C.whatsapp){$('#waBtn').href=`https://wa.me/${C.whatsapp}?text=${msg}`;$('#waNum').textContent='WhatsApp: +'+C.whatsapp.replace(/^(\d{2})(\d{5})(\d+)/,'$1 $2 $3')}else{$('#waBtn').removeAttribute('href');$('#waNum').textContent='WhatsApp number coming soon'}}
 resetAll();contact();setMode();
-(async()=>{try{const inC=!!window.claude;sample=inC?await window.claude.use('sample'):(window.SevAI||null);if(sample){const lim=await sample.limits().catch(()=>null);live=inC?!!lim:!!(lim&&lim.tools)}}catch(e){live=false}setMode()})();
+(async()=>{try{const inC=!!window.claude&&!window.SEV_APP;sample=inC?await window.claude.use('sample'):(window.SevAI||null);if(sample){const lim=await sample.limits().catch(()=>null);live=inC?!!lim:!!(lim&&lim.tools)}}catch(e){live=false}setMode()})();
 })();
 </script>
 
