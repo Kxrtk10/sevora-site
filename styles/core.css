@@ -143,4 +143,4 @@ body:has(#panel:not([hidden])) #trybtn{display:none}
 .pics .tl{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(22px,5vw));padding:10px max(22px,5vw) 34px;scroll-padding-inline:max(22px,5vw);scrollbar-width:none}.pics .tl::-webkit-scrollbar{display:none}
 .pics .ti:nth-child(n){flex:0 0 78vw;scroll-snap-align:start}.pics.try{padding-bottom:40px}.pics.try h2+.tl{margin-top:22px}}
 @media(max-width:760px){.tile[aria-current=true]::after{display:none}}
-@media(max-width:760px){.slides .pin{position:sticky}.slides .tl{overflow:visible;scroll-snap-type:none;width:max-content;touch-action:pan-y;will-change:transform}.pics.slides{overflow:clip}.pics.try{padding-bottom:56px}}
+@media(max-width:760px){.slides .pin{position:sticky}.slides .tl{overflow:visible;scroll-snap-type:none;touch-action:pan-y;will-change:transform}.pics.slides{overflow:clip}.pics.try{padding-bottom:56px}}

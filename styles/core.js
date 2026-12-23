@@ -49,16 +49,18 @@ const gallery = k => { const T = WORDS[k]; return `<section class="hub" id="all"
 export function slide(tail) {
   if (innerWidth > 760 || matchMedia('(prefers-reduced-motion:reduce)').matches) return () => {};
   const rows = [...tail.querySelectorAll('.pics')].map(sec => ({ sec, pin: sec.firstElementChild, tl: sec.querySelector('.tl'), d: 0, x: -1 }));
-  function size() { rows.forEach(o => { o.sec.style.height = ''; o.sec.classList.add('slides'); const h = o.pin.offsetHeight; o.d = o.tl.scrollWidth - innerWidth; if (h > innerHeight - 64 || o.d < 20) { o.sec.classList.remove('slides'); o.tl.style.transform = ''; o.d = 0; return; } o.top = Math.max(64, (innerHeight - h) / 2); o.pin.style.top = o.top + 'px'; o.sec.style.height = o.sec.offsetHeight + o.d + 'px'; o.run = o.sec.offsetHeight - h - parseFloat(getComputedStyle(o.sec).paddingTop) - parseFloat(getComputedStyle(o.sec).paddingBottom); }); move(); }
+  // how far to slide is measured from the last card itself. Safari reports a much wider row than the cards really fill, which used to slide them all out of sight.
+  function size() { rows.forEach(o => { o.sec.style.height = ''; o.tl.style.transform = ''; o.x = -1; o.sec.classList.add('slides'); const h = o.pin.offsetHeight, c = o.tl.children; o.d = Math.round(c[c.length - 1].getBoundingClientRect().right + Math.max(0, c[0].getBoundingClientRect().left) - innerWidth); if (h > innerHeight - 64 || o.d < 20) { o.sec.classList.remove('slides'); o.d = 0; return; } o.top = Math.max(64, (innerHeight - h) / 2); o.pin.style.top = o.top + 'px'; o.sec.style.height = o.sec.offsetHeight + o.d + 'px'; o.run = o.sec.offsetHeight - h - parseFloat(getComputedStyle(o.sec).paddingTop) - parseFloat(getComputedStyle(o.sec).paddingBottom); }); move(); }
+  let W = innerWidth, H = innerHeight; const turned = () => { if (innerWidth === W && Math.abs(innerHeight - H) < 140) return; W = innerWidth; H = innerHeight; size(); }; // the address bar hiding is not a new screen size
   function move() { rows.forEach(o => { if (!o.d) return; const x = Math.round(Math.min(1, Math.max(0, (o.top - o.sec.getBoundingClientRect().top - parseFloat(getComputedStyle(o.sec).paddingTop)) / o.run)) * o.d); if (x !== o.x) { o.x = x; o.tl.style.transform = `translate3d(${-x}px,0,0)`; } }); }
   let raf = 0; const on = () => { raf = raf || requestAnimationFrame(() => { raf = 0; move(); }); };
-  addEventListener('scroll', on, { passive: true }); addEventListener('resize', size); rows.forEach(o => {
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', turned); rows.forEach(o => {
     let a = null; o.tl.addEventListener('touchstart', e => { a = [e.touches[0].clientX, e.touches[0].clientY, scrollY]; }, { passive: true });
     o.tl.addEventListener('touchmove', e => { if (!a || !o.d) return; const dx = e.touches[0].clientX - a[0], dy = e.touches[0].clientY - a[1]; if (Math.abs(dx) > Math.abs(dy)) scrollTo({ top: a[2] - dx * o.run / o.d, behavior: 'instant' }); }, { passive: true });
     o.tl.addEventListener('focusin', e => { if (o.d && e.target.matches(':focus-visible')) scrollTo({ top: scrollY + (Math.min(o.d, e.target.offsetLeft - 20) - o.x) * o.run / o.d, behavior: 'instant' }); });
   });
   size(); const t = setTimeout(size, 900); document.fonts && document.fonts.ready.then(size);
-  return () => { removeEventListener('scroll', on); removeEventListener('resize', size); clearTimeout(t); };
+  return () => { removeEventListener('scroll', on); removeEventListener('resize', turned); clearTimeout(t); };
 }
 /* the words that matter most, said in every style */
 export const MOTTO = 'Your constant in an evolving world';
@@ -131,7 +133,7 @@ document.addEventListener('submit', async e => {
 
 /* three.js is only fetched by the styles that need it */
 let three;
-export const loadThree = () => three ||= import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').catch(e => { three = null; throw e; });
+export const loadThree = () => three ||= import('../vendor/three-0.160.0.module.min.js').catch(e => { three = null; throw e; });
 export function canGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 
 /* ---------- loading and swapping styles ---------- */
