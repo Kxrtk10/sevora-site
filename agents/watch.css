@@ -1,0 +1,35 @@
+/* the 60 second film. Layout first, then each style's own look. */
+.wf{position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--wbg);color:var(--wink);font-family:var(--wbody);height:100vh;height:100dvh}
+.wf canvas{position:absolute;inset:0;width:100%;height:100%}
+.wf p,.wf b{margin:0}
+.wf-wait{position:absolute;inset:auto 24px 45%;text-align:center;font-size:22px}
+.wf-open,.wf-cap,.wf-end{position:absolute;visibility:hidden;opacity:0}
+.wf .on{visibility:visible;opacity:1}
+.wf-open{inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 20px;pointer-events:none}
+.wf-cap{left:max(24px,5vw);top:50%;width:min(37vw,560px);translate:0 -50%;pointer-events:none}
+.wf-end{left:max(24px,5vw);top:50%;width:min(40vw,620px);translate:0 -50%}
+.wf-end div{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.wf-top{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;gap:10px}
+.done .wf-top{visibility:hidden}
+.wf-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 18px;cursor:pointer;text-decoration:none;font:inherit;color:inherit}
+.wf-bar{position:absolute;inset:auto 0 0;height:8px;opacity:.99}/* a fully solid bar makes some browsers shift the canvas behind it */.wf-bar u{display:block;height:100%;transform-origin:0 0;transform:scaleX(0)}
+@media(max-aspect-ratio:1/1){.wf-cap,.wf-end{left:16px;right:16px;width:auto;top:auto;translate:none;bottom:max(34px,calc(env(safe-area-inset-bottom) + 24px))}.wf-end div{gap:10px;margin-top:18px}}
+
+/* LOUD: stickers slapped on, one after another */
+.wf[data-w=loud]{--wbg:#ffc21a;--wink:#1a1160;--wbody:'Anek Latin',system-ui,sans-serif}
+[data-w=loud] .wf-b{background:#fff;border:3px solid #1a1160;border-radius:16px;box-shadow:0 5px 0 #1a1160;font:400 21px/1 Modak,sans-serif;padding-top:4px;transition:transform .12s,box-shadow .12s}
+[data-w=loud] .wf-b:active{transform:translateY(5px);box-shadow:none}[data-w=loud] .wf-b.go{background:#19c37d}[data-w=loud] [data-play]{font:700 15px/1 system-ui;padding:0}
+[data-w=loud] .wf-wait{font-weight:700}
+[data-w=loud] .wf-open b{font:400 min(23.5vw,50svh)/.8 Modak,sans-serif;color:#ff3f8e;-webkit-text-stroke:.05em #1a1160;paint-order:stroke fill;transform:rotate(-3deg)}
+[data-w=loud] .wf-open p{margin-top:26px;background:#fff;border:4px solid #1a1160;border-radius:18px;padding:12px 22px 8px;font:400 clamp(24px,3vw,44px)/1.02 Modak,sans-serif;box-shadow:6px 6px 0 #1a1160;transform:rotate(1.5deg);text-wrap:balance}
+[data-w=loud] .wf-cap p{background:#fff;border:4px solid #1a1160;border-radius:26px;box-shadow:8px 8px 0 #1a1160;padding:26px 26px 16px;font:400 clamp(30px,min(3.5vw,6.4svh),60px)/.98 Modak,sans-serif;text-wrap:balance}
+[data-w=loud] .wf-cap i{position:relative;z-index:1;display:inline-block;margin:0 0 -16px 14px;background:#ffc21a;border:4px solid #1a1160;border-radius:14px;padding:9px 16px 4px;font:400 clamp(22px,2vw,34px)/1 Modak,sans-serif;font-style:normal}
+[data-w=loud] .wf-cap:nth-of-type(3n) i{background:#19c37d}[data-w=loud] .wf-cap:nth-of-type(3n+1) i{background:#37b6ff}
+[data-w=loud] .wf-cap.on p{animation:slap .38s cubic-bezier(.2,1.5,.4,1) both}[data-w=loud] .wf-cap.on i{animation:stick .5s .1s cubic-bezier(.2,1.8,.4,1) both}
+[data-w=loud] .wf-end p{font:400 clamp(40px,min(5.4vw,10svh),92px)/.9 Modak,sans-serif;color:#ffc21a;-webkit-text-stroke:.09em #1a1160;paint-order:stroke fill;text-wrap:balance}
+[data-w=loud] .wf-end>b{display:inline-block;margin-top:18px;background:#1a1160;color:#fff;border-radius:14px;padding:10px 16px 7px;font-size:clamp(18px,1.5vw,24px);font-weight:700}
+[data-w=loud] .wf-bar{background:#fff;border-top:3px solid #1a1160;height:12px}[data-w=loud] .wf-bar u{background:#1a1160}
+@keyframes slap{from{transform:translateY(70px) scale(.7) rotate(5deg);opacity:0}to{transform:none}}
+@keyframes stick{from{transform:scale(0) rotate(-40deg)}to{transform:rotate(-5deg)}}
+@media(max-aspect-ratio:1/1){[data-w=loud] .wf-cap p{padding:22px 18px 12px;font-size:min(8.2vw,4.6svh);box-shadow:5px 5px 0 #1a1160}[data-w=loud] .wf-cap i{font-size:23px}[data-w=loud] .wf-end p{font-size:min(10vw,5.4svh)}[data-w=loud] .wf-end>b{margin-top:12px;font-size:17px}[data-w=loud] .wf-open b{font-size:25vw}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){[data-w=loud] .wf-end p{font-size:7.6vw}[data-w=loud] .wf-end>b{font-size:16px;padding-block:7px 4px}[data-w=loud] .wf-end .wf-b{font-size:18px;min-height:44px;padding-inline:12px}[data-w=loud] .wf-end div{margin-top:12px}}

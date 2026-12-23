@@ -1,6 +1,6 @@
 /* The same studio, said in a different voice for every style.
    what: one line that says what we do.  auto: automation explained in plain words.  ai: one line per demo, in the order of TRY in core.js.
-   own: one line each for ClinicFlow, Astra, FuelFlow.  q: a line to remember.  show: the six things the film puts on display. */
+   own: one line each for ClinicFlow, Astra, FuelFlow.  film: the "watch this first" card (at: the moment of the scroll film it appears, just after the opening). Only styles whose film is dressed in agents/skins.js have one.  q: a line to remember.  show: the six things the film puts on display. */
 export const WORDS = {
   quiet: { // bold statements
     what: 'AI helpers, websites and products for any business.',
@@ -19,6 +19,7 @@ export const WORDS = {
     q: 'Late edition: the small jobs did themselves.', show: ['arete', 'phone', 'clinicflow', 'kaapi', 'scales', 'astra']
   },
   loud: { // Gen Z
+    film: { at: .128, h: 'Watch this first', p: 'What AI helpers actually do. Tiny robots, 60 seconds, zero boring bits.', go: 'Play it', no: 'Nah, skip' },
     what: 'AI that does the boring stuff. Websites that go hard. Apps we built ourselves.',
     auto: ['Automation, but make it make sense', 'You know how the washing machine does your laundry while you scroll? Same energy, but for your calls, orders and bills. You tap yes. It does the rest.'],
     ai: ['Go on, press one!', 'Four AI voices on the phone. “Sorry, missed your call” is so last year.', 'Eight AI helpers run your whole day. You tap yes or no. Soft life unlocked.', 'Overthinking again? It shows the good, the bad and the worst. Now pick.', 'Finds people who actually need you. Zero “hope this finds you well” energy.', 'Get roasted by an AI customer in private, not by a real one in the meeting.', 'It’s 2 AM. You’re asleep. It’s booking customers. Iconic.'],

@@ -47,3 +47,12 @@
 .tail[data-w=loud] #sites{background:#37b6ff}.tail[data-w=loud] #ours{background:#19c37d}.tail[data-w=loud] .say1{background:#1a1160}.tail[data-w=loud] .say1 p{color:#ffc21a;font-weight:400}
 .tail[data-w=loud] .pics .ti:first-child span{color:inherit}
 @media(max-width:760px){.scene[data-w=loud] .cap p{max-width:calc(100vw - 118px)}}
+
+/* watch this first */
+.w1[data-w=loud]{background:#ff3f8e;color:#fff;border:5px solid #1a1160;border-radius:32px;box-shadow:10px 10px 0 #1a1160;overflow:hidden;rotate:-1.5deg;font-family:var(--body)}
+.w1[data-w=loud] img{border-right:5px solid #1a1160}.w1[data-w=loud]>div{padding:28px 30px 30px}
+.w1[data-w=loud] h2{font:400 clamp(44px,5vw,68px)/.84 var(--head);color:#ffc21a;-webkit-text-stroke:.09em #1a1160;paint-order:stroke fill}
+.w1[data-w=loud] p{margin:14px 0 20px;font-size:20px;line-height:1.25;font-weight:700}
+.w1[data-w=loud] button{border:3px solid #1a1160;border-radius:16px;background:#fff;color:#1a1160;font:400 22px/1 var(--head);padding:4px 18px 0;box-shadow:0 5px 0 #1a1160;margin:0 10px 0 0}
+.w1[data-w=loud] .w1-go{background:#19c37d;font-size:27px;padding-inline:24px}.w1[data-w=loud] button:active{translate:0 5px;box-shadow:none}
+@media(max-width:760px){.w1[data-w=loud] img{border-right:0;border-bottom:5px solid #1a1160}.w1[data-w=loud]>div{padding:18px 20px 24px}.w1[data-w=loud] h2{font-size:12.4vw}.w1[data-w=loud] p{margin:10px 0 16px;font-size:18px}.w1[data-w=loud] .w1-go{font-size:24px;padding-inline:20px}.w1[data-w=loud] button{margin-right:6px;padding-inline:15px}}

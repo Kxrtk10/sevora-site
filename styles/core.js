@@ -136,6 +136,14 @@ let three;
 export const loadThree = () => three ||= import('../vendor/three-0.160.0.module.min.js').catch(e => { three = null; throw e; });
 export function canGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 
+/* "Watch this first": right after a style's opening the scroll film holds still for a moment and offers the 60 second film. Keep scrolling and it is gone. */
+const HOLD = 1.25;   // how long it holds, in screens
+const offer = (k, f) => `<div class="w1" data-w="${k}" role="group" aria-label="${f.h}"><img src="media/film/${k}.webp" alt="" width="960" height="600"><div><h2>${f.h}</h2><p>${f.p}</p><button type="button" class="w1-go" data-film>${f.go}</button><button type="button" class="w1-no" data-nofilm>${f.no}</button></div></div>`;
+let watching = false;
+async function film(k) {
+  if (watching) return; watching = true;
+  try { const m = await import('../agents/watch.js'); await m.watch(k, { base: BASE, onClose() { watching = false; } }); } catch (e) { console.error(e); watching = false; visit(INSIDE); }
+}
 /* ---------- loading and swapping styles ---------- */
 let cur = null, live = null, busy = false;
 const mods = {}, sheets = {};
@@ -171,26 +179,31 @@ function paint(key, kit) {
   scrollTo(0, 0);
   const ctx = { THREE: kit.THREE, small: innerWidth < 760, key }, m = kit.m;
   const tail = document.createElement('div'); tail.className = 'tail'; tail.dataset.w = m.tailOf || key; tail.innerHTML = gallery(m.tailOf || key) + `<a class="inside" href="${INSIDE}"${BASE ? ' target="_blank" rel="noopener"' : ''}><img src="media/teams/house.webp" alt="" width="960" height="600" loading="lazy"><span><b>See how AI helpers work</b><em>Five tiny 3D worlds. Watch little robots do real jobs, explained so simply a child could follow.</em><u>Step in</u></span></a>` + (m.tail || (() => ''))(ctx);
-  let sec = null, scene = null, s = 0, tone = '';
+  let sec = null, scene = null, s = 0, tone = '', card = null, off = false; const F = !kit.calm && (WORDS[key] || {}).film;
   if (kit.calm) { root.innerHTML = plain(key); if (!tail.querySelector('form')) tail.innerHTML += `<section class="plain" id="talk"><h2>Tell us what you need</h2>${enquiry(key)}</section>`; }
   else {
-    root.innerHTML = `<h1 class="sr">SEVORA, a product studio in Hyderabad</h1><section class="film" style="height:${ctx.small ? m.len[1] : m.len[0]}vh"><div class="stage"><div class="scene" data-w="${key}"></div></div></section>`;
-    sec = root.querySelector('.film'); scene = m.scene(root.querySelector('.scene'), ctx);
+    root.innerHTML = `<h1 class="sr">SEVORA, a product studio in Hyderabad</h1><section class="film" style="height:${ctx.small ? m.len[1] : m.len[0]}vh"><div class="stage"><div class="scene" data-w="${key}"></div>${F ? offer(key, F) : ''}</div></section>`;
+    sec = root.querySelector('.film'); card = sec.querySelector('.w1'); if (card) { sec.style.height = parseFloat(sec.style.height) + HOLD * 100 + 'vh'; card.addEventListener('click', e => { if (e.target.closest('[data-nofilm]')) glide(card.y1); else if (e.target.closest('[data-film],img')) film(key); }); } scene = m.scene(root.querySelector('.scene'), ctx);
   }
   root.append(tail); const extra = m.wire && m.wire(root, ctx), unslide = slide(tail);
   const tint = setInterval(() => { for (const e of document.elementsFromPoint(3, 78)) { if (e.closest('.bar')) continue; const c = getComputedStyle(e).backgroundColor; if (/^rgb\(/.test(c)) { const mt = document.querySelector('meta[name=theme-color]'); if (mt.content !== c) mt.content = c; return; } } }, 350);
   const say = o => { const k = JSON.stringify(o); if (k === tone) return; tone = k; for (const n in o) bar.style.setProperty('--' + n, o[n]); };
+  /* the scroll, with the pause taken out of it: before the card, during the card, after the card */
+  function held() { const top = -sec.getBoundingClientRect().top, H = innerHeight * HOLD, all = Math.max(1, sec.offsetHeight - innerHeight - H), a = F.at * all, q = (top - a) / H;
+    const v = ease(span(q, -.12, .2)) * (1 - ease(span(q, .8, 1.12))), on = v > .01; card.y1 = sec.offsetTop + a + H * 1.13;
+    if (on || !off) { off = !on; card.style.visibility = on ? 'visible' : 'hidden'; html.classList.toggle('w1on', v > .3); card.style.opacity = Math.min(1, v * 1.6); card.style.setProperty('--in', q < .5 ? 1 - v : v - 1); }
+    return top < a ? clamp(top / all) : top < a + H ? F.at : clamp((top - H) / all); }
   live = {
     talk() { const f = tail.querySelector('#talk') || root.querySelector('#talk'); if (sec && sec.contains(f)) glide(sec.offsetHeight - innerHeight); else glide(f.getBoundingClientRect().top + scrollY - 40); },
     resize() { if (scene) { scene.resize(innerWidth, root.querySelector('.stage').clientHeight); } },
     frame(t, dt) {
       if (!scene) return;
-      const goal = progress(sec), gone = sec.getBoundingClientRect().bottom < innerHeight * .1;
+      const goal = card ? held() : progress(sec), gone = sec.getBoundingClientRect().bottom < innerHeight * .1;
       s += (goal - s) * (1 - Math.exp(-dt * 6)); if (Math.abs(goal - s) < .00002) s = goal;
       if (!gone || Math.abs(goal - s) > .001) say(scene.set(s, t, dt, goal - s) || {});
       if (gone && m.tailTone) say(m.tailTone);
     },
-    destroy() { scene && scene.destroy && scene.destroy(); extra && extra(); unslide(); clearInterval(tint); }
+    destroy() { html.classList.remove('w1on'); scene && scene.destroy && scene.destroy(); extra && extra(); unslide(); clearInterval(tint); }
   };
   // the strip behind the phone's clock takes the colour of whatever is at the top of the page
   const meta = document.querySelector('meta[name=theme-color]'); meta.content = STYLES[key].b;
@@ -230,7 +243,7 @@ const step = d => go(ORDER[(ORDER.indexOf(cur) + d + ORDER.length) % ORDER.lengt
 let last = 0;
 function loop(t) {
   const dt = Math.min(.05, (t - last) / 1000); last = t;
-  if (live && live.frame && $('panel').hidden) live.frame(t / 1000, dt);
+  if (live && live.frame && $('panel').hidden && !watching) live.frame(t / 1000, dt);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
