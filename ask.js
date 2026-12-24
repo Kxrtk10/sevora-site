@@ -358,7 +358,10 @@ How to reply:
           else add(cls, m.transcript.trim());
         });
       }
-      await vapi.start(CONCIERGE);
+      // Indian voice for India (set on the assistant), British or American for everyone else
+      let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+      const v = /Kolkata|Calcutta/.test(z) ? null : /^(America|US|Canada)\//.test(z) ? ['db6b0ed5-d5d3-463d-ae85-518a07d3c2b4', 'en-US'] : ['62ae83ad-4f6a-430b-af41-a9bede9286ca', 'en-GB'];
+      await vapi.start(CONCIERGE, v ? { voice: { provider: 'cartesia', model: 'sonic-3.6', voiceId: v[0], language: v[1] } } : undefined);
     } catch (e) { vUI('idle', 'Talk to SEVORA'); add('n', "The voice line didn't connect. Check your microphone permission, or type here instead."); }
   }
 

@@ -53,6 +53,10 @@ h1 em{font-style:italic;color:var(--gold2)}
 .proof p{font-size:13.5px;color:var(--bone2)}
 
 .stage{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:18px;align-items:start}
+.btn.big{font-size:18px;padding:16px 26px}.hint{color:var(--mute);font-size:14.5px;max-width:480px;margin-top:12px}
+.try{display:grid;gap:4px;text-align:center;font-size:14px;color:var(--bone2)}.try b{font-size:12.5px;font-weight:500;color:var(--mute)}
+.readtx{margin-top:14px;max-width:680px;display:grid;gap:10px;max-height:460px;overflow:auto}.readtx p{padding:12px 15px;border-radius:14px;font-size:15px;line-height:1.5;background:rgba(143,191,166,.1);border:1px solid rgba(143,191,166,.2);margin-right:9%}.readtx p.c{background:rgba(217,168,95,.1);border-color:rgba(217,168,95,.22);margin:0 0 0 9%}.readtx small{display:block;color:var(--mute);font-size:12px;margin-bottom:2px}
+#phone .kb{width:68px;height:68px}#phone .kl span{width:auto}
 .scen{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 .scen small{color:var(--mute);font-size:13px;margin-right:4px}
 .scen button{padding:8px 13px;border-radius:999px;border:1px solid var(--line2);font-size:13px;color:var(--bone2)}
@@ -177,7 +181,7 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
 
 <header class="wrap bar">
   <a class="brand" href="../automations.html#demos" id="homeLink"><b>SEVORA</b><span>Voice Desk</span></a>
-  <div class="right"><a class="btn" id="allDemos" href="../automations.html#demos">All demos</a><span class="mode" id="mode"><i></i><span>Demo</span></span><a class="btn primary" href="#contact">Get this for your business</a></div>
+  <div class="right"><a class="btn" id="allDemos" href="../automations.html#demos">All demos</a><a class="btn primary" href="#contact">Get this for your business</a></div>
 </header>
 
 <main class="wrap">
@@ -187,14 +191,13 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
       <h1>Every call answered. <em>Even at 2 AM.</em></h1>
       <p class="sub">A voice assistant picks up when your team can’t: after hours, at lunch, when the line is busy. It answers questions, books and moves appointments, spots emergencies and puts them through to a person, then sends you a summary of every call.</p>
       <div class="ctas">
-        <button class="btn primary" type="button" id="watch"><span class="play">▶</span><span id="watchL">Listen to a 2 AM call · 45 sec</span></button>
-        <button class="btn" type="button" id="liveBtn" hidden><span class="play" style="background:#21c063;color:#06140c">●</span>Talk to it live, with your voice</button>
-        <button class="btn" type="button" id="talkBtn">Type to it yourself</button>
+        <button class="btn primary big" type="button" id="liveBtn"><span class="play" style="background:#21c063;color:#06140c">●</span>Talk to it now</button>
       </div>
+      <p class="hint">A real conversation, out loud. Tap, allow your microphone and just speak. English, Hindi or a mix of both.</p>
     </div>
     <div class="proof">
       <div><b>0 missed</b><p>Calls after hours and on busy lines are answered, not lost to voicemail.</p></div>
-      <div><b>3 languages</b><p>English, Hindi and Telugu, switching mid-call if the caller does.</p></div>
+      <div><b>Your accent</b><p>Indian, British or American voices, chosen to match the people who call you.</p></div>
       <div><b>1 summary</b><p>Every call becomes a short note: who, why, what was done, what needs you.</p></div>
     </div>
   </div>
@@ -205,18 +208,19 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
     <button type="button" data-b="realestate" aria-pressed="false"><i>⌂</i>Real estate</button>
   </div>
   <p style="margin:2px 0 14px;font-size:14.5px;color:var(--mute)">Plumbing, heating or cooling company? <a href="home-services.html" style="color:var(--gold2)">Meet the four-agent phone team →</a></p>
-  <div class="scen" id="scen" role="group" aria-label="Choose a call"><small>Choose a call:</small></div>
+  <div class="scen" id="acc" role="group" aria-label="Choose an accent"><small>Voice:</small>
+    <button type="button" data-a="in" aria-pressed="true">Indian</button><button type="button" data-a="gb" aria-pressed="false">British</button><button type="button" data-a="us" aria-pressed="false">American</button>
+  </div>
 
   <div class="stage">
     <section class="phone" id="phone" aria-label="Phone call">
       <div class="ctop"><small id="cstate">Ready to call</small><div class="cav" id="cav">A</div><b id="cname">Aligna Dental</b><div class="tm" id="ctime">+91 40 4800 1212</div><div class="wave" id="wave"></div></div>
       <div class="tx" id="tx" aria-live="polite"></div>
       <div class="cbot">
-        <form class="say" id="sayF" hidden><label for="sayIn" style="position:absolute;left:-9999px">What you say</label><input id="sayIn" autocomplete="off" placeholder="Type what you’d say"><button type="submit" aria-label="Say it"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg></button></form>
-        <div class="lines" id="lines" hidden></div>
-        <div class="keys"><button type="button" class="kb on" id="spk" aria-pressed="true" aria-label="Sound on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button><button type="button" class="kb start" id="callBtn" aria-label="Start the call"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></button></div>
-        <div class="kl"><span>Sound</span><span id="callL">Call</span></div>
-        <p class="mut" id="vnote"></p>
+        <div class="try" id="try"></div>
+        <div class="keys"><button type="button" class="kb start" id="callBtn" aria-label="Start the call"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></button></div>
+        <div class="kl"><span id="callL">Call</span></div>
+        <p class="mut" id="vnote">Tap the green button and speak.</p>
       </div>
     </section>
 
@@ -226,12 +230,20 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
         <p class="tabdesc" id="tabdesc">What the clinic sees while the assistant is on a call: what the caller needs, what was done, and a summary when they hang up.</p>
         <div class="kpis"><div><b id="kCalls">6</b><small id="kL1">calls answered tonight</small></div><div><b id="kBook">3</b><small id="kL2">appointments booked</small></div><div><b id="kUrg">1</b><small id="kL3">put through to a dentist</small></div><div><b>0</b><small>missed calls</small></div></div>
         <div class="panel" id="pLive"><div class="ph"><h2>This call</h2><span id="liveSub">waiting for a call</span></div>
-          <div class="understood" id="und"></div><div class="acts" id="acts"><p class="idle">Start a call on the left. You’ll see what the assistant understands and does, as it happens.</p></div></div>
+          <div class="understood" id="und"></div><div class="acts" id="acts"><p class="idle">Start a call. You’ll see what the assistant understands and does, as it happens.</p></div></div>
         <div id="sumBox"></div>
-        <div class="panel"><div class="ph"><h2>Call log</h2><span id="logWhen">tonight</span></div><div class="log" id="log"></div></div>
+        <div class="panel"><div class="ph"><h2>Example call log</h2><span id="logWhen">tonight</span></div><div class="log" id="log"></div></div>
       </div>
     </div>
   </div>
+
+  <section class="sec" id="read">
+    <p class="eyebrow">Can’t talk right now?</p>
+    <h2 class="t">Read an <em>example call.</em></h2>
+    <p class="lede">Written examples of calls the assistant can handle. To hear it, use the button above.</p>
+    <div class="scen" id="scen" role="group" aria-label="Choose an example" style="margin-top:16px"></div>
+    <div class="readtx" id="readtx"></div>
+  </section>
 
   <section class="sec" id="how">
     <p class="eyebrow">How it goes live</p>
@@ -244,14 +256,14 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
     </div>
     <div class="price">
       <div class="l"><p class="eyebrow">Voice Desk</p><div class="amt" data-usd="$249 <small>/ month</small>">₹5,999 <small>/ month</small></div><p data-usd="Plus $699 one-time setup, and call minutes at cost (roughly $0.10–0.20 a minute, depending on the voice and phone line). Cancel any month. In India: ₹5,999 a month.">Plus ₹19,999 one-time setup, and call minutes at cost (roughly ₹6–12 a minute, depending on the voice and phone line). Cancel any month. Outside India: $249 a month.</p></div>
-      <div><ul><li>Answers after hours, at lunch and on busy lines</li><li>Books, moves and cancels appointments in your calendar</li><li>Spots urgent calls and puts them through to a person</li><li>English, Hindi and Telugu</li><li>A WhatsApp summary of every call</li><li>Works with your existing number</li></ul></div>
+      <div><ul><li>Answers after hours, at lunch and on busy lines</li><li>Books, moves and cancels appointments in your calendar</li><li>Spots urgent calls and puts them through to a person</li><li>English and Hindi, or a mix. Ask us about Telugu and other languages</li><li>A WhatsApp summary of every call</li><li>Works with your existing number</li></ul></div>
     </div>
   </section>
 
   <section class="sec" id="faq">
     <p class="eyebrow">Questions owners ask</p>
     <div class="faq">
-      <details><summary>Does it sound like a robot?</summary><p>The real Voice Desk uses natural, Indian-accented voices built for phone calls. This demo uses your browser’s built-in voice, so it sounds flatter than the real thing.</p></details>
+      <details><summary>Does it sound like a robot?</summary><p>Try it above and decide. We pick a natural voice with the accent your callers are used to, and tune how it says your names, places and prices.</p></details>
       <details><summary>Will callers know it’s an assistant?</summary><p>Yes. It introduces itself as your business’s AI assistant at the start of every call, and anyone can ask for a person at any time.</p></details>
       <details><summary>What happens in an emergency?</summary><p>It asks the safety questions you give it. Anything urgent goes straight through to the on-call person by call and SMS, and the caller is told to go to a hospital if there are danger signs.</p></details>
       <details><summary>Are calls recorded?</summary><p>Only if you want them to be, and callers are told at the start. Summaries are kept in your own accounts.</p></details>
@@ -265,7 +277,7 @@ footer{padding-bottom:40px;font-size:12px;color:var(--dim);display:flex;justify-
     <div class="ctas"><a class="btn primary" id="waBtn" target="_blank" rel="noopener">Message SEVORA on WhatsApp</a></div>
     <p class="num" id="waNum"></p>
   </section>
-  <footer><span>SEVORA · AI automations and agents</span><span>Demo businesses and calls. The voice here is your browser’s; the real product uses natural voices.</span></footer>
+  <footer><span>SEVORA · AI automations and agents</span><span>The businesses are made up. The voice assistant is real.</span></footer>
 </main>
 <script>(()=>{let intl=false;try{intl=!/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')}catch(e){}document.querySelectorAll('[data-usd]').forEach(e=>{if(intl)e.innerHTML=e.dataset.usd})})();</script>
 
@@ -457,21 +469,9 @@ B.realestate={name:'Tessera Heights',letter:'T',phone:'+91 40 4822 7070',kind:'p
  fallback:'Sorry, I didn’t catch that. I can share prices, book a sample home visit, explain loans and possession, or put you through to sales.',
  prompt:`You are the phone assistant (voice) for Tessera Heights, a residential project in Kokapet (Neopolis), Hyderabad, 10 minutes from the Financial District, overlooking Osman Sagar. Homes: 3 BHK 1,950 sq ft from ₹2.4 Cr; 3.5 BHK 2,350 sq ft from ₹2.95 Cr; 4 BHK 3,050 sq ft from ₹3.85 Cr; penthouse 5,200 sq ft from ₹7.2 Cr. RERA registered. Possession of Tower A: December 2029. Banks: SBI, HDFC, ICICI. Sample home open daily 10 AM–7 PM. Sales: Ananya. Find out budget, home type, timeline and loan status naturally; book sample home visits; a buyer whose budget fits and who plans to buy within 3 months is a hot lead (action "urgent"). Never promise returns or prices outside the price sheet.`};
 
-/* ---------- voice ---------- */
-let soundOn=true,voices=[];
-const synth=window.speechSynthesis;
-function loadVoices(){try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}}
-if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
-function pickVoice(lang,who){const want=lang==='hi'?['hi-IN']:['en-IN','en-GB','en-US'];
-  const pool=voices.filter(v=>want.some(w=>v.lang&&v.lang.replace('_','-').startsWith(w)));
-  if(!pool.length)return null;const fem=pool.find(v=>/female|heera|veena|lekha|neerja|swara|google/i.test(v.name));const male=pool.find(v=>/male|ravi|rishi|hemant|prabhat/i.test(v.name)&&!/female/i.test(v.name));
-  return who==='a'?(fem||pool[0]):(male||pool[pool.length-1])}
+/* ---------- the moving bars ---------- */
 let wv=null;function waveOn(who){$('#phone').classList.remove('speaking-a','speaking-c');if(who)$('#phone').classList.add('speaking-'+who);clearInterval(wv);const bars=$$('#wave i');
   if(!who){bars.forEach(b=>b.style.height='6px');return}wv=setInterval(()=>bars.forEach(b=>b.style.height=(6+Math.random()*22)+'px'),110)}
-function speak(text,lang,who){return new Promise(res=>{const ms=Math.min(9000,900+text.length*48);
-  if(!soundOn||!synth||typeof SpeechSynthesisUtterance==='undefined'){setTimeout(res,ms);return}
-  try{const u=new SpeechSynthesisUtterance(text);const v=pickVoice(lang,who);if(v)u.voice=v;u.lang=lang==='hi'?'hi-IN':'en-IN';u.rate=lang==='hi'?.95:1.02;u.pitch=who==='a'?1.08:.92;
-    let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;synth.speak(u);setTimeout(fin,ms*2.2)}catch(e){setTimeout(res,ms)}})}
 
 /* ---------- call state ---------- */
 let biz=null,BZ=null,C=null,run=0,tick=null,scen=0;
@@ -484,59 +484,25 @@ function und(list){list.forEach(([t,c])=>{if([...$$('#und .chip')].some(x=>x.tex
 function act(list){if($('#acts .idle'))$('#acts').innerHTML='';const warn=list.includes('warn');list.filter(t=>t!=='warn').forEach(t=>$('#acts').insertAdjacentHTML('beforeend',`<div class="act${warn?' warn':''}"><i>${warn?'!':'✓'}</i><span>${esc(t)}</span></div>`))}
 function startClock(){const t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#ctime').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},500)}
 function setLive(on,sub){$('#olive').classList.toggle('on',on);$('#oliveT').textContent=on?'On a call':'No call';$('#liveSub').textContent=sub}
-function idleState(){$('#cstate').textContent='Ready to call';$('#ctime').textContent=BZ.phone;$('#callL').textContent='Call'}
+function idleState(){$('#cstate').textContent='Ready to call';$('#ctime').textContent=BZ.phone;$('#callL').textContent='Call';$('#try').hidden=false;$('#vnote').textContent='Tap the green button and speak.'}
 function beginCall(name,phone){$('#tx').innerHTML='';$('#und').innerHTML='';$('#acts').innerHTML='<p class="idle">Listening…</p>';$('#sumBox').innerHTML='';
   $('#cstate').textContent='Connected';startClock();setLive(true,`${name} · ${phone}`);$('#callBtn').className='kb end';$('#callBtn').setAttribute('aria-label','End the call');$('#callL').textContent='End';sys('Call connected · assistant answering')}
 function endCall(summary){clearInterval(tick);waveOn(null);$('#cstate').textContent='Call ended';setLive(false,'call ended');$('#callBtn').className='kb start';$('#callBtn').setAttribute('aria-label','Start the call');$('#callL').textContent='Call';
-  try{synth&&synth.cancel()}catch(e){}sys('Call ended');$('#sayF').hidden=true;$('#lines').hidden=true;
+  sys('Call ended');
   if(summary){bump('calls');const s=summary;$('#sumBox').innerHTML=`<div class="sum" id="pSum"><b>Call summary · ${esc(BZ.sumTo)}</b><p>${esc(s.why)}</p><dl><dt>Caller</dt><dd>${esc(s.name)} · ${esc(s.phone)}</dd><dt>Done</dt><dd>${esc(s.done)}</dd><dt>Needs you</dt><dd>${esc(s.needs)}</dd></dl></div>`;
     $('#log').insertAdjacentHTML('afterbegin',`<div><time>${clock()}</time><span>${esc(s.name)}<small>${esc(s.short||s.why)}</small></span><span class="chip ${s.out[1]}">${esc(s.out[0])}</span><em>${esc(s.dur||'1m 50s')}</em></div>`)}
   C=null}
-function stopAny(){if(C){if(C.mode==='live'){const v=vapi;finishLive(true);try{v&&v.stop()}catch(e){}}else{run++;endCall(null)}}}
-async function playCall(i){const id=++run;const call=BZ.calls[i];C={mode:'script'};beginCall(call.name,call.phone);await wait(600);
-  for(const [who,text,meta] of call.lines){if(id!==run)return;waveOn(who);line(who,text);if(meta){if(meta.und)und(meta.und);if(meta.act)act(meta.act);if(meta.urgent)bump('urg');if(meta.book)bump('book')}
-    await speak(text,call.lang,who);waveOn(null);if(id!==run)return;await wait(who==='a'?450:300)}
-  if(id!==run)return;endCall({...call.sum,name:call.name,phone:call.phone,short:call.sum.why.split(/[.:]/)[0],dur:call.lines.length>8?'2m 10s':'1m 45s'})}
-
-/* ---------- talk to it yourself ---------- */
-let sample=null,live=false;
-const T={turns:[],booked:null,offered:false,urgent:false,busy:false};
-function offerSlots(lead){T.offered=true;act(['Checked the calendar']);const s=BZ.slots;return {say:`${lead} I have ${s[0]}, ${s[1]}, or ${s[2]}. Which works best?`}}
-function yesBook(t){if(!T.offered||!/(yes|ok|okay|sure|please|book|first|second|third|that|\d|tomorrow|tonight|friday|saturday|sunday|हाँ|ठीक)/.test(t))return null;
-  const S=BZ.slots;const s=/third|last|9|nine|sunday|friday/.test(t)?S[2]:/second|4|four|afternoon|8 ?pm|eight/.test(t)?S[1]:T.offered===true?S[0]:T.offered;
-  T.booked=s;T.offered=false;bump('book');act([`Booked ${s}`,'Sent WhatsApp confirmation']);und([['Booked','g']]);return {say:BZ.bookedSay(s)}}
-function startTalk(){++run;C={mode:'talk'};Object.assign(T,{turns:[],booked:null,offered:false,urgent:false,busy:false});beginCall('You','your number');
-  $('#sayF').hidden=false;$('#lines').hidden=false;$('#lines').innerHTML=BZ.lines.map(l=>`<button type="button">${esc(l)}</button>`).join('');
-  agentSay(BZ.greet,run);setTimeout(()=>$('#sayIn').focus(),300)}
-async function agentSay(text,id,lang){T.turns.push({role:'assistant',content:text});waveOn('a');line('a',text);await speak(text,lang||'en','a');if(id===run)waveOn(null)}
-function endOf(why){return {why,done:T.booked?`Booked ${T.booked}. WhatsApp confirmation sent.`:'Answered questions.',needs:T.urgent?'Your team to follow up.':'Nothing.',out:T.urgent?['Needs you','e']:T.booked?['Booked','g']:['Answered','g']}}
-function rules(q){const t=q.toLowerCase(),hi=HI.test(q);
-  const r=BZ.rules(t,q,hi);if(r)return r;
-  if(/bye|thank|that’s all|that's all|nothing|no thanks|धन्यवाद/.test(t))return {say:'You’re welcome. Have a good day!',end:endOf(T.urgent?'Needed the team’s attention.':T.booked?'Booked by phone.':'General questions.')};
-  return {say:BZ.fallback}}
-async function callerSays(text){text=text.trim();if(!text||!C||C.mode!=='talk')return;if(T.busy){T.next=text;$('#sayIn').value='';return}T.next=null;T.busy=true;const id=run;$('#sayIn').value='';
-  waveOn('c');line('c',text);T.turns.push({role:'user',content:text});await wait(500);waveOn(null);
-  let r;if(live){try{r=await sample.json([{role:'user',content:liveRules()},...T.turns.slice(-12)],{modelTier:'quick'});
-      if(r&&r.action==='book'&&r.slot){T.booked=r.slot;bump('book');act([`Booked ${r.slot}`,'Sent WhatsApp confirmation']);und([['Booked','g']])}
-      if(r&&r.action==='urgent'){T.urgent=true;bump('urg');und([['Needs a person','e']]);act([BZ.staffAct,'warn'])}
-      if(r&&r.action==='transfer'){act(['Put through to a person','warn'])}
-      if(r&&r.intent)und([[String(r.intent).slice(0,24),'y']]);
-      r={say:String(r.say||''),lang:HI.test(r.say||'')?'hi':'en',end:r.action==='hangup'||r.action==='transfer'?endOf(r.summary||'Call handled by the assistant.'):null}}
-    catch(e){r=rules(text)}}else r=rules(text);
-  if(r.offer){T.offered=r.offer}
-  if(id!==run){T.busy=false;return}await agentSay(r.say,id,r.lang);T.busy=false;if(T.next&&id===run&&!r.end){const n=T.next;T.next=null;callerSays(n);return}
-  if(r.end&&id===run){await wait(500);endCall({...r.end,name:'You',phone:'your number',short:r.end.why,dur:'1m 30s'})}}
-const liveRules=()=>`${BZ.prompt} Free slots: ${BZ.slots.join(', ')}.
-Speak like a warm, natural person on a phone call: one to three short spoken sentences, no lists, no emoji, numbers said the way people say them. Use the caller's language (English or Hindi). You introduced yourself as the ${BZ.kind}'s AI assistant. If they ask for a person, transfer.
-Reply with JSON only: {"say":"what you say aloud","intent":"two or three words","action":null|"book"|"urgent"|"transfer"|"hangup","slot":"the booked slot, only with action book","summary":"one-line call summary, only with transfer or hangup"}.`;
+function stopAny(){if(C){const v=vapi;finishLive(true);try{v&&v.stop()}catch(e){}}}
+/* an example call, to read */
+function showExample(i){$('#readtx').innerHTML=BZ.calls[i].lines.map(([w,t])=>`<p class="${w}"><small>${w==='a'?'Assistant':'Caller'}</small>${esc(t)}</p>`).join('');$('#readtx').scrollTop=0}
 
 /* ---------- business switch ---------- */
 function setBiz(k,first){if(!B[k])k='clinic';if(!first&&k===biz)return;if(!first)stopAny();biz=k;BZ=B[k];if(!stats[k])stats[k]={...BZ.stats};scen=0;
   $$('#bizSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===k));
-  $('#scen').innerHTML='<small>Choose a call:</small>'+BZ.scen.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===0}">${esc(s)}</button>`).join('');
+  $('#try').innerHTML='<b>Try saying</b>'+BZ.lines.slice(0,2).map(l=>`<span>“${esc(l)}”</span>`).join('');$('#scen').innerHTML=BZ.scen.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===0}">${esc(s)}</button>`).join('');
   $('#cav').textContent=BZ.letter;$('#cname').textContent=BZ.name;$('#oav').textContent=BZ.letter;$('#oname').textContent=BZ.name;$('#osub').textContent=BZ.view;$('#tabdesc').textContent=BZ.desc;
-  ['kL1','kL2','kL3'].forEach((id,i)=>$('#'+id).textContent=BZ.kpis[i]);$('#watchL').textContent=BZ.watch;$('#logWhen').textContent=biz==='clinic'?'tonight':'today';
-  $('#tx').innerHTML='';$('#und').innerHTML='';$('#sumBox').innerHTML='';$('#acts').innerHTML='<p class="idle">Start a call on the left. You’ll see what the assistant understands and does, as it happens.</p>';setLive(false,'waiting for a call');
+  ['kL1','kL2','kL3'].forEach((id,i)=>$('#'+id).textContent=BZ.kpis[i]);showExample(0);$('#logWhen').textContent=biz==='clinic'?'tonight':'today';
+  $('#tx').innerHTML='';$('#und').innerHTML='';$('#sumBox').innerHTML='';$('#acts').innerHTML='<p class="idle">Start a call. You’ll see what the assistant understands and does, as it happens.</p>';setLive(false,'waiting for a call');
   $('#log').innerHTML=BZ.log.map(l=>`<div><time>${l[0]}</time><span>${esc(l[1])}<small>${esc(l[2])}</small></span><span class="chip ${l[4]}">${esc(l[3])}</span><em>${l[5]}</em></div>`).reverse().join('');
   kp();idleState();liveBtnState();
   try{const u=new URL(location.href);if(k==='clinic')u.searchParams.delete('biz');else u.searchParams.set('biz',k);history.replaceState(null,'',u)}catch(e){}}
@@ -544,47 +510,47 @@ function setBiz(k,first){if(!B[k])k='clinic';if(!first&&k===biz)return;if(!first
 /* ---------- wiring ---------- */
 $('#wave').innerHTML='<i></i>'.repeat(26);
 $('#bizSw').onclick=e=>{const b=e.target.closest('button');if(b)setBiz(b.dataset.b)};
-$('#scen').onclick=e=>{const b=e.target.closest('button');if(!b)return;scen=+b.dataset.s;$$('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b));stopAny();idleState()};
-$('#callBtn').onclick=()=>{if(C){if(C.mode==='live'){stopAny();return}run++;endCall(C.mode==='talk'?endOf('Caller hung up.'):null);return}playCall(scen)};
-$('#watch').onclick=()=>{scen=0;$$('#scen button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));$('.stage').scrollIntoView({behavior:'smooth',block:'start'});stopAny();setTimeout(()=>playCall(0),400)};
-$('#talkBtn').onclick=()=>{$('.stage').scrollIntoView({behavior:'smooth',block:'start'});stopAny();setTimeout(startTalk,400)};
-$('#sayF').onsubmit=e=>{e.preventDefault();callerSays($('#sayIn').value)};
-$('#lines').onclick=e=>{const b=e.target.closest('button');if(b)callerSays(b.textContent)};
-$('#spk').onclick=()=>{soundOn=!soundOn;$('#spk').classList.toggle('on',soundOn);$('#spk').setAttribute('aria-pressed',soundOn);$('#spk').setAttribute('aria-label',soundOn?'Sound on':'Sound off');if(!soundOn)try{synth&&synth.cancel()}catch(e){}};
-$('#vnote').textContent=synth?'Sound uses your device’s built-in voice. Turn your volume up.':'Your browser can’t play voices here, so the call shows as text.';
+$('#scen').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#scen button').forEach(x=>x.setAttribute('aria-pressed',x===b));showExample(+b.dataset.s)};
+$('#acc').onclick=e=>{const b=e.target.closest('button');if(b){stopAny();setAccent(b.dataset.a)}};
+$('#callBtn').onclick=()=>{if(C)stopAny();else startLive()};
 function contact(){const W=window.SEV_CONTACT||{};const msg=encodeURIComponent('Hi SEVORA, I saw the Voice Desk demo and would like to know more.');
   if(W.whatsapp){$('#waBtn').href=`https://wa.me/${W.whatsapp}?text=${msg}`;$('#waNum').textContent='WhatsApp: +'+W.whatsapp.replace(/^(\d{2})(\d{5})(\d+)/,'$1 $2 $3')}else{$('#waBtn').removeAttribute('href');$('#waNum').textContent='WhatsApp number coming soon'}}
-function setMode(){$('#mode').classList.toggle('live',live);$('#mode').lastChild.textContent=live?'Live AI':'Demo mode'}
 
 /* ---------- real voice conversation (Vapi), website only ---------- */
 const VC=window.SEV_VAPI||{};let vapi=null,vload=null,LV=null,connecting=false;
+/* The accent follows the people who call: India hears Indian voices (set on each assistant), others hear their own. */
+const VOICE={gb:{f:['62ae83ad-4f6a-430b-af41-a9bede9286ca','en-GB'],m:['ef191366-f52f-447a-a398-ed8c0f2943a1','en-GB']},us:{f:['db6b0ed5-d5d3-463d-ae85-518a07d3c2b4','en-US'],m:['47c38ca4-5f35-497b-b1a3-415245fb35e1','en-US']}};
+let accent='in';try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';accent=/Kolkata|Calcutta/.test(z)?'in':/^(America|US|Canada)\//.test(z)?'us':'gb'}catch(e){}
+function setAccent(a){accent=a;$$('#acc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a))}
+const overrides=()=>{const v=VOICE[accent]&&VOICE[accent][biz==='realestate'?'m':'f'];return v?{voice:{provider:'cartesia',model:'sonic-3.6',voiceId:v[0],language:v[1]}}:undefined};
 const assistantFor=k=>(VC.assistants&&VC.assistants[k])||(k==='clinic'?VC.assistantId:'')||'';
 function loadVapi(){if(window.SevVapi)return Promise.resolve();if(!vload)vload=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vapi.js';sc.async=true;sc.onload=ok;sc.onerror=()=>{vload=null;no()};document.head.append(sc)});return vload}
 function liveLine(who,text){const last=$('#tx').lastElementChild;if(last&&last.classList.contains('ln')&&last.classList.contains(who)&&LV&&LV.lastWho===who){last.append(' '+text);$('#tx').scrollTop=1e9}else line(who,text);if(LV)LV.lastWho=who}
-function liveSummary(){const L=LV||{};return{name:'Website visitor',phone:'live voice call',short:L.urgent?BZ.staffAct:L.booked?'Booked by voice':'Live voice call',why:L.urgent?`The assistant handled the call and ${BZ.staffAct.toLowerCase()}.`:L.booked?'Booked by voice on a live call.':'Live voice call on the website.',done:L.booked?'Booked and confirmed on WhatsApp.':'Answered the caller.',needs:L.urgent?'Your team to follow up.':'Nothing.',out:L.urgent?['Needs you','e']:L.booked?['Booked','g']:['Live call','g'],dur:$('#ctime').textContent}}
+function liveSummary(){const L=LV||{};return{name:'Website visitor',phone:'live voice call',short:L.urgent?BZ.staffAct:L.booked?'Booked by voice':'Live voice call',why:L.urgent?`The assistant handled the call and ${BZ.staffAct.toLowerCase()}.`:L.booked?'Booked by voice on a live call.':'Live voice call on the website.',done:L.booked?'Added to the calendar.':'Answered the caller.',needs:L.urgent?'Your team to follow up.':'Nothing.',out:L.urgent?['Needs you','e']:L.booked?['Booked','g']:['Live call','g'],dur:$('#ctime').textContent}}
 function finishLive(silent){if(!C||C.mode!=='live')return;run++;endCall(silent&&!LV?.lastWho?null:liveSummary());LV=null;liveBtnState()}
-function liveBtnState(t){const b=$('#liveBtn');const ok=!!(VC.publicKey&&assistantFor(biz));b.hidden=!ok;b.disabled=!!t;b.lastChild.textContent=t||'Talk to it live, with your voice'}
-async function startLive(){if(connecting)return;const aid=assistantFor(biz);if(!aid)return;stopAny();connecting=true;liveBtnState('Connecting…');++run;C={mode:'live'};LV={lastWho:null};beginCall('You','your browser');$('#acts').innerHTML='<p class="idle">Connecting the real voice assistant. Allow the microphone when your browser asks.</p>';
+function liveBtnState(t){const b=$('#liveBtn');const ok=!!(VC.publicKey&&assistantFor(biz));b.hidden=!ok;b.disabled=!!t;b.lastChild.textContent=t||'Talk to it now'}
+async function startLive(){if(connecting)return;const aid=assistantFor(biz);if(!aid)return;stopAny();connecting=true;liveBtnState('Connecting…');++run;C={mode:'live'};LV={lastWho:null};beginCall('You','your browser');clearInterval(tick);$('#ctime').textContent='';$('#cstate').textContent='Connecting…';$('#tx').innerHTML='';$('#try').hidden=true;$('#vnote').textContent='Allow your microphone when asked.';$('#acts').innerHTML='<p class="idle">Connecting the real voice assistant. Allow the microphone when your browser asks.</p>';
   try{await loadVapi();if(!vapi){vapi=new window.SevVapi(VC.publicKey);
       vapi.on('speech-start',()=>waveOn('a'));vapi.on('speech-end',()=>waveOn(null));
       vapi.on('message',m=>{if(!(m&&m.type==='transcript'&&m.transcriptType==='final'&&C&&C.mode==='live'&&LV))return;const who=m.role==='assistant'?'a':'c';liveLine(who,m.transcript);
-        const t=m.transcript.toLowerCase();
+        const t=m.transcript.toLowerCase().replace(/’/g,"'");
         if(who==='c'&&/pain|swell|bleed|late|cold|refund|complain|दर्द|देर/.test(t))und([['Needs care','e']]);
         if(who==='c'&&/book|appoint|table|reserve|visit|order|बुक/.test(t))und([['Booking','g']]);
         if(who==='c'&&/price|cost|how much|emi|rate|कितन/.test(t))und([['Price question','y']]);
-        if(who==='a'&&!LV.booked&&/(booked|you’re booked|you're booked|confirmed|बुक हो|हो गया)/.test(t)){LV.booked=1;$('#acts .idle')?.remove();act(['Booked','Sent WhatsApp confirmation']);bump('book')}
+        if(who==='a'&&!LV.booked&&/(you're booked|is booked|are booked|booking is confirmed|appointment is confirmed|बुक हो ग|book ho ga)/.test(t)&&!/(not|n't) (yet )?(booked|confirmed)|नहीं/.test(t)){LV.booked=1;$('#acts .idle')?.remove();act(['Added to the calendar']);bump('book')}
         if(who==='a'&&!LV.urgent&&BZ.staffRe.test(t)){LV.urgent=1;$('#acts .idle')?.remove();act([BZ.staffAct,'warn']);bump('urg')}});
-      vapi.on('call-start',()=>{connecting=false;liveBtnState('On a live call');$('#acts').innerHTML='<p class="idle">Live. Speak naturally; the assistant is listening.</p>';sys('Live AI voice · speak now')});
+      vapi.on('call-start',()=>{connecting=false;liveBtnState('On a live call');$('#cstate').textContent='Connected';startClock();$('#vnote').textContent='You’re live. Just talk.';$('#acts').innerHTML='<p class="idle">Live. Speak naturally; the assistant is listening.</p>';sys('Connected · speak now')});
       vapi.on('call-end',()=>{connecting=false;finishLive()});
-      vapi.on('error',()=>{connecting=false;if(C&&C.mode==='live'){sys('The live voice line dropped. Try again in a moment, or listen to a recorded call.');run++;endCall(null)}LV=null;liveBtnState()})}
-    await vapi.start(aid)}catch(e){connecting=false;sys('The live voice line couldn’t start here. It works on the SEVORA website in Chrome, Edge or Safari with a microphone.');run++;endCall(null);LV=null;liveBtnState()}}
+      vapi.on('error',lost)}
+    const c=await vapi.start(aid,overrides());if(!c)lost()}catch(e){lost(e)}}
+/* never leave a visitor stuck: say what happened and give another way to reach us */
+function lost(e){if(!C)return;connecting=false;const mic=/NotAllowed|Permission|denied/i.test(((e&&(e.name||''))+' '+(e&&(e.message||e.errorMsg||(e.error&&e.error.message))||'')));run++;endCall(null);LV=null;liveBtnState();$('#tx').innerHTML='';sys(mic?'Your browser is blocking the microphone. Allow it for this page, then tap the green button again.':'Our demo line is busy right now. Message us on WhatsApp and we’ll call you with a live demo.')}
 $('#liveBtn').onclick=()=>{$('.stage').scrollIntoView({behavior:'smooth',block:'start'});startLive()};
 if(VC.publicKey){['pointerenter','touchstart','focus'].forEach(ev=>$('#liveBtn').addEventListener(ev,()=>loadVapi().catch(()=>{}),{once:true,passive:true}));
   (window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>loadVapi().catch(()=>{}))}
 
 let start='clinic';try{start=new URL(location.href).searchParams.get('biz')||'clinic'}catch(e){}
-setBiz(start,true);contact();setMode();
-(async()=>{try{sample=window.claude?await window.claude.use('sample'):null;if(sample){const lim=await sample.limits().catch(()=>null);live=!!lim}}catch(e){live=false}setMode()})();
+setBiz(start,true);setAccent(accent);contact();
 })();
 </script>
 

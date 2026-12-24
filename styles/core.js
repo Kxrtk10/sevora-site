@@ -69,7 +69,7 @@ export const WHY = 'Too many people are told to be afraid of AI. We started SEVO
 export const SAY = ['Every big name was once a small name that kept going.', 'Technology should serve people. Never the other way round.', 'Good work should never go unseen.', 'The world won’t slow down. You don’t have to run alone.', 'Small is how every great thing starts.'];
 export const HELPERS = [
   ['demos/home-services.html', 'The voice team', 'One says hello. Three know what to do next.', 'Talk to them'],
-  ['demos/voice.html', 'Night receptionist', 'Answers calls at 2 AM and books the visit.', 'Hear a call'],
+  ['demos/voice.html', 'Night receptionist', 'Answers calls at 2 AM and books the visit.', 'Talk to it'],
   ['demos/cafe.html', 'Café concierge', 'Takes orders and table bookings by chat.', 'Order something'],
   ['demos/dental.html', 'Clinic front desk', 'Fills the diary and reminds people to come.', 'Book a visit'],
   ['demos/autopilot.html', 'Eight helpers, one café', 'They run a whole day. The owner taps yes or no.', 'Watch the day'],
