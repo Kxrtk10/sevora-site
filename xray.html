@@ -142,6 +142,8 @@ document.querySelectorAll('[data-ask]').forEach(f => f.addEventListener('submit'
   } catch (x) { hint.classList.add('err'); hint.textContent = x.message && x.message.length > 14 && !/fetch|abort|load/i.test(x.message) ? x.message : "The X-ray machine isn't answering right now. Please try again in a minute."; }
   clearInterval(tm); window.scanning = false; bt.disabled = false; busy = false;
 }));
+/* a link like xray.html?site=business.com starts that check-up straight away */
+{ const site = new URLSearchParams(location.search).get('site'), f0 = document.querySelector('[data-ask]'); if (site && f0) { f0.url.value = site.slice(0, 200); setTimeout(() => f0.requestSubmit(), 600); } }
 fetch('media/xray-sevora.json').then(r => r.json()).then(r => { if (!out.firstChild) show(r, true); }).catch(() => {});
 })();
 </script>
