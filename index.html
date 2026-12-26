@@ -1183,8 +1183,10 @@ $$('form[data-netlify]').forEach(f=>{if(LIVE)f.addEventListener('focusin',()=>fe
 $$('form[data-netlify]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const done=()=>f.classList.add('done');
   const fd=new FormData(f);
   if(LIVE){const j=Object.fromEntries(fd);j.page=location.pathname;
-    const send=u=>fetch(u+'/leads',{method:'POST',mode:u[0]==='/'?'same-origin':'no-cors',keepalive:true,body:new URLSearchParams(j)});
-    send(CORE).then(r=>{if(CORE[0]==='/'&&!r.ok&&r.status!==429)throw 0}).catch(()=>send('https://sevora-core.onrender.com').catch(()=>{}));
+    /* no form-name here: Netlify Forms keeps any post that carries it, on every path. JSON for the same reason. */
+    delete j['form-name'];const DIRECT='https://sevora-core.onrender.com',body=JSON.stringify(j);
+    const direct=()=>fetch(DIRECT+'/leads',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(j)}).catch(()=>{});
+    if(CORE[0]==='/')fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body}).then(async r=>{if(r.status===429)return;const x=await r.json();if(!x.ok)throw 0}).catch(direct);else direct();
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}).then(done).catch(done)}else done()}));
 
 /* earth film: frames scrubbed by scroll */

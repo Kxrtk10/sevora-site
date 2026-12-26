@@ -286,6 +286,8 @@ How to reply:
     const f = { 'form-name': 'enquiry', bot: '', name: a.name || '', business: a.business || '', email: a.email || '', phone: '', need: a.need || 'Not sure yet, advise me', message: (a.message || '') + '\n\n(sent from the Ask SEVORA chat on ' + location.pathname + ')' };
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return 'Not sent: the email looks invalid. Ask the visitor to check it.';
     const r = await fetch(ROOT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(f).toString() });
+    delete f['form-name'];   // Netlify Forms keeps any post that carries form-name, so the backend copy goes without it, as JSON
+    await fetch(API + '/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ ...f, page: location.pathname }) }).catch(() => {});
     return r.ok ? 'Sent. Kartik will reply by email within a day.' : 'Not sent: the form did not accept it. Give the visitor the email sevora.build@gmail.com.';
   }
 
