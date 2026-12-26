@@ -3,7 +3,7 @@
    Voice: the "SEVORA Concierge" Vapi assistant, which books free discovery calls into the SEVORA calendar.
    Only the Vapi PUBLIC key lives here (safe by design). If the AI can't be reached, a short enquiry form takes over. */
 (() => {
-  const API = 'https://sevora-core.onrender.com';
+  const API = /(^|\.)netlify\.app$|(^|\.)sevora/.test(location.hostname)?'/api':'https://sevora-core.onrender.com';   // our own address: some phone networks block onrender.com
   const VAPI_PUBLIC = 'a04e669c-aead-45a0-b75c-f7e90a126cb3';
   const CONCIERGE = '16040c96-279d-403f-8311-d078a47b96e6';
   const ROOT = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/ask\.js(\?.*)?$/, '') : '/';

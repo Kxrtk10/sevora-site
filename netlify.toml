@@ -5,6 +5,13 @@
 
 # Images, frames and videos rarely change: let browsers keep them for a week (repeat visits load instantly)
 # and quietly refresh them in the background. Pages themselves are not cached, so text updates show at once.
+# The backend, reached through our own address. Some Indian phone networks block onrender.com, so visitors never contact it directly.
+[[redirects]]
+  from = "/api/*"
+  to = "https://sevora-core.onrender.com/:splat"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/media/*"
   [headers.values]

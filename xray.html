@@ -92,7 +92,7 @@ footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--mute
 
 <script>
 (() => {
-const API = window.XRAY_API || 'https://sevora-core.onrender.com', $ = s => document.querySelector(s), out = $('#out');
+const API = window.XRAY_API || (/(^|\.)netlify\.app$|(^|\.)sevora/.test(location.hostname)?'/api':'https://sevora-core.onrender.com'), $ = s => document.querySelector(s), out = $('#out');
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const col = s => s >= 80 ? 'var(--good)' : s >= 55 ? 'var(--gold)' : 'var(--bad)';
 if (/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) document.querySelectorAll('[data-in]').forEach(e => e.textContent = e.dataset.in);
@@ -134,7 +134,8 @@ document.querySelectorAll('[data-ask]').forEach(f => f.addEventListener('submit'
   const tm = setInterval(() => hint.textContent = steps[Math.min(++i, steps.length - 1)], 2600);
   try {
     const ac = new AbortController(), to = setTimeout(() => ac.abort(), 90000);
-    const q = await fetch(API + '/xray', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url}), signal: ac.signal}); clearTimeout(to);
+    const go = u => fetch(u + '/xray', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({url}), signal: ac.signal});
+    let q = await go(API); if (API[0] === '/' && q.status >= 502) q = await go('https://sevora-core.onrender.com').catch(() => q); clearTimeout(to);   // very slow sites: ask the backend directly
     const r = await q.json().catch(() => ({}));
     if (!q.ok) throw new Error(typeof r.detail === 'string' ? r.detail : 'x');
     $('#rt').textContent = r.host; $('#rs').textContent = `We read ${r.pages_read} page${r.pages_read > 1 ? 's' : ''}, the way a visitor would. Here's what we found.`;

@@ -4,7 +4,7 @@
    If the AI can't be reached, the demo quietly falls back to its built-in demo mode. */
 (() => {
   if (window.SEV_APP) return; // inside the SEVORA app, the app itself talks to the AI
-  const API = 'https://sevora-core.onrender.com';
+  const API = /(^|\.)netlify\.app$|(^|\.)sevora/.test(location.hostname)?'/api':'https://sevora-core.onrender.com';   // our own address: some phone networks block onrender.com
   const SITE = (location.pathname.split('/').pop() || '').replace('.html', '');
 
   // wake the server as soon as the page opens (the free plan sleeps when idle)

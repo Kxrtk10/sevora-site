@@ -939,12 +939,14 @@ if(need){const set=b=>{need.querySelectorAll('button').forEach(x=>x.setAttribute
   need.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b)});
   const h=location.hash.slice(1);const pre=need.querySelector(`[data-need="${h}"]`);if(pre)set(pre)}
 /* each enquiry goes to Netlify Forms (backup + email) and to SEVORA Core (saved, alert, instant personal reply) */
-const CORE='https://sevora-core.onrender.com';
-$$('form[data-netlify]').forEach(f=>{if(LIVE)f.addEventListener('focusin',()=>fetch(CORE+'/health',{mode:'no-cors'}).catch(()=>{}),{once:true})});
+/* through our own address: some phone networks in India block onrender.com itself */
+const CORE=/(^|\.)netlify\.app$|(^|\.)sevora/.test(location.hostname)?'/api':'https://sevora-core.onrender.com';
+$$('form[data-netlify]').forEach(f=>{if(LIVE)f.addEventListener('focusin',()=>fetch(CORE+'/health').catch(()=>{}),{once:true})});
 $$('form[data-netlify]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const done=()=>f.classList.add('done');
   const fd=new FormData(f);
   if(LIVE){const j=Object.fromEntries(fd);j.page=location.pathname;
-    fetch(CORE+'/leads',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(j)}).catch(()=>{});
+    const send=u=>fetch(u+'/leads',{method:'POST',mode:u[0]==='/'?'same-origin':'no-cors',keepalive:true,body:new URLSearchParams(j)});
+    send(CORE).then(r=>{if(CORE[0]==='/'&&!r.ok&&r.status!==429)throw 0}).catch(()=>send('https://sevora-core.onrender.com').catch(()=>{}));
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}).then(done).catch(done)}else done()}));
 
 /* earth film: frames scrubbed by scroll */
