@@ -344,6 +344,8 @@ How to reply:
     if (vState === 'live') { try { vapi.stop(); } catch (_) {} return; }
     if (vState !== 'idle') return;
     vUI('connecting', 'Connecting…');
+    const pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'script'; pl.href = 'https://c.daily.co/call-machine/versioned/0.87.0/static/call-machine-object-bundle.js'; document.head.append(pl);
+    loadVapi().catch(() => {});
     try {   // the microphone comes first, so a call never starts deaf
       const ms = await navigator.mediaDevices.getUserMedia({ audio: true }); ms.getTracks().forEach(t => t.stop());
     } catch (_) {
@@ -355,6 +357,7 @@ How to reply:
       await loadVapi();
       if (!vapi) {
         vapi = new window.SevVapi(VAPI_PUBLIC);
+        vapi.sleep = () => Promise.resolve();   // the library waits a fixed second on phones for the microphone; we already have it
         vapi.on('call-start', () => { vUI('live', 'End call'); add('n', 'Voice call started. Speak naturally.'); });
         vapi.on('call-end', () => { vUI('idle', 'Talk to SEVORA'); add('n', 'Call ended.'); });
         vapi.on('error', () => { vUI('idle', 'Talk to SEVORA'); add('n', "The voice line didn't connect. Check your microphone, or type here instead."); });

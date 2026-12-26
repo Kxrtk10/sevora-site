@@ -887,10 +887,11 @@ if(need){const set=b=>{need.querySelectorAll('button').forEach(x=>x.setAttribute
   const h=location.hash.slice(1);const pre=need.querySelector(`[data-need="${h}"]`);if(pre)set(pre)}
 /* each enquiry goes to Netlify Forms (backup + email) and to SEVORA Core (saved, alert, instant personal reply) */
 const CORE='https://sevora-core.onrender.com';
+$$('form[data-netlify]').forEach(f=>{if(LIVE)f.addEventListener('focusin',()=>fetch(CORE+'/health',{mode:'no-cors'}).catch(()=>{}),{once:true})});
 $$('form[data-netlify]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const done=()=>f.classList.add('done');
   const fd=new FormData(f);
   if(LIVE){const j=Object.fromEntries(fd);j.page=location.pathname;
-    fetch(CORE+'/leads',{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(j)}).catch(()=>{});
+    fetch(CORE+'/leads',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(j)}).catch(()=>{});
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}).then(done).catch(done)}else done()}));
 
 /* earth film: frames scrubbed by scroll */

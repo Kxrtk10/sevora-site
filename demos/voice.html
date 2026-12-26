@@ -9,6 +9,7 @@
 <body>
 <title>Voice Desk — SEVORA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://api.vapi.ai">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Geist:wght@400..650&family=Geist+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
@@ -300,7 +301,7 @@ const B={};
 /* ---------- 1. Dental clinic ---------- */
 B.clinic={name:'Aligna Dental',letter:'A',phone:'+91 40 4800 1212',kind:'clinic',
  view:'Clinic’s view · calls tonight',desc:'What the clinic sees while the assistant is on a call: what the caller needs, what was done, and a summary when they hang up.',
- kpis:['calls answered tonight','appointments booked','put through to a dentist'],stats:{calls:6,book:3,urg:1},sumTo:'sent to the clinic on WhatsApp',
+ kpis:['calls answered tonight','appointments booked','put through to a dentist'],stats:{calls:6,book:3,urg:1},sumTo:'what the clinic receives',
  watch:'Listen to a 2 AM call · 45 sec',scen:['2 AM toothache','Booking a cleaning','हिंदी: समय बदलना'],
  greet:'Hello, you’ve reached Aligna Dental. I’m the clinic’s AI assistant. How can I help?',
  staffAct:'Alerted the on-call dentist',staffRe:/on-call|on call|ऑन-कॉल|dr\.? meher/,
@@ -356,7 +357,7 @@ B.clinic={name:'Aligna Dental',letter:'A',phone:'+91 40 4800 1212',kind:'clinic'
 /* ---------- 2. Café ---------- */
 B.cafe={name:'Kaapi Theory',letter:'K',phone:'+91 40 4811 3636',kind:'café',
  view:'Café’s view · calls today',desc:'What the café sees while the assistant is on a call: tables, orders, complaints and anything the manager must handle.',
- kpis:['calls answered today','tables & orders taken','sent to the manager'],stats:{calls:14,book:7,urg:1},sumTo:'sent to the manager on WhatsApp',
+ kpis:['calls answered today','tables & orders taken','sent to the manager'],stats:{calls:14,book:7,urg:1},sumTo:'what the manager receives',
  watch:'Listen to a birthday booking · 40 sec',scen:['Birthday table for 8','Office order: 40 coffees','हिंदी: देर से आई डिलीवरी'],
  greet:'Hi, you’ve reached Kaapi Theory in Jubilee Hills. I’m the café’s AI assistant. How can I help?',
  staffAct:'Flagged to the manager',staffRe:/manager|मैनेजर/,
@@ -414,7 +415,7 @@ B.cafe={name:'Kaapi Theory',letter:'K',phone:'+91 40 4811 3636',kind:'café',
 /* ---------- 3. Real estate ---------- */
 B.realestate={name:'Tessera Heights',letter:'T',phone:'+91 40 4822 7070',kind:'project',
  view:'Sales team’s view · calls today',desc:'What the sales team sees while the assistant is on a call: budget, timeline, how serious the buyer is, and visits booked.',
- kpis:['calls answered today','site visits booked','hot leads sent to sales'],stats:{calls:11,book:4,urg:2},sumTo:'sent to sales on WhatsApp',
+ kpis:['calls answered today','site visits booked','hot leads sent to sales'],stats:{calls:11,book:4,urg:2},sumTo:'what the sales team receives',
  watch:'Listen to a 9:40 PM ad lead · 50 sec',scen:['Instagram ad lead, 9:40 PM','NRI buyer calling from the US','हिंदी: पज़ेशन और लोन'],
  greet:'Good evening, you’ve reached Tessera Heights in Kokapet. I’m the project’s AI assistant. How can I help?',
  staffAct:'Sent to sales as a hot lead',staffRe:/ananya|sales team/,
@@ -487,7 +488,7 @@ function setLive(on,sub){$('#olive').classList.toggle('on',on);$('#oliveT').text
 function idleState(){$('#cstate').textContent='Ready to call';$('#ctime').textContent=BZ.phone;$('#callL').textContent='Call';$('#try').hidden=false;$('#vnote').textContent='Tap the green button and speak.'}
 function beginCall(name,phone){$('#tx').innerHTML='';$('#und').innerHTML='';$('#acts').innerHTML='<p class="idle">Listening…</p>';$('#sumBox').innerHTML='';
   $('#cstate').textContent='Connected';startClock();setLive(true,`${name} · ${phone}`);$('#callBtn').className='kb end';$('#callBtn').setAttribute('aria-label','End the call');$('#callL').textContent='End';sys('Call connected · assistant answering')}
-function endCall(summary){clearInterval(tick);waveOn(null);$('#cstate').textContent='Call ended';setLive(false,'call ended');$('#callBtn').className='kb start';$('#callBtn').setAttribute('aria-label','Start the call');$('#callL').textContent='Call';
+function endCall(summary){answered();clearInterval(tick);$('#vnote').textContent='Tap the green button to call again.';waveOn(null);$('#cstate').textContent='Call ended';setLive(false,'call ended');$('#callBtn').className='kb start';$('#callBtn').setAttribute('aria-label','Start the call');$('#callL').textContent='Call';
   sys('Call ended');
   if(summary){bump('calls');const s=summary;$('#sumBox').innerHTML=`<div class="sum" id="pSum"><b>Call summary · ${esc(BZ.sumTo)}</b><p>${esc(s.why)}</p><dl><dt>Caller</dt><dd>${esc(s.name)} · ${esc(s.phone)}</dd><dt>Done</dt><dd>${esc(s.done)}</dd><dt>Needs you</dt><dd>${esc(s.needs)}</dd></dl></div>`;
     $('#log').insertAdjacentHTML('afterbegin',`<div><time>${clock()}</time><span>${esc(s.name)}<small>${esc(s.short||s.why)}</small></span><span class="chip ${s.out[1]}">${esc(s.out[0])}</span><em>${esc(s.dur||'1m 50s')}</em></div>`)}
@@ -524,6 +525,13 @@ let accent='in';try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||''
 function setAccent(a){accent=a;$$('#acc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a))}
 const overrides=()=>{const v=VOICE[accent]&&VOICE[accent][biz==='realestate'?'m':'f'];return v?{voice:{provider:'cartesia',model:'sonic-3.6',voiceId:v[0],language:v[1]}}:undefined};
 const assistantFor=k=>(VC.assistants&&VC.assistants[k])||(k==='clinic'?VC.assistantId:'')||'';
+/* fetch the call engine before anyone taps, so the tap goes straight to ringing (address must match the one inside vapi.js) */
+const ENGINE='https://c.daily.co/call-machine/versioned/0.87.0/static/call-machine-object-bundle.js';
+function warm(){if(warm.on)return;warm.on=1;const l=document.createElement('link');l.rel='preload';l.as='script';l.href=ENGINE;document.head.append(l);loadVapi().catch(()=>{})}
+/* a real phone rings while it connects */
+const ring={ctx:null,t:0,start(){this.stop();try{const X=window.AudioContext||window.webkitAudioContext;if(!X)return;const c=this.ctx=new X();c.resume&&c.resume();const beat=()=>{if(this.ctx!==c)return;const n=c.currentTime+.02;[0,.6].forEach(d=>{const g=c.createGain();g.gain.setValueAtTime(0,n+d);g.gain.linearRampToValueAtTime(.05,n+d+.03);g.gain.setValueAtTime(.05,n+d+.36);g.gain.linearRampToValueAtTime(0,n+d+.4);g.connect(c.destination);[400,425].forEach(f=>{const o=c.createOscillator();o.frequency.value=f;o.connect(g);o.start(n+d);o.stop(n+d+.42)})})};beat();this.t=setInterval(beat,3000)}catch(e){}},stop(){clearInterval(this.t);const c=this.ctx;this.ctx=null;if(c)try{c.close()}catch(e){}}};
+let slow=0;const ringing=()=>{ring.start();$('#cstate').textContent='Ringing…';$('#vnote').textContent='Calling. They’ll pick up in a moment.';clearTimeout(slow);slow=setTimeout(()=>{if(connecting)$('#vnote').textContent='Still connecting. A slow network can take a few seconds more.'},7000)};
+const answered=()=>{ring.stop();clearTimeout(slow)};
 function loadVapi(){if(window.SevVapi)return Promise.resolve();if(!vload)vload=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vapi.js';sc.async=true;sc.onload=ok;sc.onerror=()=>{vload=null;no()};document.head.append(sc)});return vload}
 function liveLine(who,text){const last=$('#tx').lastElementChild;if(last&&last.classList.contains('ln')&&last.classList.contains(who)&&LV&&LV.lastWho===who){last.append(' '+text);$('#tx').scrollTop=1e9}else line(who,text);if(LV)LV.lastWho=who}
 function liveSummary(){const L=LV||{};return{name:'Website visitor',phone:'live voice call',short:L.urgent?BZ.staffAct:L.booked?'Booked by voice':'Live voice call',why:L.urgent?`The assistant handled the call and ${BZ.staffAct.toLowerCase()}.`:L.booked?'Booked by voice on a live call.':'Live voice call on the website.',done:L.booked?'Added to the calendar.':'Answered the caller.',needs:L.urgent?'Your team to follow up.':'Nothing.',out:L.urgent?['Needs you','e']:L.booked?['Booked','g']:['Live call','g'],dur:$('#ctime').textContent}}
@@ -531,8 +539,8 @@ function finishLive(silent){if(!C||C.mode!=='live')return;run++;endCall(silent&&
 function liveBtnState(t){const b=$('#liveBtn');const ok=!!(VC.publicKey&&assistantFor(biz));b.hidden=!ok;b.disabled=!!t;b.lastChild.textContent=t||'Talk to it now'}
 async function startLive(){if(connecting)return;const aid=assistantFor(biz);if(!aid)return;stopAny();connecting=true;liveBtnState('Connecting…');++run;C={mode:'live'};LV={lastWho:null};beginCall('You','your browser');clearInterval(tick);$('#ctime').textContent='';$('#cstate').textContent='Connecting…';$('#tx').innerHTML='';$('#try').hidden=true;$('#vnote').textContent='Allow your microphone when asked.';$('#acts').innerHTML='<p class="idle">Connecting the real voice assistant. Allow the microphone when your browser asks.</p>';
   const mine=run;
-  try{await micFirst();if(run!==mine||!C)return;await loadVapi();if(!vapi){vapi=new window.SevVapi(VC.publicKey);
-      vapi.on('speech-start',()=>waveOn('a'));vapi.on('speech-end',()=>waveOn(null));
+  try{warm();await micFirst();if(run!==mine||!C)return;ringing();await loadVapi();if(run!==mine||!C)return;if(!vapi){vapi=new window.SevVapi(VC.publicKey);vapi.sleep=()=>Promise.resolve(); /* the library waits a fixed second on phones for the microphone; we already have it */
+      vapi.on('speech-start',()=>{answered();waveOn('a')});vapi.on('speech-end',()=>waveOn(null));
       vapi.on('message',m=>{if(!(m&&m.type==='transcript'&&m.transcriptType==='final'&&C&&C.mode==='live'&&LV))return;const who=m.role==='assistant'?'a':'c';liveLine(who,m.transcript);
         const t=m.transcript.toLowerCase().replace(/’/g,"'");
         if(who==='c'&&/pain|swell|bleed|late|cold|refund|complain|दर्द|देर/.test(t))und([['Needs care','e']]);
@@ -540,7 +548,7 @@ async function startLive(){if(connecting)return;const aid=assistantFor(biz);if(!
         if(who==='c'&&/price|cost|how much|emi|rate|कितन/.test(t))und([['Price question','y']]);
         if(who==='a'&&!LV.booked&&/(you're booked|is booked|are booked|booking is confirmed|appointment is confirmed|बुक हो ग|book ho ga)/.test(t)&&!/(not|n't) (yet )?(booked|confirmed)|नहीं/.test(t)){LV.booked=1;$('#acts .idle')?.remove();act(['Added to the calendar']);bump('book')}
         if(who==='a'&&!LV.urgent&&BZ.staffRe.test(t)){LV.urgent=1;$('#acts .idle')?.remove();act([BZ.staffAct,'warn']);bump('urg')}});
-      vapi.on('call-start',()=>{connecting=false;liveBtnState('On a live call');$('#cstate').textContent='Connected';startClock();$('#vnote').textContent='You’re live. Just talk.';$('#acts').innerHTML='<p class="idle">Live. Speak naturally; the assistant is listening.</p>';sys('Connected · speak now')});
+      vapi.on('call-start',()=>{answered();connecting=false;liveBtnState('On a live call');$('#cstate').textContent='Connected';startClock();$('#vnote').textContent='You’re live. Just talk.';$('#acts').innerHTML='<p class="idle">Live. Speak naturally; the assistant is listening.</p>';sys('Connected · speak now')});
       vapi.on('call-end',()=>{connecting=false;finishLive()});
       vapi.on('error',lost)}
     if(run!==mine||!C)return;const c=await vapi.start(aid,overrides());if(!c)lost()}catch(e){if(run===mine)lost(e)}}
@@ -550,8 +558,8 @@ async function micFirst(){const md=navigator.mediaDevices;if(!md||!md.getUserMed
 /* never leave a visitor stuck: say what happened and give another way to reach us */
 function lost(e){if(!C)return;connecting=false;const mic=/NotAllowed|NotFound|NotReadable|Permission|denied/i.test(((e&&(e.name||''))+' '+(e&&(e.message||e.errorMsg||(e.error&&e.error.message))||'')));run++;endCall(null);LV=null;liveBtnState();$('#tx').innerHTML='';sys(mic&&INAPP?'Instagram and Facebook open links in their own browser, which blocks the microphone. Tap the ⋯ at the top, choose “Open in browser”, then tap the green button.':mic?'Your browser is blocking the microphone. Allow it for this page, then tap the green button again.':'Our demo line is busy right now. Message us on WhatsApp and we’ll call you with a live demo.')}
 $('#liveBtn').onclick=()=>{$('.stage').scrollIntoView({behavior:'smooth',block:'start'});startLive()};
-if(VC.publicKey){['pointerenter','touchstart','focus'].forEach(ev=>$('#liveBtn').addEventListener(ev,()=>loadVapi().catch(()=>{}),{once:true,passive:true}));
-  (window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>loadVapi().catch(()=>{}))}
+if(VC.publicKey){['pointerenter','touchstart','focus'].forEach(ev=>$('#liveBtn').addEventListener(ev,warm,{once:true,passive:true}));
+  (window.requestIdleCallback||(f=>setTimeout(f,1500)))(warm)}
 
 let start='clinic';try{start=new URL(location.href).searchParams.get('biz')||'clinic'}catch(e){}
 setBiz(start,true);setAccent(accent);contact();
