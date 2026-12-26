@@ -530,7 +530,8 @@ function liveSummary(){const L=LV||{};return{name:'Website visitor',phone:'live 
 function finishLive(silent){if(!C||C.mode!=='live')return;run++;endCall(silent&&!LV?.lastWho?null:liveSummary());LV=null;liveBtnState()}
 function liveBtnState(t){const b=$('#liveBtn');const ok=!!(VC.publicKey&&assistantFor(biz));b.hidden=!ok;b.disabled=!!t;b.lastChild.textContent=t||'Talk to it now'}
 async function startLive(){if(connecting)return;const aid=assistantFor(biz);if(!aid)return;stopAny();connecting=true;liveBtnState('Connecting…');++run;C={mode:'live'};LV={lastWho:null};beginCall('You','your browser');clearInterval(tick);$('#ctime').textContent='';$('#cstate').textContent='Connecting…';$('#tx').innerHTML='';$('#try').hidden=true;$('#vnote').textContent='Allow your microphone when asked.';$('#acts').innerHTML='<p class="idle">Connecting the real voice assistant. Allow the microphone when your browser asks.</p>';
-  try{await loadVapi();if(!vapi){vapi=new window.SevVapi(VC.publicKey);
+  const mine=run;
+  try{await micFirst();if(run!==mine||!C)return;await loadVapi();if(!vapi){vapi=new window.SevVapi(VC.publicKey);
       vapi.on('speech-start',()=>waveOn('a'));vapi.on('speech-end',()=>waveOn(null));
       vapi.on('message',m=>{if(!(m&&m.type==='transcript'&&m.transcriptType==='final'&&C&&C.mode==='live'&&LV))return;const who=m.role==='assistant'?'a':'c';liveLine(who,m.transcript);
         const t=m.transcript.toLowerCase().replace(/’/g,"'");
@@ -542,9 +543,12 @@ async function startLive(){if(connecting)return;const aid=assistantFor(biz);if(!
       vapi.on('call-start',()=>{connecting=false;liveBtnState('On a live call');$('#cstate').textContent='Connected';startClock();$('#vnote').textContent='You’re live. Just talk.';$('#acts').innerHTML='<p class="idle">Live. Speak naturally; the assistant is listening.</p>';sys('Connected · speak now')});
       vapi.on('call-end',()=>{connecting=false;finishLive()});
       vapi.on('error',lost)}
-    const c=await vapi.start(aid,overrides());if(!c)lost()}catch(e){lost(e)}}
+    if(run!==mine||!C)return;const c=await vapi.start(aid,overrides());if(!c)lost()}catch(e){if(run===mine)lost(e)}}
+/* the microphone comes first: the call only starts once we can hear the visitor (a call used to start, hear nothing and drop) */
+const INAPP=/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+async function micFirst(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia)throw new DOMException('no microphone here','NotAllowedError');const s=await md.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}
 /* never leave a visitor stuck: say what happened and give another way to reach us */
-function lost(e){if(!C)return;connecting=false;const mic=/NotAllowed|Permission|denied/i.test(((e&&(e.name||''))+' '+(e&&(e.message||e.errorMsg||(e.error&&e.error.message))||'')));run++;endCall(null);LV=null;liveBtnState();$('#tx').innerHTML='';sys(mic?'Your browser is blocking the microphone. Allow it for this page, then tap the green button again.':'Our demo line is busy right now. Message us on WhatsApp and we’ll call you with a live demo.')}
+function lost(e){if(!C)return;connecting=false;const mic=/NotAllowed|NotFound|NotReadable|Permission|denied/i.test(((e&&(e.name||''))+' '+(e&&(e.message||e.errorMsg||(e.error&&e.error.message))||'')));run++;endCall(null);LV=null;liveBtnState();$('#tx').innerHTML='';sys(mic&&INAPP?'Instagram and Facebook open links in their own browser, which blocks the microphone. Tap the ⋯ at the top, choose “Open in browser”, then tap the green button.':mic?'Your browser is blocking the microphone. Allow it for this page, then tap the green button again.':'Our demo line is busy right now. Message us on WhatsApp and we’ll call you with a live demo.')}
 $('#liveBtn').onclick=()=>{$('.stage').scrollIntoView({behavior:'smooth',block:'start'});startLive()};
 if(VC.publicKey){['pointerenter','touchstart','focus'].forEach(ev=>$('#liveBtn').addEventListener(ev,()=>loadVapi().catch(()=>{}),{once:true,passive:true}));
   (window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>loadVapi().catch(()=>{}))}

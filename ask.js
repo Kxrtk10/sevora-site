@@ -344,6 +344,13 @@ How to reply:
     if (vState === 'live') { try { vapi.stop(); } catch (_) {} return; }
     if (vState !== 'idle') return;
     vUI('connecting', 'Connecting…');
+    try {   // the microphone comes first, so a call never starts deaf
+      const ms = await navigator.mediaDevices.getUserMedia({ audio: true }); ms.getTracks().forEach(t => t.stop());
+    } catch (_) {
+      vUI('idle', 'Talk to SEVORA');
+      add('n', /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? 'Instagram and Facebook block the microphone in their own browser. Tap the ⋯ at the top, choose “Open in browser”, then try again. Or type here.' : 'Your browser is blocking the microphone. Allow it for this page and try again, or type here instead.');
+      return;
+    }
     try {
       await loadVapi();
       if (!vapi) {
