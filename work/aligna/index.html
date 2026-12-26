@@ -472,6 +472,7 @@ html.sev-hold #status{opacity:0}
 <footer><div class="wrap edge"><span>© 2026 Aligna Dental · Kondapur, Hyderabad</span><span>Concept clinic · site by SEVORA</span></div></footer>
 
 <script>
+const phoneEase=(()=>{const ph=matchMedia('(pointer:coarse)').matches&&innerWidth<=1024;let l=0;return k=>{if(!ph)return k;const n=performance.now(),d=Math.min(.12,Math.max(.004,(n-l)/1000));l=n;return 1-Math.pow(1-k,d*60)}})();
 /* ============ CONFIG ============ */
 const EMB=window.SEQ_FRAMES||null;
 const CONFIG={
@@ -536,7 +537,7 @@ if(N>0){
 }else{statusT.textContent='Animation coming soon'}
 
 (function loop(){
-  current+=(target-current)*(reduce?1:CONFIG.smoothing);
+  current+=(target-current)*(reduce?1:phoneEase(CONFIG.smoothing));
   if(Math.abs(target-current)<.0005)current=target;
   updateBeats(current);
   if(N>0)drawFrame(Math.round(current*(N-1)));

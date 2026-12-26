@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--mute
 <footer><div class="w"><span>SEVORA, an AI studio from Hyderabad working worldwide</span><span>Copperline Home Services is a made-up company for this demo.</span></div></footer>
 
 <script>
+const phoneEase=(()=>{const ph=matchMedia('(pointer:coarse)').matches&&innerWidth<=1024;let l=0;return k=>{if(!ph)return k;const n=performance.now(),d=Math.min(.12,Math.max(.004,(n-l)/1000));l=n;return 1-Math.pow(1-k,d*60)}})();
 {
 const $=i=>document.getElementById(i);
 /* ---- scroll film: a phone at the centre, four agents orbit it in 3D and light up in turn ---- */
@@ -132,7 +133,7 @@ function draw(ms){
   x.globalAlpha=o.e*(on?1:.6);const g=x.createRadialGradient(o.X-r*.35,o.Y-r*.4,r*.1,o.X,o.Y,r);g.addColorStop(0,'#fff6e2');g.addColorStop(.35,o.a[2]);g.addColorStop(1,'#33230f');x.fillStyle=g;x.beginPath();x.arc(o.X,o.Y,r,0,7);x.fill();
   const fs=Math.max(14,S*.03);x.font=`600 ${fs}px Geist,sans-serif`;x.fillStyle='#efe9df';x.textAlign='center';const w=x.measureText(o.a[0]).width/2+6;x.fillText(o.a[0],Math.max(w,Math.min(W-w,o.X)),o.z<0?o.Y-r-8:o.Y+r+fs+2);x.globalAlpha=1}})),phone].sort((m,n)=>m.z-n.z).forEach(o=>o.f());
  beats.forEach((b,i)=>b.classList.toggle('on',i===cur))}
-function tick(ms){read();q+=(p-q)*(calm.matches?1:.12);draw(ms);raf=seen&&!document.hidden?requestAnimationFrame(tick):0}
+function tick(ms){read();q+=(p-q)*(calm.matches?1:phoneEase(.12));draw(ms);raf=seen&&!document.hidden?requestAnimationFrame(tick):0}
 const wake=()=>{if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick)};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(w===W&&Math.abs(h-H)<100&&W)return;W=w;H=h;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);read();draw(0)};
 size();addEventListener('resize',size,{passive:true});

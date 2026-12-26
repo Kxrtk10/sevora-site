@@ -446,6 +446,9 @@ body.menu-open{overflow:hidden}
 .o-cap{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;color:#d4ccbf;font-size:clamp(15px,1.2vw,17px)}
 .o-cap b{display:block;font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .o-cap.on{opacity:1;transform:none}
+.origin.scrub{height:250vh;height:250svh}
+.origin.scrub .o-cap{transition:none}
+.origin.scrub .o-stage span.keep{transition:color .35s,text-shadow .35s}
 @media(prefers-reduced-motion:reduce){.origin{height:auto}.o-pin{position:relative;height:auto;padding-block:120px}}
 
 /* product chapters: photo first, the interface rises in on scroll */
@@ -1213,9 +1216,21 @@ if(ost){const sec=ost.closest('.origin'),caps=[...sec.querySelectorAll('.o-cap')
     TM.push(setTimeout(()=>say(1),1300),setTimeout(()=>say(2),2900),setTimeout(()=>ost.classList.add('done'),3300));
     L.forEach((o,n)=>{if(o.k<0)AN.push(o.sp.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translate(${o.rx}px,${o.ry}px) scale(.8)`}],{duration:1100,delay:1500+(n%7)*60,easing:'cubic-bezier(.5,0,.8,.4)',fill:'both'}));
       else AN.push(o.sp.animate([{transform:'none'},{transform:`translate(${o.tx-o.x}px,${o.ty-o.y}px) scale(1.12)`}],{duration:1300,delay:2050+o.k*70,easing:'cubic-bezier(.65,0,.2,1)',fill:'both'}))})}
-  const again=()=>{const was=played;rest();build();if(was||reduce)end()};
+  /* phones: the letters follow the finger instead of a timer, so a quick flick can never outrun the scene. Laptops keep the timed version. */
+  const SCRUB=!reduce&&innerWidth<=900,opin=sec.querySelector('.o-pin');let oc=-1,ot=0,od=-1;
+  const c01=x=>x<0?0:x>1?1:x,io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  if(SCRUB){sec.classList.add('scrub');
+    drawOrigin=()=>{const r=sec.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
+      const p=c01(-r.top/Math.max(1,sec.offsetHeight-opin.offsetHeight)),now=performance.now(),dt=Math.min(.1,(now-ot)/1000);ot=now;
+      oc=oc<0?p:oc+(p-oc)*(1-Math.exp(-dt*16));if(Math.abs(p-oc)<.0008)oc=p;if(oc===od)return;od=oc;const q=oc;
+      L.forEach((o,n)=>{if(o.k<0){const a=c01((q-.1-(n%7)*.018)/.3),e=a*a;o.sp.style.opacity=(1-e).toFixed(3);o.sp.style.transform=`translate3d(${(o.rx*e).toFixed(1)}px,${(o.ry*e).toFixed(1)}px,0) scale(${(1-.2*e).toFixed(3)})`}
+        else{const e=io(c01((q-.3-o.k*.018)/.36));o.sp.style.transform=`translate3d(${((o.tx-o.x)*e).toFixed(1)}px,${((o.ty-o.y)*e).toFixed(1)}px,0) scale(${(1+.12*e).toFixed(3)})`}});
+      ost.classList.toggle('done',q>.76);
+      /* one caption leaves completely before the next arrives, so they never overlap */
+      [1-c01((q-.24)/.06),c01((q-.31)/.06)*(1-c01((q-.58)/.06)),c01((q-.66)/.07)].forEach((v,i)=>{caps[i].style.opacity=v.toFixed(3);caps[i].style.transform=`translate3d(0,${((1-v)*8).toFixed(1)}px,0)`})}}
+  const again=()=>{if(SCRUB){build();od=-1;drawOrigin();return}const was=played;rest();build();if(was||reduce)end()};
   again();SEVresize(again);document.fonts&&document.fonts.ready.then(again);
-  if(!reduce)new IntersectionObserver(es=>{const e=es[es.length-1];if(e.isIntersecting&&e.intersectionRatio>.55)play();else if(!e.isIntersecting){rest();L.forEach(o=>{o.sp.style.opacity='';o.sp.style.transform=''})}},{threshold:[0,.6]}).observe(ost)}
+  if(!reduce&&!SCRUB)new IntersectionObserver(es=>{const e=es[es.length-1];if(e.isIntersecting&&e.intersectionRatio>.55)play();else if(!e.isIntersecting){rest();L.forEach(o=>{o.sp.style.opacity='';o.sp.style.transform=''})}},{threshold:[0,.6]}).observe(ost)}
 /* product chapters: progress for photo-first reveal */
 const vis=[...document.querySelectorAll('.visual')];
 /* photo assembly: the image is first drawn by gold dots flying in from the world, then resolves into the real photo */
@@ -1235,10 +1250,10 @@ function drawDots(o){const k=o.ks;if(Math.abs(k-o.drawn)<.002)return;o.drawn=k;c
   const fade=1-cl((k-.68)/.22);if(fade<=0||!pts.length)return;
   for(const p of pts){const a=E3(cl((k/.62-p.d)/.6));if(a<=0)continue;const x=p.sx+(p.tx-p.sx)*a,y=p.sy+(p.ty-p.sy)*a,al=(.25+.75*a)*fade*(.45+.55*p.L);
     ctx.fillStyle=`rgba(${p.c},${al.toFixed(3)})`;ctx.beginPath();ctx.arc(x,y,p.r*(a<1?.7+.3*a:1),0,6.283);ctx.fill()}}
-function drawVis(){for(const v of vis){const r=v.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;const k=cl((innerHeight*.85-r.top)/(innerHeight*.75));
+let visT=0;function drawVis(){const n=performance.now(),ez=TOUCH&&innerWidth<=1024?1-Math.pow(.86,Math.min(.12,Math.max(.004,(n-visT)/1000))*60):.14;visT=n;for(const v of vis){const r=v.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;const k=cl((innerHeight*.85-r.top)/(innerHeight*.75));
     if(innerWidth>900)v.style.setProperty('--vp',reduce?1:k.toFixed(3));
     if(v.hasAttribute('data-dots')){const o=dotVis.find(x=>x.v===v);if(!o){v.style.setProperty('--io',1);v.style.setProperty('--mp',1);continue}
-      o.ks+=o.ks<0?k+1:(k-o.ks)*.14;v.style.setProperty('--io',cl((o.ks-.55)/.3).toFixed(3));v.style.setProperty('--mp',cl((o.ks-.6)/.4).toFixed(3));drawDots(o)}}}
+      o.ks+=o.ks<0?k+1:(k-o.ks)*ez;v.style.setProperty('--io',cl((o.ks-.55)/.3).toFixed(3));v.style.setProperty('--mp',cl((o.ks-.6)/.4).toFixed(3));drawDots(o)}}}
 /* page transitions */
 const veil=document.createElement('div');veil.id='veil';veil.className='cover instant';document.body.appendChild(veil);
 requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.classList.remove('instant');veil.classList.remove('cover')}));
