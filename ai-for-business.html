@@ -926,8 +926,8 @@ if(need){const set=b=>{need.querySelectorAll('button').forEach(x=>x.setAttribute
 /* each enquiry goes to Netlify Forms (backup + email) and to SEVORA Core (saved, alert, instant personal reply) */
 /* through our own address: some phone networks in India block onrender.com itself */
 const CORE=/(^|\.)netlify\.app$|(^|\.)sevora/.test(location.hostname)?'/api':'https://sevora-core.onrender.com';
-$$('form[data-netlify]').forEach(f=>{if(LIVE)f.addEventListener('focusin',()=>fetch(CORE+'/health').catch(()=>{}),{once:true})});
-$$('form[data-netlify]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const done=()=>f.classList.add('done');
+$$('form[name=enquiry]').forEach(f=>{if(LIVE)f.addEventListener('focusin',()=>fetch(CORE+'/health').catch(()=>{}),{once:true})});
+$$('form[name=enquiry]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const done=()=>f.classList.add('done');
   const fd=new FormData(f);
   if(LIVE){const j=Object.fromEntries(fd);j.page=location.pathname;
     /* no form-name here: Netlify Forms keeps any post that carries it, on every path. JSON for the same reason. */
