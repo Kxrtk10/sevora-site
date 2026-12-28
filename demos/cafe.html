@@ -661,14 +661,15 @@ const K={$,$$,esc,inr,inrS,clock,wait,IMG,NUMW,reEsc,story,
   async send(text){text=String(text).trim();if(!text||st.busy)return;st.busy=true;$('#send').disabled=true;st.lang=langOf(text);
     K.bubble('u',text);$('#box').value='';st.turns.push({role:'user',content:text});st.after=[];
     await wait(350);K.readAll();K.status(1);
+    if(!st.live&&!story.on&&st.sample&&Date.now()>(st.retryAt||0)){const lim=await Promise.race([Promise.resolve(st.sample.limits()).catch(()=>null),wait(2500)]);if(lim&&lim.tools){st.live=true;setMode()}}
     try{
-      if(!st.live||story.on){await wait(750);let out;try{out=M.offline(text)}catch(e){console.error(e);out=e.message||String(e)}K.status(0);if(out)K.say(out)}
+      if(!st.live||story.on){await wait(750);let out;try{out=backup(text)}catch(e){console.error(e);out=e.message||String(e)}K.status(0);if(out)K.say(out)}
       else{const el=K.bubble('a typing','typing…');
         const {text:out}=await st.sample([{role:'user',content:M.rules()},...st.turns.slice(-16)],{tools:K.toolList(),modelTier:'quick',
           onText:({text})=>{el.classList.remove('typing');el.querySelector('.txt').textContent=text.trim();K.scroll()}});
         el.classList.remove('typing');el.querySelector('.txt').textContent=out.trim()||'✅';st.turns.push({role:'assistant',content:out.trim()});K.status(0)}
     }catch(e){K.status(0);$$('.m.typing').forEach(x=>x.remove());
-      if(['not_granted','sampling_disabled','tools_unavailable'].includes(e.code)){st.live=false;setMode();const out=M.offline(text);if(out)K.say(out)}
+      if(['not_granted','sampling_disabled','tools_unavailable'].includes(e.code)){st.live=false;st.retryAt=Date.now()+15000;setMode();const out=backup(text);if(out)K.say(out)}
       else{K.bubble('a',e.code==='rate_limited'?'We’re a little busy, try again in a minute.':'Sorry, something went wrong on my side. Please try again.');st.turns.pop()}}
     const q=st.after;st.after=[];for(const fn of q){await fn()}
     st.busy=false;$('#send').disabled=false;K.setSugs();if(!story.on&&matchMedia('(hover:hover)').matches)$('#box').focus()},
@@ -680,6 +681,14 @@ const K={$,$$,esc,inr,inrS,clock,wait,IMG,NUMW,reEsc,story,
   async typeSend(txt){const id=story.run;const box=$('#box');box.value='';for(const ch of txt){if(id!==story.run)throw 'stop';if(story.skip)break;box.value+=ch;await wait(26)}box.value=txt;await K.sleep(300);await K.send(txt);if(id!==story.run)throw 'stop'},
   async tap(label){await K.sleep(700);await K.tapButton(label)},
 };
+
+/* Backup mode (the AI can't be reached): catch what the scripted replies must never get wrong, and pass it to a person. */
+function backup(text){const t=text.toLowerCase();
+  if(!story.on&&st.lang==='en'){const who=`<b>${esc(M.customer.name)}</b>: “${esc(text.slice(0,90))}”`;
+    if(/\brefund|money back|\bcomplain|\bdamaged\b|wrong (item|order|one|size)|\b(was|is|were|came|arrived) (stone |ice )?cold\b|\b(very|so|hours?|mins?|minutes?) late\b|\brude\b|terrible|horrible|worst|unhappy|not happy|disappointed/.test(t)&&!/policy|how do|do you (offer|have|give)/.test(t)){K.alert('Unhappy customer · call back',who);return `I’m really sorry about that, ${M.customer.name}. I’ve passed it to our manager with this chat, and they’ll call you on this number to put it right.`}
+    if(M.product!=='Lead Desk'&&/\b(real|actual|live|human) (person|human|being|agent)|\b(talk|speak|connect me|chat) (to|with) (a |an |the |your |some)?(real |actual )?(human|person|people|manager|someone|somebody|one|owner|doctor|dentist|designer|trainer|coach|staff|team|agent|support)\b|customer care|\bcall me\b/.test(t)){K.alert('Wants to talk to a person',who);return `Of course. I’ve passed this chat to our team, and someone will call you on this number.`}
+  }
+  return M.offline(text)}
 
 function setMode(){const m=$('#mode');m.classList.toggle('live',st.live);m.lastChild.textContent=st.live?'Live AI':'Demo mode'}
 
@@ -913,9 +922,11 @@ function offline(q){const t=q.toLowerCase().trim(),l=T();
   if(/party|event|birthday|wedding|corporate|private|complain|refund|allerg|पार्टी|बर्थडे|शादी|शिकायत|పార్టీ|ఫంక్షన్|పెళ్ళి|బర్త్/.test(t)||/\b(1[1-9]|[2-9]\d)\s*(people|ppl|pax|guests|persons|लोग|మంది)/.test(t)){
     tools.handoff_to_human.execute({summary:`${K.customer.name}: “${q.slice(0,70)}”`});return l.hand}
   if(/where.?s my order|order status|ready yet|(where|status).{0,12}order|order.{0,12}(where|status)|(ऑर्डर|आर्डर).{0,12}(कहाँ|कहां|स्टेटस)|ఆర్డర్.{0,12}ఎక్కడ/.test(t)){tools.order_status.execute();const o=S.last;return o?l.status(o.id,l.st[o.stage]):l.none}
+  const day=t.match(/tomorrow|day after|next week|this weekend|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\bkal\b|कल|రేపు/);
+  if(day&&K.lang()==='en'&&/table|book|reserv|seat/.test(t)){tools.handoff_to_human.execute({summary:`${K.customer.name} wants a table on another day: “${q.slice(0,70)}”`});return `I can book tonight’s tables myself. For another day, I’ve passed your request to our manager, who’ll confirm it with you on this number.`}
   let book=/table|book|reserv|seat|टेबल|बुक|టేబుల్|బుక్|రిజర్వ్/.test(t);
   const items=K.parseItems(q);if(!book&&S.pend&&/\d/.test(t)&&!items.length)book=true;
-  if(items.length&&!book){const res=tools.create_order.execute({items});return l.order(res.items.join(', '),res.total,res.not_on_menu.join(', '))}
+  if(items.length&&!book){const off=(t.match(/\b(brownies?|sandwich(?:es)?|pizzas?|burgers?|cakes?|tea|chai|lattes?|mochas?|americanos?|espressos?|juices?|fries|pasta|muffins?|cookies?)\b/g)||[]).map(name=>({name,qty:1}));const res=tools.create_order.execute({items:[...items,...off]});return l.order(res.items.join(', '),res.total,res.not_on_menu.join(', '))}
   if(/menu|what do you (have|serve)|मेन्यू|मेनू|మెనూ/.test(t)){K.after(async()=>{await wait(250);catalog()});return null}
   if(book){let g=t.match(/(?:for|of)\s+(\d+|two|three|four|five|six)\b|(\d+)\s*(?:people|ppl|pax|guests|persons|of us|लोग|మంది)/);let guests=g?(+g[1]||K.NUMW[g[1]]||+g[2]):0;
     let time=null;const at=t.match(/(?:at|@)\s*(\d{1,2})(?::(\d{2}))?|(\d{1,2})(?::(\d{2}))?\s*(?:pm|बजे|గంటలకు|గంటకు|గం)/);
@@ -927,11 +938,11 @@ function offline(q){const t=q.toLowerCase().trim(),l=T();
     if(!guests)return l.askG;if(!time)return l.askT(guests);
     const c=tools.check_tables.execute({time,guests});if(!c.ok)return c.alternatives&&c.alternatives.length?l.full(c.time||time,c.alternatives.join(' / ')):l.fullAll;
     S.pend=null;const b=tools.book_table.execute({time:c.slot,guests});return l.booked(guests,b.time,b.reference)}
-  if(/dog|pet|cat|कुत्त|पालतू|కుక్క|పెంపుడు/.test(t))return l.pets;
+  if(/\b(dogs?|pets?|cats?|puppy)\b|कुत्त|पालतू|కుక్క|పెంపుడు/.test(t))return l.pets;
   if(/vegan|oat|dairy|वीगन|ओट|వీగన్|ఓట్/.test(t))return l.vegan;
-  if(/wifi|wi-fi|internet|laptop|वाई|వై/.test(t))return l.wifi;
-  if(/park|valet|car|पार्किंग|పార్కింగ్/.test(t))return l.park;
-  if(/time|open|close|hour|timing|कब|टाइम|సమయం|టైమ్/.test(t))return l.hours;
+  if(/wifi|wi-fi|internet|(work|use|bring|with|charge|open)\b.{0,14}laptop|laptop.{0,14}(work|ok|allowed|friendly|table|seat)|वाई|వై/.test(t))return l.wifi;
+  if(/\bpark(ing)?\b|valet|\bmy car\b|पार्किंग|పార్కింగ్/.test(t))return l.park;
+  if(/\btimes?\b|\bopen|\bclos(e|ing)|\bhours?\b|timing|कब|टाइम|సమయం|టైమ్/.test(t))return l.hours;
   if(/where|address|location|direction|कहाँ|पता|ఎక్కడ|అడ్రస్/.test(t))return l.where();
   if(/^(hi|hello|hey|namaste|hii+|नमस्ते|నమస్తే|హాయ్)/.test(t))return l.hi(K.customer.name);
   if(/thank|thanks|^ok|cool|great|धन्यवाद|शुक्रिया|ధన్యవాద/.test(t))return l.thanks;

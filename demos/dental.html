@@ -661,14 +661,15 @@ const K={$,$$,esc,inr,inrS,clock,wait,IMG,NUMW,reEsc,story,
   async send(text){text=String(text).trim();if(!text||st.busy)return;st.busy=true;$('#send').disabled=true;st.lang=langOf(text);
     K.bubble('u',text);$('#box').value='';st.turns.push({role:'user',content:text});st.after=[];
     await wait(350);K.readAll();K.status(1);
+    if(!st.live&&!story.on&&st.sample&&Date.now()>(st.retryAt||0)){const lim=await Promise.race([Promise.resolve(st.sample.limits()).catch(()=>null),wait(2500)]);if(lim&&lim.tools){st.live=true;setMode()}}
     try{
-      if(!st.live||story.on){await wait(750);let out;try{out=M.offline(text)}catch(e){console.error(e);out=e.message||String(e)}K.status(0);if(out)K.say(out)}
+      if(!st.live||story.on){await wait(750);let out;try{out=backup(text)}catch(e){console.error(e);out=e.message||String(e)}K.status(0);if(out)K.say(out)}
       else{const el=K.bubble('a typing','typing…');
         const {text:out}=await st.sample([{role:'user',content:M.rules()},...st.turns.slice(-16)],{tools:K.toolList(),modelTier:'quick',
           onText:({text})=>{el.classList.remove('typing');el.querySelector('.txt').textContent=text.trim();K.scroll()}});
         el.classList.remove('typing');el.querySelector('.txt').textContent=out.trim()||'✅';st.turns.push({role:'assistant',content:out.trim()});K.status(0)}
     }catch(e){K.status(0);$$('.m.typing').forEach(x=>x.remove());
-      if(['not_granted','sampling_disabled','tools_unavailable'].includes(e.code)){st.live=false;setMode();const out=M.offline(text);if(out)K.say(out)}
+      if(['not_granted','sampling_disabled','tools_unavailable'].includes(e.code)){st.live=false;st.retryAt=Date.now()+15000;setMode();const out=backup(text);if(out)K.say(out)}
       else{K.bubble('a',e.code==='rate_limited'?'We’re a little busy, try again in a minute.':'Sorry, something went wrong on my side. Please try again.');st.turns.pop()}}
     const q=st.after;st.after=[];for(const fn of q){await fn()}
     st.busy=false;$('#send').disabled=false;K.setSugs();if(!story.on&&matchMedia('(hover:hover)').matches)$('#box').focus()},
@@ -680,6 +681,14 @@ const K={$,$$,esc,inr,inrS,clock,wait,IMG,NUMW,reEsc,story,
   async typeSend(txt){const id=story.run;const box=$('#box');box.value='';for(const ch of txt){if(id!==story.run)throw 'stop';if(story.skip)break;box.value+=ch;await wait(26)}box.value=txt;await K.sleep(300);await K.send(txt);if(id!==story.run)throw 'stop'},
   async tap(label){await K.sleep(700);await K.tapButton(label)},
 };
+
+/* Backup mode (the AI can't be reached): catch what the scripted replies must never get wrong, and pass it to a person. */
+function backup(text){const t=text.toLowerCase();
+  if(!story.on&&st.lang==='en'){const who=`<b>${esc(M.customer.name)}</b>: “${esc(text.slice(0,90))}”`;
+    if(/\brefund|money back|\bcomplain|\bdamaged\b|wrong (item|order|one|size)|\b(was|is|were|came|arrived) (stone |ice )?cold\b|\b(very|so|hours?|mins?|minutes?) late\b|\brude\b|terrible|horrible|worst|unhappy|not happy|disappointed/.test(t)&&!/policy|how do|do you (offer|have|give)/.test(t)){K.alert('Unhappy customer · call back',who);return `I’m really sorry about that, ${M.customer.name}. I’ve passed it to our manager with this chat, and they’ll call you on this number to put it right.`}
+    if(M.product!=='Lead Desk'&&/\b(real|actual|live|human) (person|human|being|agent)|\b(talk|speak|connect me|chat) (to|with) (a |an |the |your |some)?(real |actual )?(human|person|people|manager|someone|somebody|one|owner|doctor|dentist|designer|trainer|coach|staff|team|agent|support)\b|customer care|\bcall me\b/.test(t)){K.alert('Wants to talk to a person',who);return `Of course. I’ve passed this chat to our team, and someone will call you on this number.`}
+  }
+  return M.offline(text)}
 
 function setMode(){const m=$('#mode');m.classList.toggle('live',st.live);m.lastChild.textContent=st.live?'Live AI':'Demo mode'}
 
@@ -897,6 +906,7 @@ function offline(q){const t=q.toLowerCase().trim(),l=T();
   if(S.reminded&&/^1\b|confirm|कन्फ़र्म|కన్ఫర్మ్/.test(t)){S.reminded=false;S.mine.s.status='confirmed';render();confirmKpi();K.feed('ok',`${esc(K.customer.name)} confirmed tomorrow’s ${esc(S.mine.tr.name)}.`,'Reminder Reply → Mark Confirmed');return l.confirmed}
   if(S.mine&&(/^2\b|reschedul|another time|change.*time|move|बदल|మార్చ/.test(t))){S.reminded=false;offer(null,'move');return l.reslots}
   if(S.mine&&/cancel|कैंसल|క్యాన్సిల్/.test(t)){const o=S.mine.s;o.who='Sneha T.';o.mine=false;o.tr='Waitlist';o.status='confirmed';K.kpiAdd('saved',1);K.feed('ok',`${esc(K.customer.name)} cancelled ${S.mine.label}. The slot went to <b>Sneha T.</b> from the waitlist.`,'Cancel → Notify Waitlist');S.mine=null;render();return l.cancelled}
+  if(!S.mine&&/cancel|reschedul/.test(t)){K.alert('Appointment not found · call back',`<b>${esc(K.customer.name)}</b> (${K.customer.phone}): “${esc(q.slice(0,90))}”.`);return `I can’t see an appointment under this number, so I haven’t changed anything. I’ve asked our front desk to check and call you.`}
   if(/pain|ache|swell|bleed|broke|knocked|abscess|दर्द|सूज|నొప్పి|వాప|వాచ/.test(t)){S.tr=K.findItem('Consultation & X-ray')||K.items[0];alertDoc('Urgent · tooth pain',`<b>${esc(K.customer.name)}</b> (${K.customer.phone}): “${esc(q.slice(0,90))}”. On-call: ${DOCS.fatima}.`);offer(S.tr,'book');return l.urgent}
   const tr=treatIn(t);
   if(/how much|price|cost|fee|charge|rate|कितने|कीमत|खर्च|ఎంత|ధర/.test(t))return tr?l.price(tr.name,range(tr)):l.prices();

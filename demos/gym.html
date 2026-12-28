@@ -661,14 +661,15 @@ const K={$,$$,esc,inr,inrS,clock,wait,IMG,NUMW,reEsc,story,
   async send(text){text=String(text).trim();if(!text||st.busy)return;st.busy=true;$('#send').disabled=true;st.lang=langOf(text);
     K.bubble('u',text);$('#box').value='';st.turns.push({role:'user',content:text});st.after=[];
     await wait(350);K.readAll();K.status(1);
+    if(!st.live&&!story.on&&st.sample&&Date.now()>(st.retryAt||0)){const lim=await Promise.race([Promise.resolve(st.sample.limits()).catch(()=>null),wait(2500)]);if(lim&&lim.tools){st.live=true;setMode()}}
     try{
-      if(!st.live||story.on){await wait(750);let out;try{out=M.offline(text)}catch(e){console.error(e);out=e.message||String(e)}K.status(0);if(out)K.say(out)}
+      if(!st.live||story.on){await wait(750);let out;try{out=backup(text)}catch(e){console.error(e);out=e.message||String(e)}K.status(0);if(out)K.say(out)}
       else{const el=K.bubble('a typing','typing…');
         const {text:out}=await st.sample([{role:'user',content:M.rules()},...st.turns.slice(-16)],{tools:K.toolList(),modelTier:'quick',
           onText:({text})=>{el.classList.remove('typing');el.querySelector('.txt').textContent=text.trim();K.scroll()}});
         el.classList.remove('typing');el.querySelector('.txt').textContent=out.trim()||'✅';st.turns.push({role:'assistant',content:out.trim()});K.status(0)}
     }catch(e){K.status(0);$$('.m.typing').forEach(x=>x.remove());
-      if(['not_granted','sampling_disabled','tools_unavailable'].includes(e.code)){st.live=false;setMode();const out=M.offline(text);if(out)K.say(out)}
+      if(['not_granted','sampling_disabled','tools_unavailable'].includes(e.code)){st.live=false;st.retryAt=Date.now()+15000;setMode();const out=backup(text);if(out)K.say(out)}
       else{K.bubble('a',e.code==='rate_limited'?'We’re a little busy, try again in a minute.':'Sorry, something went wrong on my side. Please try again.');st.turns.pop()}}
     const q=st.after;st.after=[];for(const fn of q){await fn()}
     st.busy=false;$('#send').disabled=false;K.setSugs();if(!story.on&&matchMedia('(hover:hover)').matches)$('#box').focus()},
@@ -680,6 +681,14 @@ const K={$,$$,esc,inr,inrS,clock,wait,IMG,NUMW,reEsc,story,
   async typeSend(txt){const id=story.run;const box=$('#box');box.value='';for(const ch of txt){if(id!==story.run)throw 'stop';if(story.skip)break;box.value+=ch;await wait(26)}box.value=txt;await K.sleep(300);await K.send(txt);if(id!==story.run)throw 'stop'},
   async tap(label){await K.sleep(700);await K.tapButton(label)},
 };
+
+/* Backup mode (the AI can't be reached): catch what the scripted replies must never get wrong, and pass it to a person. */
+function backup(text){const t=text.toLowerCase();
+  if(!story.on&&st.lang==='en'){const who=`<b>${esc(M.customer.name)}</b>: “${esc(text.slice(0,90))}”`;
+    if(/\brefund|money back|\bcomplain|\bdamaged\b|wrong (item|order|one|size)|\b(was|is|were|came|arrived) (stone |ice )?cold\b|\b(very|so|hours?|mins?|minutes?) late\b|\brude\b|terrible|horrible|worst|unhappy|not happy|disappointed/.test(t)&&!/policy|how do|do you (offer|have|give)/.test(t)){K.alert('Unhappy customer · call back',who);return `I’m really sorry about that, ${M.customer.name}. I’ve passed it to our manager with this chat, and they’ll call you on this number to put it right.`}
+    if(M.product!=='Lead Desk'&&/\b(real|actual|live|human) (person|human|being|agent)|\b(talk|speak|connect me|chat) (to|with) (a |an |the |your |some)?(real |actual )?(human|person|people|manager|someone|somebody|one|owner|doctor|dentist|designer|trainer|coach|staff|team|agent|support)\b|customer care|\bcall me\b/.test(t)){K.alert('Wants to talk to a person',who);return `Of course. I’ve passed this chat to our team, and someone will call you on this number.`}
+  }
+  return M.offline(text)}
 
 function setMode(){const m=$('#mode');m.classList.toggle('live',st.live);m.lastChild.textContent=st.live?'Live AI':'Demo mode'}
 

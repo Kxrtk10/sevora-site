@@ -10,7 +10,7 @@
   // wake the server as soon as the page opens (the free plan sleeps when idle)
   let up = null;
   function wake() {
-    if (!up) up = fetch(API + '/health', { cache: 'no-store' }).then(r => r.ok).catch(() => false);
+    if (!up) up = fetch(API + '/health', { cache: 'no-store' }).then(r => r.ok).catch(() => false).then(ok => { if (!ok) up = null; return ok; });   // a failed check is tried again next time
     return up;
   }
   wake();
@@ -19,7 +19,7 @@
 
   async function post(body) {
     const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 30000);
+    const t = setTimeout(() => ctl.abort(), 20000);
     try {
       const r = await fetch(API + '/ai/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
       if (r.status === 429) throw fail('rate_limited');

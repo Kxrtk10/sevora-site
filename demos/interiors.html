@@ -661,14 +661,15 @@ const K={$,$$,esc,inr,inrS,clock,wait,IMG,NUMW,reEsc,story,
   async send(text){text=String(text).trim();if(!text||st.busy)return;st.busy=true;$('#send').disabled=true;st.lang=langOf(text);
     K.bubble('u',text);$('#box').value='';st.turns.push({role:'user',content:text});st.after=[];
     await wait(350);K.readAll();K.status(1);
+    if(!st.live&&!story.on&&st.sample&&Date.now()>(st.retryAt||0)){const lim=await Promise.race([Promise.resolve(st.sample.limits()).catch(()=>null),wait(2500)]);if(lim&&lim.tools){st.live=true;setMode()}}
     try{
-      if(!st.live||story.on){await wait(750);let out;try{out=M.offline(text)}catch(e){console.error(e);out=e.message||String(e)}K.status(0);if(out)K.say(out)}
+      if(!st.live||story.on){await wait(750);let out;try{out=backup(text)}catch(e){console.error(e);out=e.message||String(e)}K.status(0);if(out)K.say(out)}
       else{const el=K.bubble('a typing','typing…');
         const {text:out}=await st.sample([{role:'user',content:M.rules()},...st.turns.slice(-16)],{tools:K.toolList(),modelTier:'quick',
           onText:({text})=>{el.classList.remove('typing');el.querySelector('.txt').textContent=text.trim();K.scroll()}});
         el.classList.remove('typing');el.querySelector('.txt').textContent=out.trim()||'✅';st.turns.push({role:'assistant',content:out.trim()});K.status(0)}
     }catch(e){K.status(0);$$('.m.typing').forEach(x=>x.remove());
-      if(['not_granted','sampling_disabled','tools_unavailable'].includes(e.code)){st.live=false;setMode();const out=M.offline(text);if(out)K.say(out)}
+      if(['not_granted','sampling_disabled','tools_unavailable'].includes(e.code)){st.live=false;st.retryAt=Date.now()+15000;setMode();const out=backup(text);if(out)K.say(out)}
       else{K.bubble('a',e.code==='rate_limited'?'We’re a little busy, try again in a minute.':'Sorry, something went wrong on my side. Please try again.');st.turns.pop()}}
     const q=st.after;st.after=[];for(const fn of q){await fn()}
     st.busy=false;$('#send').disabled=false;K.setSugs();if(!story.on&&matchMedia('(hover:hover)').matches)$('#box').focus()},
@@ -680,6 +681,14 @@ const K={$,$$,esc,inr,inrS,clock,wait,IMG,NUMW,reEsc,story,
   async typeSend(txt){const id=story.run;const box=$('#box');box.value='';for(const ch of txt){if(id!==story.run)throw 'stop';if(story.skip)break;box.value+=ch;await wait(26)}box.value=txt;await K.sleep(300);await K.send(txt);if(id!==story.run)throw 'stop'},
   async tap(label){await K.sleep(700);await K.tapButton(label)},
 };
+
+/* Backup mode (the AI can't be reached): catch what the scripted replies must never get wrong, and pass it to a person. */
+function backup(text){const t=text.toLowerCase();
+  if(!story.on&&st.lang==='en'){const who=`<b>${esc(M.customer.name)}</b>: “${esc(text.slice(0,90))}”`;
+    if(/\brefund|money back|\bcomplain|\bdamaged\b|wrong (item|order|one|size)|\b(was|is|were|came|arrived) (stone |ice )?cold\b|\b(very|so|hours?|mins?|minutes?) late\b|\brude\b|terrible|horrible|worst|unhappy|not happy|disappointed/.test(t)&&!/policy|how do|do you (offer|have|give)/.test(t)){K.alert('Unhappy customer · call back',who);return `I’m really sorry about that, ${M.customer.name}. I’ve passed it to our manager with this chat, and they’ll call you on this number to put it right.`}
+    if(M.product!=='Lead Desk'&&/\b(real|actual|live|human) (person|human|being|agent)|\b(talk|speak|connect me|chat) (to|with) (a |an |the |your |some)?(real |actual )?(human|person|people|manager|someone|somebody|one|owner|doctor|dentist|designer|trainer|coach|staff|team|agent|support)\b|customer care|\bcall me\b/.test(t)){K.alert('Wants to talk to a person',who);return `Of course. I’ve passed this chat to our team, and someone will call you on this number.`}
+  }
+  return M.offline(text)}
 
 function setMode(){const m=$('#mode');m.classList.toggle('live',st.live);m.lastChild.textContent=st.live?'Live AI':'Demo mode'}
 
@@ -878,14 +887,15 @@ async function milestones(){const b=$('#aMile');if(b)b.disabled=true;K.feed('','
 function offline(q){const t=q.toLowerCase().trim(),l=T();const first=!S.lead;ensureLead();
   if(S.offer&&S.offer.some(x=>x.label.toLowerCase()===t))return bookVisit(t);
   if(t===l.bAny.toLowerCase()||/site visit|visit|come over|measure|विज़िट|విజిట్/.test(t)&&S.estDone)return offerVisit();
-  if(/\d+\s*weeks?|urgent|asap|faster|quick|discount|cheaper|reduce|negotiat|जल्दी|తొందర/.test(t)&&!/how long|take/.test(t)){hand(`<b>${esc(K.customer.name)}</b>: “${esc(q.slice(0,90))}”`);return l.hand}
+  if(!S.estDone&&/site visit|\bvisit\b|come over|come home|measure/.test(t)){hand(`<b>${esc(K.customer.name)}</b> wants a home visit: “${esc(q.slice(0,90))}”`);return `Yes, our designer visits you at home to measure, before the final quote. I’ve passed on the day you’d like, and they’ll call to fix the time.`}
+  if(/\d+\s*weeks?|urgent|asap|faster|quick|discount|cheaper|lower|match|reduce|negotiat|जल्दी|తొందర/.test(t)&&!/how long|take/.test(t)){hand(`<b>${esc(K.customer.name)}</b>: “${esc(q.slice(0,90))}”`);return l.hand}
   const ask2=/how much|cost|budget|estimate|price|quote|कितना|कितने|बजट|ఎంత|బడ్జెట్/.test(t);
   if(ask2&&S.estDone){S.estDone=false;S.q={when:S.q.when};}
   const home=Object.keys(SQFT).find(h=>t.replace(/\s/g,'').includes(h.toLowerCase().replace(/\s/g,'')));if(home&&!S.q.home)S.q.home=home;
   if(/full|whole|entire|complete|पूरा|పూర్తి/.test(t)&&!S.q.scope)S.q.scope='full';if(/kitchen|wardrobe|किचन|वार्डरोब|కిచెన్|వార్డ్‌రోబ్/.test(t)&&!S.q.scope&&!/full|पूरा|పూర్తి/.test(t))S.q.scope='kit';
   const tier=tierOf(t);if(tier&&!S.q.tier)S.q.tier=tier;
   if(S.step==='when'){const w=/already|have keys|got the keys|मिल गई|వచ్చేశాయి/.test(t)?'now':/3 months|within|महीने|నెలల్లో/.test(t)?'soon':/later|year|बाद|తర్వాత/.test(t)?'later':null;if(w){S.q.when=w;S.step=null;return afterWhen()}}
-  if(first||/how much|cost|budget|estimate|price|quote|interior|कितना|बजट|ఎంత|బడ్జెట్/.test(t)||S.step&&(home||tier||S.q.scope)){const r=next();if(first&&!S.estDone)return l.intro(K.customer.name);return r}
+  if(first||/how much|cost|budget|estimate|price|quote|interior|कितना|बजट|ఎంత|బడ్జెట్/.test(t)||S.step&&(home||tier||S.q.scope&&!/\?/.test(t))){const r=next();if(first&&!S.estDone)return l.intro(K.customer.name);return r}
   if(/how long|time|weeks|take|कितना समय|ఎంత సమయం/.test(t))return l.time;
   if(/payment|pay|instal|emi|पेमेंट|పేమెంట్/.test(t))return l.emi;
   if(/warrant|guarantee|वारंटी|వారంటీ/.test(t))return l.warranty;
@@ -893,7 +903,7 @@ function offline(q){const t=q.toLowerCase().trim(),l=T();const first=!S.lead;ens
   if(/open|hour|timing/.test(t))return l.hours;
   if(/^(hi|hello|hey|namaste|नमस्ते|నమస్తే)/.test(t))return l.hi(K.customer.name);
   if(/thank|thanks|^ok|great|धन्यवाद|ధన్యవాద/.test(t))return l.thanks;
-  if(S.step){ask(S.step);return null}
+  if(S.step&&!/\?|^(do|does|can|could|is|are|what|how|why|when|which|where|will)\b/.test(t)){ask(S.step);return null}
   return l.fb}
 
 /* ---------- business side ---------- */
