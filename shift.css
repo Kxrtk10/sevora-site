@@ -32,3 +32,7 @@
 .spin.cover.glide .spin-it{transition:none;will-change:transform,opacity}
 /* phones: the name scene is a little shorter, so it never feels stuck */
 @media(max-width:900px){.origin.scrub{height:195vh;height:195svh}}
+
+/* backup for "hold still while I scroll": used only when a page inside an app stops position:sticky from working (see shift.js) */
+.hold-on{position:fixed!important;left:var(--hl)!important;right:auto!important;width:var(--hw)!important;margin-top:0!important}
+.hold-end{position:absolute!important;top:auto!important;bottom:0!important;left:0!important;width:100%!important}

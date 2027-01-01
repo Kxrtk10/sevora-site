@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink)}
-body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img,video{display:block;max-width:100%}
@@ -758,7 +758,7 @@ html.sev-film{overflow:hidden}
 <style>/* no visible scrollbar anywhere on the site (scrolling still works); also stops the page shifting when the intro film ends */html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="media/brand/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="media/brand/favicon-64.png"><link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://sevora-ai.netlify.app/"><meta property="og:site_name" content="SEVORA"><meta property="og:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SEVORA: Your constant in an evolving world"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg">
-<link rel="stylesheet" href="simple.css"><link rel="stylesheet" href="shift.css?v=2">
+<link rel="stylesheet" href="simple.css"><link rel="stylesheet" href="shift.css?v=3">
 </head>
 <body data-world="home">
 
@@ -1696,7 +1696,7 @@ frame();
   setTimeout(()=>{if(!playing&&!done)reform(4200)},4500);   // if the film hasn't started within 4.5 s (slow network, low-power mode), go straight to SEVORA
 })();
 </script>
-<script src="shift.js?v=2" defer></script>
+<script src="shift.js?v=3" defer></script>
 <script src="brand.js" defer></script>
 <script src="ask.js" defer></script>
 <script src="simple.js" defer></script>

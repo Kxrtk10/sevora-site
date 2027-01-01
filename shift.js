@@ -71,3 +71,20 @@
   }
   requestAnimationFrame(frame);
 })();
+
+/* Hold still. The name scene, the cards, the websites and the earth all rely on position:sticky.
+   Inside some apps the page gets wrapped in a way that switches sticky off, and those scenes then slide away and leave an empty room.
+   This watches for that. If a scene is not where it should be, it holds every scene in place itself. */
+(() => {
+  const pins = [...document.querySelectorAll('.o-pin,.earth-pin,.spin-pin,.hs-pin')]; if (!pins.length) return; let broken = false, misses = 0, tick = 0;
+  const want = (e) => parseFloat(e.style.top) || 0, off = (e) => e.style.position === 'relative' || getComputedStyle(e).position === 'relative';
+  function check() {
+    for (const e of pins) { const r = e.parentElement.getBoundingClientRect(), w = want(e), h = e.offsetHeight; if (r.top > w - 12 || r.bottom < w + h + 12 || r.height - h < 24 || off(e)) continue; if (Math.abs(e.getBoundingClientRect().top - w) > 6) { if (++misses > 1) { broken = true; hold(); } } else misses = 0; return; }
+  }
+  function hold() {
+    for (const e of pins) { const run = e.parentElement, r = run.getBoundingClientRect(); if (r.bottom < -innerHeight * 2 || r.top > innerHeight * 3) continue; const w = want(e), h = e.offsetHeight, live = e.style.position !== 'relative' && r.height - h > 24, s = !live || r.top > w ? '' : r.bottom < w + h ? 'hold-end' : 'hold-on';
+      if (s === 'hold-on') { const l = r.left.toFixed(1) + 'px', x = r.width.toFixed(1) + 'px'; if (e._l !== l) e.style.setProperty('--hl', e._l = l); if (e._x !== x) e.style.setProperty('--hw', e._x = x); }
+      if (e._h !== s) { e.classList.remove('hold-on', 'hold-end'); if (s) e.classList.add(s); e._h = s; } }
+  }
+  const run = () => { tick = 0; broken ? hold() : check(); }; addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(run); }, { passive: true }); addEventListener('resize', () => broken && hold());
+})();
