@@ -2,16 +2,16 @@
 #rooms{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;overflow:hidden;pointer-events:none;perspective:1500px;perspective-origin:50% 50%}
 #rooms *{position:absolute}
 #rooms .rm,#rooms .kit,#rooms .pn,#rooms .pn>div{inset:0}
-#rooms .rm,#rooms .kit{visibility:hidden}#rooms .on{visibility:visible}
+#rooms .rm,#rooms .kit{display:none}#rooms .on{display:block}
 #rooms .kit{transform-style:preserve-3d}
 #rooms .pn{transform-style:preserve-3d;will-change:transform}
 #rooms .pn>div{overflow:hidden;backface-visibility:hidden}
-#rooms .art{inset:-5%;background-size:cover;background-position:50% 50%;will-change:transform}
+#rooms .art{inset:-5%;background-size:cover;background-position:50% 50%}
+#rooms .rm .art{will-change:transform}
 #rooms .full{width:100vw;height:100vh;height:100lvh;overflow:hidden}
 #rooms .sh{inset:0;background:#050302;opacity:0}
 #rooms .ed{background:linear-gradient(180deg,#8a5a22,#ffe2a6 45%,#b9802f);box-shadow:0 0 26px 3px #ffb95388}
 #rooms .gl{inset:0;background:radial-gradient(45% 60% at 50% 50%,#ffcf8a55,transparent 70%);opacity:0}
-main>section{backface-visibility:hidden}
 /* the one bright room: solid gold, dark words */
 #belief{--bone:#1b1107;--mute:#4a3415;--dim:#5d431e;--gold:#3a2408;--line:#1b110733;--line2:#1b110755;color:#1b1107}
 #belief .label,#belief .lede,#belief .engine p,#belief .engine .label{color:#2a1a08}
@@ -26,5 +26,9 @@ main>section{backface-visibility:hidden}
 #belief .lede,#belief .engine p{color:#1b1107!important;font-weight:500}#belief .engine p{font-weight:500}
 #belief .belief .w{opacity:.34}#belief .belief .w.lit{opacity:1}
 #belief{min-height:150vh;min-height:150svh}
-main{overflow-x:clip}
+@media(max-width:760px){#belief{min-height:112svh}}
 #belief,#belief .wrap,#belief .col{background:none!important}#belief::before,#belief::after,#belief .wrap::before,#belief .wrap::after,#belief .col::before,#belief .col::after{background:none!important}
+/* websites and doors: the card follows your scroll, sideways, and waits in front before the next one comes */
+.spin.cover.glide .spin-it{transition:none;will-change:transform,opacity}
+/* phones: the name scene is a little shorter, so it never feels stuck */
+@media(max-width:900px){.origin.scrub{height:195vh;height:195svh}}

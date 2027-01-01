@@ -758,7 +758,7 @@ html.sev-film{overflow:hidden}
 <style>/* no visible scrollbar anywhere on the site (scrolling still works); also stops the page shifting when the intro film ends */html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style>
 <link rel="icon" type="image/png" sizes="32x32" href="media/brand/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="media/brand/favicon-64.png"><link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://sevora-ai.netlify.app/"><meta property="og:site_name" content="SEVORA"><meta property="og:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SEVORA: Your constant in an evolving world"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sevora-ai.netlify.app/media/brand/og-card.jpg">
-<link rel="stylesheet" href="simple.css"><link rel="stylesheet" href="shift.css">
+<link rel="stylesheet" href="simple.css"><link rel="stylesheet" href="shift.css?v=2">
 </head>
 <body data-world="home">
 
@@ -1352,19 +1352,26 @@ document.querySelectorAll('.spin').forEach(sp=>{
   /* scroll runway */
   let run=null,pinEl=null;
   if(scrollMode){pinEl=sp.dataset.pin?document.querySelector(sp.dataset.pin):sp;run=document.createElement('div');run.className='spin-run';pinEl.before(run);run.append(pinEl);pinEl.classList.add('spin-pin')}
-  const STEP=()=>innerHeight*(innerWidth<760?.42:.5);
+  /* cover carousels glide: scrolling down moves the row sideways, one card at a time, and each one rests in front */
+  const glides=scrollMode&&!turn&&!RM;let pos=0,tp=0,gr=0;if(glides)sp.classList.add('glide');
+  const STEP=()=>innerHeight*(glides?(innerWidth<760?.52:.6):innerWidth<760?.42:.5);
   const pinned=()=>run&&!sp.classList.contains('noscroll');
   function sizeRun(){if(!run)return;const ph=pinEl.offsetHeight;if(ph>innerHeight-58){sp.classList.add('noscroll');pinEl.style.position='relative';pinEl.style.top='';run.style.height='';return}
     sp.classList.remove('noscroll');pinEl.style.position='';const top=Math.max(Math.min(70,innerHeight-ph),(innerHeight-ph)/2);pinEl.style.top=top+'px';run.style.height=(ph+(n-1)*STEP())+'px'}
   function progressIdx(){const r=run.getBoundingClientRect(),ph=pinEl.offsetHeight,top=parseFloat(pinEl.style.top)||0,total=r.height-ph;return Math.round(Math.min(1,Math.max(0,(top-r.top)/Math.max(1,total)))*(n-1))}
   function pick(i){i=((i%n)+n)%n;if(!pinned())return go(i);const r=run.getBoundingClientRect(),ph=pinEl.offsetHeight,top=parseFloat(pinEl.style.top)||0,total=r.height-ph;scrollTo({top:scrollY+r.top-top+total*(i/(n-1))+1,behavior:RM?'auto':'smooth'})}
-  let ticking=false;if(run)addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;if(pinned()){const i=progressIdx();if(i!==cur)go(i)}})},{passive:true});
+  let ticking=false;if(run)addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;if(pinned()){if(glides){aim();return}const i=progressIdx();if(i!==cur)go(i)}})},{passive:true});
+  function aim(snap){const r=run.getBoundingClientRect(),ph=pinEl.offsetHeight,top=parseFloat(pinEl.style.top)||0,x=Math.min(1,Math.max(0,(top-r.top)/Math.max(1,r.height-ph)))*(n-1),i=Math.min(n-2,Math.floor(x)),f=Math.min(1,Math.max(0,(x-i-.22)/.56));tp=i+f*f*(3-2*f);if(snap)pos=tp;if(!gr)gr=requestAnimationFrame(glide)}
+  function glide(){gr=0;pos+=(tp-pos)*.26;if(Math.abs(tp-pos)<.002)pos=tp;const i=Math.round(pos);if(i!==cur)go(i);else place();if(pos!==tp)gr=requestAnimationFrame(glide)}
+  function place(){const w=sp.clientWidth,step=w<760?w*.74:Math.min(400,w*.34);its.forEach((it,i)=>{const d=i-pos,a=Math.abs(d),c=Math.max(-1.6,Math.min(1.6,d)),o=a<1?1-.58*a:Math.max(0,.42-.34*(a-1));it.style.zIndex=Math.round(50-a*10);it.style.opacity=o.toFixed(3);it.style.visibility=o>.01?'visible':'hidden';it.style.transform=`translate3d(${(d*step).toFixed(1)}px,0,${(-Math.min(2,a)*190).toFixed(1)}px) rotateY(${(-c*30).toFixed(2)}deg)`})}
   const wrapD=d=>{d=((d%n)+n)%n;return d>n/2?d-n:d};
   function layout(){const w=sp.clientWidth,step=Math.min(300,w*.30);
     its.forEach((it,i)=>{const d=wrapD(i-cur),a=Math.abs(d);it.classList.toggle('on',d===0);it.setAttribute('aria-hidden',d!==0);
+      if(glides&&pinned())return;
       if(turn){it.style.zIndex=d===0?2:1;it.style.opacity=d===0?1:0;it.style.transform=RM?'none':d===0?'none':`rotateY(${d<0?24:-24}deg) translateX(${d<0?-8:8}%) scale(.94)`;it.style.visibility=d===0?'visible':'hidden'}
       else{const show=a<=2;it.style.zIndex=10-a;it.style.opacity=show?(a===0?1:a===1?.38:.1):0;
         it.style.transform=RM?`translateX(${d*step}px) scale(${a?0.86:1})`:`translateX(${d*step}px) translateZ(${-a*180}px) rotateY(${-d*32}deg) scale(${a?0.9:1})`;it.style.visibility=show?'visible':'hidden'}});
+    if(glides){sp.classList.toggle('glide',!!pinned());if(pinned())place()}
     if(!HS.length||turn)HS=its.map(it=>it.scrollHeight);const h=turn?HS[cur]:Math.max(...HS);if(track._h!==h){track._h=h;track.style.height=h+'px'}
     [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));tabs.forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
     count.textContent=`${sp.dataset.title?sp.dataset.title+' · ':''}${cur+1} / ${n}${cur<n-1&&pinned()?' · keep scrolling':''}`;
@@ -1378,7 +1385,7 @@ document.querySelectorAll('.spin').forEach(sp=>{
   sp.tabIndex=0;sp.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){touched=true;pick(cur+1)}if(e.key==='ArrowLeft'){touched=true;pick(cur-1)}});
   sp.addEventListener('pointerenter',()=>held=true);sp.addEventListener('pointerleave',()=>held=false);
   new IntersectionObserver(es=>es.forEach(en=>{vis=en.isIntersecting;layout()}),{threshold:.2}).observe(sp);
-  const relayout=()=>{HS=[];layout();sizeRun();if(pinned())go(progressIdx())};
+  const relayout=()=>{HS=[];layout();sizeRun();if(pinned()){if(glides)aim(1);go(progressIdx())}};
   SEVresize(relayout);addEventListener('load',relayout);setTimeout(relayout,600);setTimeout(relayout,2000);
   let last=performance.now();if(auto&&!RM){(function tick(now){const dt=now-last;last=now;if(vis&&!held&&!touched)acc+=dt;const k=touched?0:Math.min(1,acc/auto);if(bar)bar.firstChild.style.width=(k*100)+'%';if(k>=1){acc=0;go(cur+1)}requestAnimationFrame(tick)})(last)}
   go(0);sizeRun()})})();
@@ -1644,7 +1651,7 @@ u.uSize.value=SZ0*(1+(mobile?-.22:.95*wf)*SB*rr+SB*1.3*(1-rr)*(1-rr))}
   {const q=Math.min(1,window.SEVORA_ASC||0);lmat.uniforms.uQ.value=.05+q*.98;nmat.uniforms.uQ.value=.05+q*.98;
    net.position.y=(mobile?2.6:3.3)-q*(mobile?5.2:6.6);net.rotation.y=0;net.rotation.x=0;
    const w=Math.max(0,Math.min(1,(q-.55)/.45));clrT.copy(clr0).lerp(clr1,w*w);renderer.setClearColor(clrT,1);}
-  if(frame.n>2&&document.documentElement.classList.contains('sev-film')){requestAnimationFrame(frame);return}   // the opening film covers everything: leave the phone free to play it smoothly
+  if(frame.n>2&&(window.SEV_COVER||document.documentElement.classList.contains('sev-film'))){requestAnimationFrame(frame);return}   // the opening film covers everything: leave the phone free to play it smoothly
   frame.n=(frame.n||0)+1;frame.s=(frame.s||0)+Math.min(dt,.1);frame.c=(frame.c||0)+1;if(frame.c>=45){if(frame.s/45>.021&&PR>.7&&frame.n>90){PR=Math.max(.7,PR*.82);renderer.setPixelRatio(PR);size();SZ0=SZB*PR}frame.s=0;frame.c=0}   // slower than 48 frames a second: draw fewer pixels
   renderer.render(scene,cam);requestAnimationFrame(frame)}
 frame();
@@ -1689,7 +1696,7 @@ frame();
   setTimeout(()=>{if(!playing&&!done)reform(4200)},4500);   // if the film hasn't started within 4.5 s (slow network, low-power mode), go straight to SEVORA
 })();
 </script>
-<script src="shift.js" defer></script>
+<script src="shift.js?v=2" defer></script>
 <script src="brand.js" defer></script>
 <script src="ask.js" defer></script>
 <script src="simple.js" defer></script>

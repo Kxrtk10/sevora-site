@@ -21,31 +21,40 @@
   const strip = (pn, r, x, y, back, axis) => { const f = el('', pn, back ? `transform:rotate${axis}(180deg)` : ''); if (r) { const v = el('full', f, `left:${-x}vw;top:calc(var(--vh)*${-y})`); paint(v, r); } const s = el('sh', f); if (!r) s.remove(); return r ? s : null; };
   const MAKE = {
     // two heavy doors: they open on the next room, or swing shut and become it
-    doors(k, A, B, shut) { const r = shut ? B : A, under = shut ? null : B, u = under ? el('pn', k) : null; if (u) paint(el('full', el('', u)), under); const g = el('gl', k), d = [0, 1].map((i) => { const p = el('pn', k, `width:50%;${i ? 'left:50%;right:auto' : 'right:auto'};transform-origin:${i ? 100 : 0}% 50%`); const s = strip(p, r, i * 50, 0); el('ed', p, `top:0;bottom:0;width:3px;${i ? 'left:0' : 'right:0'}`); return [p, s]; });
-      return (e) => { const o = shut ? 1 - e : e, a = ease(o) * 112; d.forEach(([p, s], i) => { p.style.transform = `rotateY(${(i ? 1 : -1) * -a}deg)`; if (s) s.style.opacity = Math.min(.75, o * 1.1); p.style.visibility = a > 100 ? 'hidden' : 'inherit'; }); g.style.opacity = Math.sin(Math.PI * clamp(o * 1.15)) * 1; if (u) u.style.transform = `translateZ(${-420 * (1 - ease(o))}px)`; }; },
+    doors(k, A, B, shut, tall) { const r = shut ? B : A, under = shut ? null : B, u = under ? el('pn', k) : null; if (u) paint(el('full', el('', u)), under); const g = el('gl', k), ax = tall ? 'X' : 'Y';
+      const d = [0, 1].map((i) => { const p = el('pn', k, tall ? `height:50%;${i ? 'top:50%;bottom:auto' : 'bottom:auto'};transform-origin:50% ${i ? 100 : 0}%` : `width:50%;${i ? 'left:50%;right:auto' : 'right:auto'};transform-origin:${i ? 100 : 0}% 50%`); const sh = strip(p, r, tall ? 0 : i * 50, tall ? i * 50 : 0); el('ed', p, tall ? `left:0;right:0;height:3px;${i ? 'top:0' : 'bottom:0'}` : `top:0;bottom:0;width:3px;${i ? 'left:0' : 'right:0'}`); return [p, sh]; });
+      return (e) => { const o = shut ? 1 - e : e, a = ease(o) * 112; d.forEach(([p, sh], i) => { p.style.transform = `rotate${ax}(${(i ? 1 : -1) * (tall ? 1 : -1) * a}deg)`; if (sh) sh.style.opacity = Math.min(.75, o * 1.1); p.style.visibility = a > 100 ? 'hidden' : 'inherit'; }); g.style.opacity = Math.sin(Math.PI * clamp(o * 1.15)); if (u) u.style.transform = `translateZ(${-420 * (1 - ease(o))}px)`; }; },
     close(k, A, B) { return MAKE.doors(k, A, B, true); },
+    lift(k, A, B) { return MAKE.doors(k, A, B, false, true); },
+    drop(k, A, B) { return MAKE.doors(k, A, B, true, true); },
     // the room rolls upward like the side of a cube
     cube(k, A, B) { const a = el('pn', k), b = el('pn', k), sa = strip(a, A, 0, 0), sb = strip(b, B, 0, 0), ed = el('ed', b, 'left:0;right:0;top:0;height:3px');
       return (e) => { const H = innerHeight / 2, t = ease(e) * 90, z = Math.sin(Math.PI * e) * 260; a.style.transform = `translateZ(${-H - z}px) rotateX(${t}deg) translateZ(${H}px)`; b.style.transform = `translateZ(${-H - z}px) rotateX(${t - 90}deg) translateZ(${H}px)`; if (sa) sa.style.opacity = ease(e) * .8; if (sb) sb.style.opacity = (1 - ease(e)) * .8; ed.style.opacity = Math.sin(Math.PI * e); }; },
     // tall slats turn one after another, the next room is on their backs
-    blinds(k, A, B) { const n = small ? 5 : 9, s = []; for (let i = 0; i < n; i++) { const p = el('pn', k, `left:${i / n * 100}%;right:auto;width:${100 / n + .05}%`); s.push([p, strip(p, A, i / n * 100, 0), strip(p, B, i / n * 100, 0, 1, 'Y')]); }
+    blinds(k, A, B) { const n = small ? 4 : 9, s = []; for (let i = 0; i < n; i++) { const p = el('pn', k, `left:${i / n * 100}%;right:auto;width:${100 / n + .05}%`); s.push([p, strip(p, A, i / n * 100, 0), strip(p, B, i / n * 100, 0, 1, 'Y')]); }
       return (e) => s.forEach(([p, a, b], i) => { const q = ease((e * 1.55 - i / n * .55)), t = q * 180; p.style.transform = `translateZ(${-Math.sin(Math.PI * q) * 160}px) rotateY(${t}deg)`; const d = Math.sin(Math.PI * q) * .7; if (a) a.style.opacity = d; if (b) b.style.opacity = d; }); },
     // wide flaps drop like an old station board
-    flaps(k, A, B) { const n = small ? 6 : 7, s = []; for (let i = 0; i < n; i++) { const p = el('pn', k, `top:${i / n * 100}%;bottom:auto;height:${100 / n + .05}%`); s.push([p, strip(p, A, 0, i / n * 100), strip(p, B, 0, i / n * 100, 1, 'X')]); }
+    flaps(k, A, B) { const n = small ? 5 : 7, s = []; for (let i = 0; i < n; i++) { const p = el('pn', k, `top:${i / n * 100}%;bottom:auto;height:${100 / n + .05}%`); s.push([p, strip(p, A, 0, i / n * 100), strip(p, B, 0, i / n * 100, 1, 'X')]); }
       return (e) => s.forEach(([p, a, b], i) => { const q = ease((e * 1.6 - (n - 1 - i) / n * .6)), t = q * 180; p.style.transform = `translateZ(${-Math.sin(Math.PI * q) * 120}px) rotateX(${t}deg)`; const d = Math.sin(Math.PI * q) * .7; if (a) a.style.opacity = d; if (b) b.style.opacity = d; }); },
     // the SEVORA hexagon opens: onto the next room, or back out to the golden dust
     iris(k, A, B) { if (A) paint(el('full', k), A); const rim = el('ed', k, 'inset:0'), b = el('full', k), z = paint(b, B); return (e) => { const r = Math.pow(ease(e), 1.5) * 78; rim.style.clipPath = `polygon(${hex(r + .5 + r * .012).join(',')})`; b.style.clipPath = `polygon(${hex(r).join(',')})`; rim.style.opacity = e > 0 ? 1 : 0; if (z) z.style.scale = 1.5 - .5 * ease(e); }; },
     hole(k, A) { const rim = el('ed', k, 'inset:0'), a = el('full', k), z = paint(a, A); return (e) => { const r = Math.pow(ease(e), 1.5) * 78; a.style.clipPath = hole(r + .5 + r * .012); rim.style.clipPath = `polygon(evenodd,${[...hex(r + .6 + r * .014), hex(r + .6 + r * .014)[0], ...hex(r), hex(r)[0]].join(',')})`; if (z) z.style.scale = 1 + .5 * ease(e); }; },
   };
-  const kits = new Map(), kit = (i) => { if (kits.has(i)) return kits.get(i); const A = secs[i - 1].room, B = secs[i].room, d = el('kit', box), q = { d, go: (MAKE[secs[i].kind] || MAKE.cube)(d, A, B), need: [A, B] }; kits.set(i, q); return q; };
+  const LIGHT = { hole: 'lift', iris: 'drop' }, kindOf = (s) => (small && LIGHT[s.kind]) || s.kind;
+  const kits = new Map(), kit = (i) => { if (kits.has(i)) return kits.get(i); const A = secs[i - 1].room, B = secs[i].room, d = el('kit', box), q = { d, go: (MAKE[kindOf(secs[i])] || MAKE.cube)(d, A, B), need: [A, B] }; kits.set(i, q); return q; };
 
-  let vh = innerHeight; const measure = () => { vh = innerHeight; document.documentElement.style.setProperty('--vh', box.offsetHeight / 100 + 'px'); for (const s of secs) { let y = 0, n = s.el; while (n) { y += n.offsetTop; n = n.offsetParent; } s.top = y; s.h = s.el.offsetHeight; } };
+  let vh = innerHeight; const measure = () => { vh = small ? box.offsetHeight : innerHeight; document.documentElement.style.setProperty('--vh', box.offsetHeight / 100 + 'px'); for (const s of secs) { let y = 0, n = s.el; while (n) { y += n.offsetTop; n = n.offsetParent; } s.top = y; s.h = s.el.offsetHeight; } };
   new ResizeObserver(measure).observe(document.querySelector('main')); addEventListener('resize', measure); addEventListener('load', measure); measure();
   let on = [], mx = 0, my = 0, sx = 0, sy = 0, ly = -1; if (!calm && matchMedia('(pointer:fine)').matches) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   // the page's dark edges help light words on black; on the gold screen they only make mud, so they step aside
   const vig = document.querySelector('.vig'), bright = (r) => (r === 'gold' ? 1 : 0);
   const show = (list) => { for (const d of on) if (!list.includes(d)) d.classList.remove('on'); for (const d of list) d.classList.add('on'); on = list; };
-  const TILT = new Set(['origin', 'horizon', 'intro']); // these chapters already move on their own
+  // Only a heading or a short block leans with the screen. Leaning a whole chapter makes one enormous layer,
+  // and an iPhone answers that by dropping the cards and freezing.
+  const SKIP = new Set(['origin', 'horizon', 'intro']), fits = (n) => n && n.offsetHeight && n.offsetHeight < vh * 1.25 && !n.matches('.reveal,.spin-run,.hs-run,.spin-pin,.hs-pin') && !n.querySelector('.spin-run,.hs-run');
+  const pick = () => { for (const s of secs) { s.head = s.tail = null; if (SKIP.has(s.id)) continue; const w = s.el.querySelector('.wrap'); if (!w) continue; if (fits(w)) { s.head = s.tail = w; continue; } const c = [...w.children].filter((n) => n.offsetHeight); if (fits(c[0])) s.head = c[0]; if (fits(c[c.length - 1])) s.tail = c[c.length - 1]; } };
+  pick(); addEventListener('load', pick); setTimeout(pick, 2600);
+  const lean = (n, k, way) => { const a = ease(k), t = a > .001 ? `perspective(1300px) translateZ(${(-170 * a).toFixed(1)}px) rotateX(${(way * (small ? 18 : 34) * a).toFixed(2)}deg)` : ''; if (n._t === t) return; n._t = t; n.style.transform = t; n.style.transformOrigin = way < 0 ? '50% 0' : '50% 100%'; n.style.opacity = way > 0 && a > .001 ? (1 - .75 * a).toFixed(3) : ''; };
   function frame() {
     requestAnimationFrame(frame); const y = scrollY; sx += (mx - sx) * .05; sy += (my - sy) * .05; if (y === ly && Math.abs(mx - sx) + Math.abs(my - sy) < .002) return; const moved = y !== ly; ly = y;
     let i = 0; while (i < secs.length - 1 && secs[i + 1].top <= y + 1) i++; // the chapter that owns the top of the screen
@@ -53,12 +62,12 @@
     if (calm) show([rooms[e > .5 && nx ? nx.room : secs[i].room]].filter(Boolean));
     else if (nx && e > 0 && e < 1 && nx.room !== secs[i].room && nx.kind) { const q = kit(i + 1); q.go(clamp((e - .1) / .82)); show([q.d]); }
     else show([rooms[(e >= 1 && nx ? nx : secs[i]).room]].filter(Boolean));
+    window.SEV_COVER = on.length === 1 && on[0].classList.contains('rm') && !!on[0].firstChild;
     if (vig) vig.style.opacity = 1 - (bright(secs[i].room) * (1 - e) + (nx ? bright(nx.room) * e : 0));
     if (calm) return;
     const p = clamp((y - secs[i].top) / Math.max(1, secs[i].h)), tr = `translate3d(${(-sx * 26).toFixed(1)}px,${(-sy * 16).toFixed(1)}px,0) scale(${(1.02 + p * .05).toFixed(4)})`, cur = rooms[secs[i].room]?.firstChild; if (cur) cur.style.transform = tr;
     if (!moved) return; // the words lean with the screen, then stand still to be read
-    secs.forEach((s, j) => { const inn = clamp((s.top - y) / vh * 1.12 - .12), out = clamp((y + vh - s.top - s.h) / vh * 1.15 - .15); let t = '', o = '', g = ''; if (!TILT.has(s.id) && Math.abs(j - i) < 2) { if (inn > 0 && inn < 1) { const a = ease(inn); t = `perspective(1300px) translateZ(${(-170 * a).toFixed(1)}px) rotateX(${(-(small ? 20 : 34) * a).toFixed(2)}deg)`; g = '50% 0'; } else if (out > 0 && out < 1) { const a = ease(out); t = `perspective(1300px) translateZ(${(-170 * a).toFixed(1)}px) rotateX(${((small ? 20 : 34) * a).toFixed(2)}deg)`; g = '50% 100%'; o = (1 - .75 * a).toFixed(3); } }
-      if (s.t !== t) { s.el.style.transform = s.t = t; s.el.style.transformOrigin = g; } if (s.o !== o) s.el.style.opacity = s.o = o; });
+    for (let j = Math.max(0, i - 1); j <= Math.min(secs.length - 1, i + 1); j++) { const s = secs[j]; if (s.head) lean(s.head, clamp((s.top - y) / vh * 1.12 - .12), -1); if (s.tail && s.tail !== s.head) lean(s.tail, clamp((y + vh - s.top - s.h) / vh * 1.15 - .15), 1); else if (s.tail && y > s.top) lean(s.tail, clamp((y + vh - s.top - s.h) / vh * 1.15 - .15), 1); }
   }
   requestAnimationFrame(frame);
 })();
