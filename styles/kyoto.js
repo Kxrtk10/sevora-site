@@ -5,6 +5,7 @@
 import { rnd as rn, panels, walls, signs, halos, street, rain } from './city.js';
 import { MOTTO, WHY, STEPS, showing, HELPERS, enquiry, clamp, lerp, ease, span, show, captions } from './core.js';
 import { WORDS } from './words.js';
+import { finish } from './finish.js';
 const SHOW = showing('kyoto'), T0 = WORDS.kyoto;
 export const fonts = ['600 60px "Shippori"', '600 60px "Shippori JP"', '400 60px "Dela"', '400 17px "Instrument Sans"'];
 export const needs3D = true;
@@ -174,5 +175,6 @@ export function scene(el, { THREE, small }) {
     sayC(inC ? cp : -9); say(p); const day = p < .205 || p > .885; el.style.setProperty('--tc', day ? '#1a1c2c' : '#fff'); r.render(inC ? town : sc, cam);
     return { bar: day ? '#1a1c2c' : '#fff', ctabg: '#d9391c', ctaink: '#fff' };
   }
-  return { set, resize, destroy() { [sc, town].forEach(s => s.traverse(o => { o.geometry && o.geometry.dispose(); [].concat(o.material || []).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); })); atlas.dispose(); r.dispose(); r.forceContextLoss(); } };
+  const fin = finish(THREE, r, cam, { ao: .75, glow: .30, from: .90, reach: .9 });
+  return { set(...a) { fin.begin(); const v = set(...a); fin.end(); return v; }, resize(w, h) { resize(w, h); fin.size(); }, destroy() { fin.destroy(); [sc, town].forEach(s => s.traverse(o => { o.geometry && o.geometry.dispose(); [].concat(o.material || []).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); })); atlas.dispose(); r.dispose(); r.forceContextLoss(); } };
 }

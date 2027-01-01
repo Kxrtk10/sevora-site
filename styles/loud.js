@@ -3,6 +3,7 @@ import { showing, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.j
 import { WORDS } from './words.js';
 const SHOW = showing('loud'), T0 = WORDS.loud;
 import { makeCar, studio } from './car.js';
+import { finish } from './finish.js';
 export const fonts = ['400 80px "Modak"', '650 20px "Anek Latin"'];
 export const needs3D = true;
 export const len = [1450, 1350];
@@ -169,7 +170,8 @@ export function scene(el, { THREE, small }) {
     const b = cv.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam); const h = ray.intersectObjects(cards, false)[0]; if (h) visit(SHOW[h.object.userData.i].href); };
   cv.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 
-  return { set, resize, destroy() {
+  const fin = finish(THREE, r, cam, { srgb: true, ao: .5, glow: .10, from: .97, reach: .5 });
+  return { set(...a) { fin.begin(); const v = set(...a); fin.end(); return v; }, resize(w, h) { resize(w, h); fin.size(); }, destroy() { fin.destroy();
     removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (ac) ac.close();
     refl.dispose(); sc.traverse(o => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); }); r.dispose(); r.forceContextLoss();
   } };

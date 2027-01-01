@@ -6,6 +6,7 @@ import { MOTTO, WHY, STEPS, showing, HELPERS, enquiry, clamp, lerp, ease, span, 
 import { WORDS } from './words.js';
 const SHOW = showing('noir'), T0 = WORDS.noir;
 import { rnd, walls, street, rain } from './city.js';
+import { finish } from './finish.js';
 export const fonts = ['600 80px "Bodoni"', '400 17px "Instrument Sans"'];
 export const needs3D = true;
 export const len = [2300, 2100];
@@ -118,5 +119,6 @@ export function scene(el, { THREE, small }) {
     frames.forEach((g, n) => { const d = Math.abs(g.position.x - x); g.rotation.x = lerp(-.14, -1.45, ease(span(d, 4, 9.5))); g.visible = d < 16 && (!port || p > S0 - .008); });
     const dz = port ? 15.5 : 12.6; cam.position.set(x + (port ? 0 : 1.2), lerp(12, port ? 6.6 : 5.0, inn), dz); L.set(x, lerp(9.5, port ? 1.1 : 1.75, inn), 0); shift(.15); cam.lookAt(L); sun.position.set(x - 6, 11, 8); sun.target.position.set(x, 0, 0); r.render(pi, cam);
   }
-  return { set, resize, destroy() { cv.removeEventListener('click', click); ac && ac.close(); [name, city, dots, pi, lens].forEach(s => s.traverse(o => { o.geometry && o.geometry.dispose(); [].concat(o.material || []).forEach(m => m.dispose()); })); frames.forEach(g => g.userData.f.uniforms.m.value.dispose()); nt.dispose(); r.dispose(); r.forceContextLoss(); } };
+  const fin = finish(THREE, r, cam, { ao: 0, glow: .34, from: .88 });
+  return { set(...a) { fin.begin(); const v = set(...a); fin.end(); return v; }, resize(w, h) { resize(w, h); fin.size(); }, destroy() { fin.destroy(); cv.removeEventListener('click', click); ac && ac.close(); [name, city, dots, pi, lens].forEach(s => s.traverse(o => { o.geometry && o.geometry.dispose(); [].concat(o.material || []).forEach(m => m.dispose()); })); frames.forEach(g => g.userData.f.uniforms.m.value.dispose()); nt.dispose(); r.dispose(); r.forceContextLoss(); } };
 }

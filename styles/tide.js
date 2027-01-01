@@ -3,6 +3,7 @@
    Every shape is one formula on the graphics chip bending the same columns, so nothing is ever swapped or loaded. */
 import { MOTTO, WHY, showing, BASE, enquiry, clamp, lerp, ease, span, visit } from './core.js';
 import { WORDS } from './words.js';
+import { finish } from './finish.js';
 const SHOW = showing('tide'), T0 = WORDS.tide;
 export const fonts = ['500 80px "Barlow C"', '400 18px "Barlow"'];
 export const needs3D = true;
@@ -111,5 +112,6 @@ export function scene(el, { THREE, small }) {
     const dk = p > .485; el.style.setProperty('--tc', dk ? '#fff' : '#0c2b45'); el.style.setProperty('--btn', dk ? '#0c2b45' : '#fff'); r.render(sc, cam);
     return { bar: dk ? '#fff' : '#0c2b45', ctabg: dk ? '#e2b266' : '#0c2b45', ctaink: dk ? '#071a33' : '#fff' };
   }
-  return { set, resize, destroy() { removeEventListener('pointermove', move); sc.traverse(o => { o.geometry && o.geometry.dispose(); o.material && (o.material.map && o.material.map.dispose(), o.material.dispose()); }); mark.dispose(); r.dispose(); r.forceContextLoss(); } };
+  const fin = finish(THREE, r, cam, { ao: .8, glow: .16, from: .95, reach: 1.1 });
+  return { set(...a) { fin.begin(); const v = set(...a); fin.end(); return v; }, resize(w, h) { resize(w, h); fin.size(); }, destroy() { fin.destroy(); removeEventListener('pointermove', move); sc.traverse(o => { o.geometry && o.geometry.dispose(); o.material && (o.material.map && o.material.map.dispose(), o.material.dispose()); }); mark.dispose(); r.dispose(); r.forceContextLoss(); } };
 }
