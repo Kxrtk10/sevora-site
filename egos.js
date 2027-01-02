@@ -7,7 +7,7 @@
 #egos{position:fixed;z-index:8;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s,transform .5s,visibility .5s}
 #egos.on{opacity:1;visibility:visible;transform:none}
 #egos a{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px 0 9px;border-radius:28px;background:#14100b;color:#efe9df;border:1px solid rgba(226,174,92,.6);text-decoration:none;font:600 16px/1.15 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:padding .4s,gap .4s}
-#egos i{flex:none;width:40px;height:44px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#14100b url(media/styles/gold/strip.webp) 0 50%/700% auto;transition:opacity .4s}
+#egos i{flex:none;width:40px;height:44px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#14100b url(media/styles/gold/strip.webp?v=2) 0 50%/700% auto;transition:opacity .4s}
 #egos span{white-space:nowrap;overflow:hidden;max-width:250px;transition:max-width .4s,opacity .3s}#egos small{display:block;font-weight:400;font-size:14px;color:#b3a78f;margin-top:3px}
 #egos button{width:44px;height:44px;border:0;background:none;color:#cfc4b2;font-size:22px;cursor:pointer;transition:opacity .3s}
 #egos.min a{gap:0;padding:0 8px}#egos.min span{max-width:0;opacity:0}#egos.min button{opacity:0;pointer-events:none}
