@@ -184,7 +184,7 @@ export function scene(el, { THREE, small }) {
       W0.style.transform = `translate(calc(-50% + ${(span(p, Math.max(0, c.a), c.b) - .5) * -5 + smash * 30}vw),calc(-50% + ${(1 - inn) * 90 - ou * 90 + smash * 26}svh)) rotate(${(1 - inn) * 8 - ou * 8 - 2 + smash * 38}deg)`; W0.style.opacity = opt.fade ?? 1; C0.style.opacity = Math.min(inn, 1 - ou, opt.fade ?? 1); C0.style.transform = `translateY(${(1 - inn) * 40}px)`; });
     msgs.forEach((m, i) => m.classList.toggle('on', p > .59 + i * .026 && p < .712));
 
-    cam.position.set(cx, small ? ch + .4 : ch, base * cd); cam.lookAt(0, small ? cl - .37 : cl, 0); if (dt > 0 && dt < .049) { slow = lerp(slow || dt, dt, .05); if (++seen > 50 && slow > .024 && qual > .55) { qual *= .82; seen = 0; slow = 0; resize(W, H); fin.size(); } } if (!opt.sea) ST.reflect(r, sc, cam, [floor, shadow, ...puffs, ...dashes, ...beams, skyM]); r.render(sc, cam);
+    cam.position.set(cx, small ? ch + .4 : ch, base * cd); cam.lookAt(0, small ? cl - .37 : cl, 0); if (dt > 0) { slow = lerp(slow || dt, dt, .05); if (++seen > 50 && slow > .037 && qual > .55) { qual *= .82; seen = 0; slow = 0; resize(W, H); fin.size(); } } if (!opt.sea) ST.reflect(r, sc, cam, [floor, shadow, ...puffs, ...dashes, ...beams, skyM]); r.render(sc, cam);
     const dk = night > .5 || p > .912; return { bar: dk ? '#fff' : C.ink, ctabg: dk ? C.sun : C.ink, ctaink: dk ? C.ink : '#fff' };
   }
   let t0 = null;
