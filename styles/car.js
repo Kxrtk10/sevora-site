@@ -11,7 +11,7 @@ const should = x => curve([[X0, .98], [-2.4, 1.04], [-1.0, .94], [0, .84], [1.0,
 
 export function makeCar(THREE, { color = '#c8001e', small = false } = {}) {
   const car = new THREE.Group(), body = new THREE.Group(); car.add(body);
-  const U = { uDoor: { value: 0 }, uLamp: { value: 1 }, uBrake: { value: .6 } };
+  const U = { uDoor: { value: 0 }, uLamp: { value: 1 }, uBrake: { value: .6 }, uNight: { value: 0 }, uRun: { value: 0 } };
 
   /* ---------- the skin ---------- */
   const NX = small ? 84 : 120, NS = small ? 44 : 60, pos = [], idx = [];
@@ -36,7 +36,7 @@ export function makeCar(THREE, { color = '#c8001e', small = false } = {}) {
   const skin = (part) => { const m = new THREE.MeshPhysicalMaterial({ color, metalness: .72, roughness: .34, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.15 });
     m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 vP; uniform float uDoor, uLamp, uBrake;
+        varying vec3 vP; uniform float uDoor, uLamp, uBrake, uNight, uRun;
         float ln(float d, float w){ return 1.-smoothstep(w, w+.007, abs(d)); }
         float inq(vec2 p, vec2 a, vec2 b, vec2 c, vec2 d){ vec2 e=b-a,f=c-b,g=d-c,h=a-d; float s1=e.x*(p.y-a.y)-e.y*(p.x-a.x), s2=f.x*(p.y-b.y)-f.y*(p.x-b.x), s3=g.x*(p.y-c.y)-g.y*(p.x-c.x), s4=h.x*(p.y-d.y)-h.y*(p.x-d.x); return (s1>0.&&s2>0.&&s3>0.&&s4>0.)||(s1<0.&&s2<0.&&s3<0.&&s4<0.) ? 1. : 0.; }`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
@@ -63,7 +63,7 @@ export function makeCar(THREE, { color = '#c8001e', small = false } = {}) {
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.92,.66,.28), stripe);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.012), max(ink, cut)); `)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .55, ink);')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.,.97,.88)*glow*(.55+uLamp*1.6) + vec3(1.,.05,.08)*red*(.7+uBrake*1.6);');
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1.,.97,.88)*glow*(.55+uLamp*1.6) + vec3(1.,.05,.08)*red*(.7+uBrake*1.6);\n if (uNight > .01) { vec3 rv = reflect(-normalize(vViewPosition), normal); float q = (vP.x*.30 + rv.x*1.9 + uRun)*.698; float bar = pow(.5+.5*cos(q*1.0), 60.)*smoothstep(.30,.62,rv.y)*(1.-smoothstep(.80,.97,rv.y)); float h = fract(q*.16); vec3 neon = mix(vec3(1.,.10,.42), vec3(.08,.55,1.), smoothstep(.35,.65,abs(fract(q*.23)*2.-1.))); float low = smoothstep(.02,.12,rv.y)*(1.-smoothstep(.16,.34,rv.y))*(.25+.75*pow(.5+.5*sin(q*2.3),3.)); totalEmissiveRadiance += uNight*(1.-ink)*(vec3(1.,.72,.42)*bar*1.6 + neon*low*.55); }');
     }; m.customProgramCacheKey = () => 'car' + part; return m; };
   const shell = new THREE.Mesh(geo, skin(0)); body.add(shell);
   body.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#070608', side: THREE.BackSide })));

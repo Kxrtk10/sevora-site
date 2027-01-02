@@ -1,11 +1,11 @@
 [data-w=loud]{--bg:#ffc21a;--ink:#1a1160;--pink:#ff3f8e;--green:#19c37d;--body:'Anek Latin',system-ui,sans-serif;--head:'Modak','Anek Latin',sans-serif;--round:14px;--chip:#fff;--chipink:#1a1160;--chipline:3px solid #1a1160;--ctabg:#1a1160;--ctaink:#fff}
 #panel[data-w=loud] h2,#panel[data-w=loud] .tile b{font-family:var(--head);font-weight:400}
 .scene[data-w=loud],.wall{font-family:var(--body);color:var(--ink)}
-.lsky{background:#ffc21a}
+.lsky{background-color:#ffc21a;background-image:radial-gradient(95% 78% at 50% 46%,rgba(255,255,255,.42),rgba(255,255,255,0) 62%),linear-gradient(180deg,rgba(10,0,60,.10),rgba(10,0,60,0) 30%,rgba(10,0,60,0) 74%,rgba(10,0,60,.20))}
 .lcv{width:100%;height:100%;z-index:1;pointer-events:none;touch-action:pan-y}
 .lcv.hot{pointer-events:auto;cursor:pointer}
 .scene>.word,.scene>.cap,.scene>.chat{inset:auto}
-.scene>.word{position:absolute;left:50%;top:calc(50% - 21svh);z-index:0;font:400 min(calc(153vw / var(--n)),56svh)/.8 var(--head);white-space:nowrap;color:var(--wc,#ff3f8e);-webkit-text-stroke:.035em #1a1160;paint-order:stroke fill;transform:translate(-50%,-50%);visibility:hidden}
+.scene>.word{position:absolute;left:50%;top:calc(50% - 21svh);z-index:0;font:400 min(calc(153vw / var(--n)),56svh)/.8 var(--head);white-space:nowrap;color:var(--wc,#ff3f8e);-webkit-text-stroke:.035em #1a1160;paint-order:stroke fill;text-shadow:0 .045em .09em rgba(16,4,70,.34);transform:translate(-50%,-50%);visibility:hidden}
 .scene>.cap{position:absolute;z-index:3;left:max(20px,4vw);right:max(20px,4vw);bottom:max(26px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:20px 34px;color:var(--cc,#1a1160);visibility:hidden;padding-right:64px}
 .cap p{font-size:clamp(20px,2.1vw,31px);line-height:1.16;font-weight:650;max-width:25em;text-wrap:balance}
 .lbtn{flex:none;display:inline-flex;align-items:center;min-height:52px;padding:4px 22px 0;border:3px solid #1a1160;border-radius:16px;background:#fff;color:#1a1160;font:400 24px/1 var(--head);letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #1a1160;transition:transform .12s,box-shadow .12s}
