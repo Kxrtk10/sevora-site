@@ -153,3 +153,10 @@ body:has(#panel:not([hidden])) #trybtn{display:none}
 @media(max-width:760px){.w1{grid-template-columns:1fr;width:calc(100vw - 40px);top:52%}.w1 img{height:auto;aspect-ratio:16/11}}
 @media(max-width:760px) and (max-height:700px){.w1 img{aspect-ratio:auto;height:27svh}}
 .scene>.cap,.scene>.word,#trybtn{transition:opacity .2s}.w1on .scene>.cap,.w1on .scene>.word,.w1on #trybtn{opacity:0!important;pointer-events:none}
+
+/* the edges of the page wear the colour of the scene, and the phone's own bars copy them (see edges() in core.js) */
+html,body{transition:background-color .35s linear}
+.rim{position:fixed;left:0;right:0;height:6px;z-index:45;display:none;transition:background-color .35s linear}
+.rim.top{top:0}.rim.bottom{bottom:0}
+.melt{position:absolute;left:0;right:0;bottom:0;height:24px;z-index:20;pointer-events:none;display:none;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);transition:background-color .35s linear}
+@media(max-width:760px) and (pointer:coarse){.rim,.melt{display:block}}

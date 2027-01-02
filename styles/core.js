@@ -186,7 +186,7 @@ function paint(key, kit) {
     sec = root.querySelector('.film'); card = sec.querySelector('.w1'); if (card) { sec.style.height = parseFloat(sec.style.height) + HOLD * 100 + 'vh'; card.addEventListener('click', e => { if (e.target.closest('[data-nofilm]')) glide(card.y1); else if (e.target.closest('[data-film],img')) film(key); }); } scene = m.scene(root.querySelector('.scene'), ctx);
   }
   root.append(tail); const extra = m.wire && m.wire(root, ctx), unslide = slide(tail);
-  const tint = setInterval(() => { for (const e of document.elementsFromPoint(3, 78)) { if (e.closest('.bar')) continue; const c = getComputedStyle(e).backgroundColor; if (/^rgb\(/.test(c)) { const mt = document.querySelector('meta[name=theme-color]'); if (mt.content !== c) mt.content = c; return; } } }, 350);
+  const rim = edges(sec);
   const say = o => { const k = JSON.stringify(o); if (k === tone) return; tone = k; for (const n in o) bar.style.setProperty('--' + n, o[n]); };
   /* the scroll, with the pause taken out of it: before the card, during the card, after the card */
   function held() { const top = -sec.getBoundingClientRect().top, H = innerHeight * HOLD, all = Math.max(1, sec.offsetHeight - innerHeight - H), a = F.at * all, q = (top - a) / H;
@@ -200,15 +200,47 @@ function paint(key, kit) {
       if (!scene) return;
       const goal = card ? held() : progress(sec), gone = sec.getBoundingClientRect().bottom < innerHeight * .1;
       s += (goal - s) * (1 - Math.exp(-dt * 6)); if (Math.abs(goal - s) < .00002) s = goal;
-      if (!gone || Math.abs(goal - s) > .001) say(scene.set(s, t, dt, goal - s) || {});
+      if (!gone || Math.abs(goal - s) > .001) { say(scene.set(s, t, dt, goal - s) || {}); rim.look(t); }
       if (gone && m.tailTone) say(m.tailTone);
     },
-    destroy() { html.classList.remove('w1on'); scene && scene.destroy && scene.destroy(); extra && extra(); unslide(); clearInterval(tint); }
+    destroy() { html.classList.remove('w1on'); scene && scene.destroy && scene.destroy(); extra && extra(); unslide(); rim.stop(); }
   };
   // the strip behind the phone's clock takes the colour of whatever is at the top of the page
   const meta = document.querySelector('meta[name=theme-color]'); meta.content = STYLES[key].b;
   $('cur').textContent = STYLES[key].n; $('say').textContent = STYLES[key].n + ' SEVORA';
   live.resize(); const me = live; [350, 1400].forEach(d => setTimeout(() => { if (live === me) live.resize(); }, d));   // measure again once fonts have settled
+}
+/* The phone's own bars (the clock at the top, Safari's buttons at the bottom) take their colour from the edges of the page.
+   So the edges always wear the colour of the scene: we look at the first and last line of the picture a few times a second,
+   and give that colour to the page behind it and to a thin strip along each edge. */
+const strip = ['top', 'bottom'].map(k => { const d = document.createElement('div'); d.className = 'rim ' + k; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; });
+function edges(sec) {
+  const stage = sec && sec.querySelector('.stage'), melt = document.createElement('i'), rows = new Map(); let last = -1, old = ''; melt.className = 'melt'; if (stage) stage.append(melt);
+  // ask the graphics chip for the line now, collect it next time: nothing has to wait
+  function read(cv) {
+    const gl = cv.getContext('webgl2'); if (!gl || gl.isContextLost()) return; const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight; let o = rows.get(cv);
+    if (!o || o.w !== w || o.gl !== gl) { if (o) o.gl.deleteBuffer(o.b); o = { gl, w, b: gl.createBuffer(), px: new Uint8Array(w * 8), on: false, top: null, bottom: null }; rows.set(cv, o); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, o.b); gl.bufferData(gl.PIXEL_PACK_BUFFER, w * 8, gl.STREAM_READ); }
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, o.b);
+    if (o.on) { gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, o.px); [['bottom', 0], ['top', w * 4]].forEach(([k, at]) => { const c = [0, 0, 0, 0], n = 48; for (let i = 0; i < n; i++) { const q = at + (Math.floor((i + .5) / n * w)) * 4; for (let m = 0; m < 4; m++) c[m] += o.px[q + m] / n; } const a = c[3] / 255; o[k] = a > .01 ? [c[0] / a, c[1] / a, c[2] / a, a] : [0, 0, 0, 0]; }); }
+    const fb = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING); if (fb) gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+    gl.readPixels(0, 3, w, 1, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.readPixels(0, h - 4, w, 1, gl.RGBA, gl.UNSIGNED_BYTE, w * 4); if (fb) gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fb); o.on = true; gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+  }
+  const css = (e, a = 1) => { const st = getComputedStyle(e), m = st.visibility === 'hidden' || st.display === 'none' ? null : st.backgroundColor.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], (m[3] === undefined ? 1 : +m[3]) * +st.opacity * a] : [0, 0, 0, 0]; };
+  function colour(k) { // from the front to the back, until nothing shines through
+    let r = 0, g = 0, b = 0, left = 1; const add = c => { if (!c) return; const a = Math.min(1, c[3]) * left; r += c[0] * a; g += c[1] * a; b += c[2] * a; left -= a; }, done = () => left < .04, H = innerHeight, box = stage && stage.getBoundingClientRect(), film = box && (k === 'top' ? box.bottom > 8 : box.bottom > H * .8), y = k === 'top' ? 9 : film ? Math.min(H, box.bottom) - 9 : H - 9, hit = document.elementsFromPoint(innerWidth * .06, y).concat(k === 'bottom' ? document.elementsFromPoint(innerWidth * .4, y) : []).filter(e => !e.closest('.bar,.rim,.ask,#trybtn,.ct,.cap,.chat,.tx') && e.getBoundingClientRect().width > innerWidth * .6);
+    const panel = $('panel'); if (!panel.hidden) return css(panel).slice(0, 3);
+    if (film) { const inn = [...stage.querySelectorAll('.scene[data-w]')].filter(e => e.style.display !== 'none' && !e.querySelector(':scope>.scene[data-w]')).sort((p, q) => (+q.style.zIndex || 0) - (+p.style.zIndex || 0));
+      for (const L of inn) { const o = +(L.style.opacity || 1), cut = L.style.clipPath; if (cut && cut !== 'none' && !hit.some(e => e === L || L.contains(e))) continue; const at = x => x && x.style.visibility !== 'hidden' && add(css(x, o)); at(L.querySelector('.kveil')); at(L.querySelector('.nveil')); const sh = L.querySelector('.shoji'); if (sh && getComputedStyle(sh).display !== 'none' && sh.style.display !== 'none' && hit.some(e => sh.contains(e))) add([246, 244, 238, o]);
+        L.querySelectorAll('canvas').forEach(c => { const q = rows.get(c); if (q && q[k] && c.style.visibility !== 'hidden') add([...q[k].slice(0, 3), q[k][3] * o]); }); at(L.querySelector('.lsky')); for (const e of hit) { if (done()) break; if (L.contains(e) && e.tagName !== 'CANVAS' && !e.matches('.lsky,.kveil,.nveil,.shoji,.shoji *')) add(css(e, o)); } if (done()) break; } }
+    else for (const e of hit) { if (done()) break; if (e.tagName !== 'HTML' && e.tagName !== 'BODY') add(css(e)); }
+    return left > .5 ? null : [r, g, b].map(v => v / (1 - left));
+  }
+  function paintEdges() {
+    const [t, b] = ['top', 'bottom'].map(k => { const c = colour(k); return c ? `rgb(${c.map(v => Math.round(v)).join(',')})` : getComputedStyle(html).getPropertyValue('--bg').trim(); }), key = t + b; if (key === old) return; old = key;
+    document.body.style.backgroundColor = html.style.backgroundColor = b; strip[0].style.backgroundColor = t; strip[1].style.backgroundColor = melt.style.backgroundColor = b; const m = document.querySelector('meta[name=theme-color]'); if (t && m.content !== t) m.content = t;
+  }
+  const timer = setInterval(paintEdges, 260);
+  return { look(t) { if (t - last < .25) return; last = t; if (stage) stage.querySelectorAll('canvas[data-engine]').forEach(c => { if (c.closest('.scene').style.display !== 'none') read(c); }); }, stop() { clearInterval(timer); rows.forEach(o => { try { o.gl.deleteBuffer(o.b); } catch (e) {} }); document.body.style.backgroundColor = html.style.backgroundColor = ''; strip.forEach(d => { d.style.backgroundColor = ''; }); } };
 }
 /* the bar and picker wear the look of whichever world is on screen */
 export function dress(key) { [html, document.querySelector('.bar'), $('panel')].forEach(e => { if (e.dataset.w !== key) e.dataset.w = key; }); }
