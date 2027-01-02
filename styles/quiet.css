@@ -55,3 +55,6 @@
 .tail[data-w=quiet] .say1 p{text-align:left;margin:0}
 @media(max-width:760px){.tail[data-w=quiet] .pics .tl{display:flex}.tail[data-w=quiet] .pics .ti i{margin-top:auto}}
 .tail[data-w=quiet] .pics .ti{align-items:flex-start}.tail[data-w=quiet] .pics .ti b,.tail[data-w=quiet] .pics .ti span{align-self:flex-start}
+
+/* the round button in the corner keeps its own space */
+@media(min-width:761px){.call p.ai,.call a{right:max(215px,9vw)}}

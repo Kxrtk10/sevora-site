@@ -15,6 +15,7 @@
 @font-face{font-family:'Instrument Sans';src:url(../media/fonts/instrument.woff2) format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'Caslon C';src:url(../media/fonts/caslon-c.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Newsreader';src:url(../media/fonts/newsreader.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Archivo X';src:url(../media/fonts/archivo-x.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Modak';src:url(../media/fonts/modak.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Anek Latin';src:url(../media/fonts/anek.woff2) format('woff2');font-weight:100 800;font-display:swap}
 @font-face{font-family:'Barlow C';src:url(../media/fonts/barlow-c.woff2) format('woff2');font-weight:500;font-display:swap}

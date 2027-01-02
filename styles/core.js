@@ -215,7 +215,7 @@ export function dress(key) { [html, document.querySelector('.bar'), $('panel')].
 /* lines of text that come and go with the scroll */
 export function captions(el, list) {
   const all = list.map(o => { const d = document.createElement('div'); d.className = 'ct ' + o.c; d.innerHTML = o.h; el.append(d); return { d, ...o }; });
-  return (p, pad = .012) => all.forEach(x => { const i = x.a < 0 ? 1 : ease(span(p, x.a - pad, x.a + pad)), o = ease(span(p, x.b - pad, x.b + pad)), v = i * (1 - o); x.d.style.visibility = v > .01 ? 'visible' : 'hidden'; x.d.style.opacity = v; x.d.style.transform = `translateY(${(1 - i) * 26 - o * 26}px)`; });
+  return (p, pad = .012) => all.forEach(x => { const i = x.a < 0 ? 1 : ease(span(p, x.a, x.a + pad * 1.5)), o = ease(span(p, x.b - pad * 1.5, x.b)), v = i * (1 - o); x.d.style.visibility = v > .01 ? 'visible' : 'hidden'; x.d.style.opacity = v; x.d.style.transform = `translateY(${(1 - i) * 26 - o * 26}px)`; });
 }
 export const show = (el, on) => { const v = on ? '' : 'none'; if (el.style.display !== v) el.style.display = v; return on; };
 async function go(key, first) {

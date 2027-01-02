@@ -37,8 +37,8 @@ export function scene(el, { THREE, small }) {
   const mark = new THREE.TextureLoader().load('media/brand/sevora-mark.webp'); mark.generateMipmaps = false; mark.minFilter = THREE.LinearFilter;
   const v = x => ({ value: x }), U = { vz: v(small ? 34 : 25), t: v(0), cz: v(0), L: v(LZ), wave: v(1), voice: v(0), logo: v(0), end: v(END), ptr: v(new THREE.Vector3(0, -99, 0)), poke: v(0), mark: v(mark), tube: v(0), R: v(TUBE), city: v(0), ball: v(0), B: v(BALL), mid: v(0), deep: v(col('#000')), top: v(col('#000')), foam: v(col('#000')), sky: v(col('#000')), far: v(small ? 46 : 58), eye: v(new THREE.Vector3()) };
   const M = new THREE.ShaderMaterial({ uniforms: U, vertexShader: `
-    attribute vec3 off; uniform float vz,t,cz,L,wave,voice,logo,end,poke,tube,R,city,ball,B,mid; uniform vec3 ptr,eye; uniform sampler2D mark; varying float vH,vUp,vS,vD,vG,vR,vY,vF; varying vec3 vN; varying float vT, vL;
-    void main(){
+    attribute vec3 off; uniform float vz,t,cz,L,wave,voice,logo,end,poke,tube,R,city,ball,B,mid; uniform vec3 ptr,eye; uniform sampler2D mark; flat varying float vR; varying float vH,vUp,vS,vD,vG,vY,vF; varying vec3 vN, vW; varying vec2 vQ; varying float vT, vL;
+    void main(){ vQ = position.xz/.4825;
       float z = cz + 9. - mod(cz + 9. + off.y, L); vec2 p = vec2(off.x, z);
       float h = sin(p.x*.34 + t*.9 + sin(p.y*.21)*1.4)*.62 + sin(p.y*.42 - t*1.15 + p.x*.12)*.62 + sin((p.x+p.y)*.9 + t*1.7)*.16; h = 1.7 + h*wave;
       // inside the tunnel the water runs in rings and spirals
@@ -58,18 +58,33 @@ export function scene(el, { THREE, small }) {
       // bend two: wrap it over a ball
       vF = 1.;
       if (ball > .002) { float Rb = B/ball; vec2 e = vec2(w.x, w.z-mid); float l = max(length(e), .0001), an = l/Rb; vF = 1.-step(2.95, an); an = min(an, 3.1); vec2 dn = e/l; float rr = Rb + w.y*mix(1.,.55,ball); w = vec3(dn.x*sin(an)*rr, cos(an)*rr - Rb, mid + dn.y*sin(an)*rr); nn = normalize(vec3(dn.x*sin(an), cos(an), dn.y*sin(an))*normal.y + vec3(normal.x, 0., normal.z)*.8); }
-      vH = h; vUp = normal.y; vN = nn; vS = dot(nn, normalize(vec3(-.45,.45,.75)))*.5+.5; vT = dot(position.xz, vec2(-normal.z, normal.x)); vR = off.z; vG = lg; vY = position.y*h; vD = distance(w, eye);
+      vH = h; vUp = normal.y; vN = nn; vS = dot(nn, normalize(vec3(-.45,.45,.75)))*.5+.5; vT = dot(position.xz, vec2(-normal.z, normal.x)); vR = off.z; vG = lg; vY = position.y*h; vD = distance(w, eye); vW = w;
       gl_Position = projectionMatrix*viewMatrix*vec4(w,1.); }`, fragmentShader: `
-    precision highp float; uniform vec3 deep,top,foam,sky; uniform float far,logo,city,ball,tube,t; varying float vH,vUp,vS,vD,vG,vR,vY,vF; varying vec3 vN; varying float vT, vL;
+    precision highp float; uniform vec3 deep,top,foam,sky,eye; uniform float far,logo,city,ball,tube,t,mid; flat varying float vR; varying float vH,vUp,vS,vD,vG,vY,vF; varying vec3 vN, vW; varying vec2 vQ; varying float vT, vL;
+    float h1(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+    float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x), mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x), f.y); }
     void main(){
       if (vF < .5) discard;
-      float up = step(.5,vUp); vec3 c = mix(deep, top, clamp((vH-.5)*.42,0.,1.)); c = mix(c, foam, smoothstep(2.5,3.6,vH)*.85*(1.-logo)*(1.-city)); c = mix(c, foam, tube*smoothstep(1.7,2.4,vH)*.7);
-      c *= .95+.1*vR; vec3 s = mix(deep*.72, c, vS*.62); c = mix(s, c, max(up*(1.-ball*.6), ball*vS*.8));
-      c = mix(c, mix(vec3(.10,.52,.42), vec3(.95,.78,.45), step(.86,vR))*(.45+vS*.75), smoothstep(.4,.6,vL)*ball);
-      // lit windows
-      float f = fract(vY*2.3), lit = step(.3,f)*step(f,.74)*step(abs(vT),.13)*step(.4, fract(sin(floor(vY*2.3)*37.7+vR*91.+floor(vN.x*3.)*7.+floor(vN.z*3.)*3.)*4375.5))*(1.-up)*step(1.,vH); c = mix(c, vec3(1.,.8,.42), lit*city*.95);
-      vec3 gold = mix(vec3(.55,.33,.12), vec3(.96,.76,.42), up*.85+vS*.15); c = mix(c, gold, vG);
-      c = mix(c, sky, smoothstep(far*.38, far, vD)*(1.-logo)*(1.-ball)); gl_FragColor = vec4(c,1.); }` });
+      float up = step(.5,vUp); vec3 N = normalize(vN), V = normalize(eye - vW); vec2 a = abs(vQ); float hx = max(a.x, a.x*.5 + a.y*.8660254)/.866; float px = clamp(vD*.02, 0., 1.);
+      vec3 c = mix(deep, top, clamp((vH-.5)*.42,0.,1.)); c = mix(c, foam, smoothstep(2.5,3.6,vH)*.85*(1.-logo)*(1.-city)); c = mix(c, foam, tube*smoothstep(1.7,2.4,vH)*.7);
+      c *= .93+.14*vR; vec3 s = mix(deep*.72, c, vS*.62); float wet = (1.-city)*(1.-logo)*(1.-ball);
+      // the side of a column: light soaks through near its top, and it is dark where it meets its neighbours
+      s *= mix(.55, 1.12, smoothstep(vH-1.5, vH, vY)); s += mix(top, foam, .35)*pow(smoothstep(vH-.55, vH, vY), 2.)*.28*wet;
+      c = mix(s, c, max(up*(1.-ball*.6), ball*vS*.8));
+      // the top of a column: a cut edge that catches the light, and a skin of water that mirrors the sky
+      vec2 eg = a.x > a.x*.5 + a.y*.8660254 ? vec2(sign(vQ.x),0.) : vec2(.5*sign(vQ.x), .866*sign(vQ.y)); float ed = smoothstep(.84,.93,hx)*(1.-smoothstep(.97,1.,hx))*up*(1.-px*.8), rim = ed*(.12+.88*max(dot(eg, normalize(vec2(-.35,-.84))),0.)); vec3 tilt = normalize(N + .16*vec3(vn(vW.xz*1.7+t*.5)-.5, 0., vn(vW.xz*1.7+9.-t*.4)-.5) + .05*vec3(vR-.5, 0., fract(vR*7.)-.5)); vec3 Rf = reflect(-V, mix(N, tilt, 1.-tube*.5));
+      vec3 Ld = normalize(vec3(-.35,.42,-.84)); float fr = .04 + .96*pow(1.-max(dot(tilt,V),0.),4.), sp = pow(max(dot(Rf,Ld),0.), 90.);
+      c = mix(c, mix(sky, foam, .25), fr*up*wet*.62); c += foam*(sp*1.25 + rim*.42)*up*wet; c += foam*rim*.10*(1.-wet)*(1.-city);
+      if (tube > .01) { float gl = pow(.5+.5*sin(vW.z*.55 - t*2.2 + atan(N.y,N.x)*2.), 8.); c += mix(top, foam, .6)*gl*.30*tube*(up*.8+.2); }
+      // the planet: sunlight from one side, real seas, towns on the dark side, cloud and a skin of air
+      if (ball > .01) { vec3 O = normalize(N), Sd = normalize(vec3(-.62,.42,.66)); float day = smoothstep(-.18,.42,dot(O,Sd)); vec3 land = mix(vec3(.10,.40,.27), vec3(.44,.50,.26), vn(vW.xz*.55)) ; land = mix(land, vec3(.62,.52,.34), smoothstep(.55,.8,vn(vW.xy*.35+4.))*.7); float la = smoothstep(.4,.6,vL); vec3 oc = mix(vec3(.015,.10,.24), vec3(.05,.42,.58), smoothstep(.15,.5,vL)); vec3 pc = mix(oc, land*(.72+.5*vR), la);
+        pc *= .10 + 1.15*day; vec3 H = normalize(Sd+V); pc += vec3(1.,.93,.8)*pow(max(dot(normalize(mix(O,N,.3)),H),0.), 60.)*(1.-la)*day*.9; pc += vec3(1.,.66,.26)*step(.80,vR)*la*(1.-day)*1.15*(.6+.4*sin(t*1.3+vR*40.)); float cl = smoothstep(.50,.72, vn(vW.xy*.20+vec2(t*.02,3.))*.6+vn(vW.zy*.44-t*.015)*.4); pc = mix(pc, vec3(.95,.98,1.)*(.14+.95*day), cl*.55); pc += vec3(.22,.58,1.)*pow(1.-max(dot(O,V),0.),3.2)*(.25+.45*day); c = mix(c, pc, ball); }
+      // the city: floors, window frames and rooms of different warmth; far away it melts into plain light
+      if (city > .01) { float sz = 1.55, fl = floor(vY*sz), f = fract(vY*sz); float u = vT/.2413; float id = h1(vec2(fl*1.3+floor(vN.x*3.+.37)*7., floor(vR*991.)*.37+floor(vN.z*3.+.37)*3.)), on = step(.46,id); float win = smoothstep(.62,.58,abs(u))*smoothstep(.16,.20,f)*smoothstep(.86,.82,f), bar = smoothstep(.030+px*.2,.018,abs(u))+smoothstep(.04,.02,abs(f-.52)); vec3 warm = mix(vec3(1.,.66,.28), vec3(1.,.86,.60), fract(id*7.)); warm = mix(warm, vec3(.50,.78,1.), step(.90,fract(id*13.))); float in2 = mix(.55+.75*f*(1.-.35*abs(u)), .8, px); in2 *= .45+.75*fract(id*29.);
+        vec3 w = mix(vec3(.018,.026,.075)+sky*.35*pow(1.-abs(dot(N,V)),3.), warm*in2*1.15, on); w *= 1.-.75*clamp(bar,0.,1.)*(1.-px); float side = (1.-up)*step(1.,vH)*step(vY,vH-.18); vec3 wall = deep*(.55+.55*vS)*(.8+.4*vR); wall += vec3(1.,.46,.24)*exp(-vY*.75)*.34 + vec3(.55,.20,.60)*exp(-vY*.28)*.16; wall *= 1.-.45*smoothstep(.90,1.,f)*(1.-px);
+        vec3 ci = mix(wall, w, win*side); float par = smoothstep(vH-.13, vH-.09, vY)*(1.-up); ci = mix(ci, vec3(.55,.60,.95)*(.35+.4*vS), par*.8); ci = mix(ci, deep*1.25 + vec3(.8,.85,1.)*rim*.5 + vec3(1.,.12,.14)*step(.985,vR)*smoothstep(.35,.1,hx)*(.5+.5*sin(t*2.4+vR*900.))*1.5, up); if (vH < 1.) ci = vec3(.03,.03,.09) + vec3(1.,.52,.26)*.22*exp(-abs(vW.x)*.35); c = mix(c, ci, city); }
+      vec3 gold = mix(vec3(.42,.24,.08), vec3(.94,.72,.36), up*.85+vS*.15); gold += vec3(1.,.86,.55)*(rim*.75 + pow(max(dot(Rf,normalize(vec3(.3,.85,.4))),0.),10.)*.35); c = mix(c, gold, vG);
+      float fg = smoothstep(far*.38, far, vD)*(1.-logo)*(1.-ball); c = mix(c, mix(sky, sky+vec3(.20,.07,.12), city*exp(-max(vW.y,0.)*.16)), fg); gl_FragColor = vec4(c,1.); }` });
   const sea = new THREE.Mesh(g, M); sea.frustumCulled = false; sc.add(sea);
   // stars, for the city and the planet
   const sp = new Float32Array(900); for (let i = 0; i < 300; i++) { const a = Math.random() * 6.28, b = Math.random() * 1.7 - .5; sp.set([Math.cos(a) * 120 * Math.cos(b), Math.sin(b) * 120, Math.sin(a) * 120 * Math.cos(b)], i * 3); }
@@ -107,7 +122,7 @@ export function scene(el, { THREE, small }) {
     U.t.value = t; U.cz.value = z + rise * 28 + ball * (1 - rise) * 12; U.eye.value.copy(P); U.logo.value = ease(span(p, .915, .975)); U.voice.value = voice; U.tube.value = tube; U.city.value = city; U.ball.value = ball; U.wave.value = 1 + Math.min(1, Math.abs(rush) * 14) - ball * .35;
     cam.updateMatrixWorld(); v2.set(mx, my); ray.setFromCamera(v2, cam); const on = tube < .1 && city < .1 && ball < .1 && ray.ray.intersectPlane(plane, hit) && t - lastMove < 3; if (on) U.ptr.value.copy(hit); if (opt.splash) { U.ptr.value.set(0, 0, z - 13); U.poke.value = opt.splash; } else U.poke.value += ((on ? 1 : 0) - U.poke.value) * .06;
     sites.forEach(({ m, f, b }, n) => { const d = z - m.position.z, up = ease(span(d, 38, 20)), gone = span(d, 5.5, 8.5), inT = n > 2; m.visible = !(opt.mute && n < 1) && d > 5.5 && d < 44 && rise < .1 && !(inT && tube < .35); const y = inT ? midY : lerp(-3.4, small ? 4.1 : 4.5, up); m.position.x = inT ? 0 : (n % 2 ? 1 : -1) * (small ? .15 : 1.9); m.position.y = y + Math.sin(t * 1.1 + n) * .1; m.rotation.z = inT ? roll * -1 * (1 - span(d, 26, 10)) * .6 - roll : 0; m.rotation.y = inT ? (1 - span(d, 34, 16)) * 2.4 : (n % 2 ? -1 : 1) * (small ? .05 : .16) + mx * .1; f.material.opacity = b.material.opacity = gone * span(d, 44, 36); });
-    texts.forEach(x => { const inn = x.a < 0 ? 1 : ease(span(p, x.a - .011, x.a + .011)), ou = ease(span(p, x.b - .009, x.b + .011)), o = (opt.mute && x.a < opt.mute) ? 0 : inn * (1 - ou); x.e.style.visibility = o > .01 ? 'visible' : 'hidden'; x.e.style.opacity = o; x.e.style.transform = `translateY(${(1 - inn) * 26 - ou * 26}px)`; });
+    texts.forEach(x => { const inn = x.a < 0 ? 1 : ease(span(p, x.a, x.a + .012)), ou = ease(span(p, x.b - .013, x.b - .001)), o = (opt.mute && x.a < opt.mute) ? 0 : inn * (1 - ou); x.e.style.visibility = o > .01 ? 'visible' : 'hidden'; x.e.style.opacity = o; x.e.style.transform = `translateY(${(1 - inn) * 26 - ou * 26}px)`; });
     hint.style.opacity = opt.mute ? 0 : 1 - span(p, 0, .02);
     const dk = p > .485; el.style.setProperty('--tc', dk ? '#fff' : '#0c2b45'); el.style.setProperty('--btn', dk ? '#0c2b45' : '#fff'); r.render(sc, cam);
     return { bar: dk ? '#fff' : '#0c2b45', ctabg: dk ? '#e2b266' : '#0c2b45', ctaink: dk ? '#071a33' : '#fff' };

@@ -5,7 +5,8 @@ const SHOW = showing('loud'), T0 = WORDS.loud;
 import { makeCar, studio } from './car.js';
 import { finish } from './finish.js';
 import { nightStreet, merge } from './night.js';
-export const fonts = ['400 80px "Modak"', '650 20px "Anek Latin"'];
+import { G as GLYPH, CAP } from './letters.js';
+export const fonts = ['800 80px "Archivo X"', '650 20px "Anek Latin"'];
 export const needs3D = true;
 export const len = [1450, 1350];
 export const tailTone = { bar: '#1a1160', ctabg: '#1a1160', ctaink: '#fff' };
@@ -34,7 +35,7 @@ export const wire = root => stickers(root);
 
 const rnd0 = n => { const x = Math.sin(n * 53.7 + 1.3) * 43758.5; return x - Math.floor(x); };
 export function scene(el, { THREE, small }) {
-  el.innerHTML = `<div class="lsky"></div>${CHAPS.map(c => `<div class="word" aria-hidden="true" style="--wc:${c.wc};--n:${c.w.length}">${c.w}</div>`).join('')}<canvas class="lcv"></canvas>
+  el.innerHTML = `<div class="lsky"></div>${''}<canvas class="lcv"></canvas>
     <div class="chat" aria-label="Example of a call">${['Hi, my tooth is killing me. Are you open?', 'I’m the clinic’s AI helper, I’m always up. Is there any swelling or fever?', 'No, just pain.', 'The dentist can see you at 9:30. Shall I book it?'].map(x => `<p>${x}</p>`).join('')}</div>
     ${CHAPS.map(c => `<div class="cap" ${c.cc ? `style="--cc:${c.cc}"` : ''}><p ${c.id ? 'class="pick3"' : ''}>${c.t || 'AI, websites, apps. All us. Spin through.'}</p>${c.btn}</div>`).join('')}`;
   const cv = el.querySelector('.lcv'), sky = el.querySelector('.lsky'), words = [...el.querySelectorAll('.word')], caps = [...el.querySelectorAll('.cap')], msgs = [...el.querySelectorAll('.chat p')], pickT = el.querySelector('.pick3'), openit = el.querySelector('.openit');
@@ -63,7 +64,7 @@ export function scene(el, { THREE, small }) {
 
   /* ---------- the car ---------- */
   const r = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); r.outputColorSpace = THREE.SRGBColorSpace;
-  const sc = new THREE.Scene(), ST = nightStreet(THREE, { mono: false, small, font: '400 150px Modak', signs: [{ x: 0, y: 9.75, z: -23, w: 17, t: '2 AM', fill: '400 230px Modak', c: '#2fc4ff', c2: '#ff4f9e' }, { b: 0, u: .5, y: 3.0, w: 2.6, t: 'DENTAL', c: '#ff5a9a' }, { b: 1, u: .5, y: 3.0, w: 2.4, t: 'CHAI', c: '#ffb52e' }, { b: 2, u: .3, y: 3.0, w: 2.4, t: 'BOOKS', c: '#38d0ff' }, { b: 3, u: .5, y: 3.0, w: 2.5, t: 'PEARLS', c: '#b07bff' }, { b: 4, u: .5, y: 3.0, w: 2.5, t: 'BIRYANI', c: '#ff8a3c' }, { b: 5, u: .7, y: 3.0, w: 2.4, t: 'GYM', c: '#2dffa6' }, { b: 7, u: .5, y: 3.0, w: 2.5, t: 'BANGLES', c: '#ff5a9a' }, { b: 1, u: .1, y: 4.9, w: .55, t: 'OPEN', tall: 1, c: '#2dffa6', out: .5 }, { b: 6, u: .88, y: 5.0, w: .6, t: 'HOTEL', tall: 1, c: '#ff4f9e', out: .5 }] }), cam = new THREE.PerspectiveCamera(32, 1, .2, 260), refl = studio(THREE, r); sc.environment = refl;
+  const sc = new THREE.Scene(), ST = nightStreet(THREE, { mono: false, small, font: '800 118px "Archivo X"', signs: [{ x: 0, y: 10.1, z: -23, w: 19, t: '2 AM', fill: '800 222px "Archivo X"', c: '#2fc4ff', c2: '#ff4f9e' }, { b: 0, u: .5, y: 3.0, w: 2.6, t: 'DENTAL', c: '#ff5a9a' }, { b: 1, u: .5, y: 3.0, w: 2.4, t: 'CHAI', c: '#ffb52e' }, { b: 2, u: .3, y: 3.0, w: 2.4, t: 'BOOKS', c: '#38d0ff' }, { b: 3, u: .5, y: 3.0, w: 2.5, t: 'PEARLS', c: '#b07bff' }, { b: 4, u: .5, y: 3.0, w: 2.5, t: 'BIRYANI', c: '#ff8a3c' }, { b: 5, u: .7, y: 3.0, w: 2.4, t: 'GYM', c: '#2dffa6' }, { b: 7, u: .5, y: 3.0, w: 2.5, t: 'BANGLES', c: '#ff5a9a' }, { b: 1, u: .1, y: 4.9, w: .55, t: 'OPEN', tall: 1, c: '#2dffa6', out: .5 }, { b: 6, u: .88, y: 5.0, w: .6, t: 'HOTEL', tall: 1, c: '#ff4f9e', out: .5 }] }), cam = new THREE.PerspectiveCamera(32, 1, .2, 260), refl = studio(THREE, r); sc.environment = refl;
   const hemi = new THREE.HemisphereLight('#ffffff', '#ffd9b0', 1.5); sc.add(hemi); const sun = new THREE.DirectionalLight('#ffffff', 1.6); sun.position.set(4, 9, 9); sc.add(sun);
   const lam = (o) => new THREE.MeshLambertMaterial({ ...(typeof o === 'string' ? { color: o } : { map: o }) });
   const inkM = new THREE.MeshBasicMaterial({ color: C.ink, side: THREE.BackSide });
@@ -129,9 +130,15 @@ export function scene(el, { THREE, small }) {
   const NC = small ? 90 : 170, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(.2, .3), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .22, metalness: .62, envMapIntensity: 1.9 }), NC); conf.frustumCulled = false; sc.add(conf); for (let i = 0; i < NC; i++) conf.setColorAt(i, new THREE.Color([C.pink, C.sun, C.leaf, C.red, C.white][i % 5]));
   const flip = new THREE.Group(); sc.add(flip); flip.add(truck); // turns the truck around its own middle
 
+  /* ---------- the big words: solid letters in car paint ---------- */
+  const glyphG = {}, letterG = c => glyphG[c] ||= (() => { const k = 1 / CAP, P = new THREE.ShapePath(); for (const [o, ...v] of GLYPH[c].d) P[o === 'M' ? 'moveTo' : o === 'L' ? 'lineTo' : o === 'Q' ? 'quadraticCurveTo' : 'bezierCurveTo'](...v.map(n => n * k)); const sub = P.subPaths.map(q => q.getPoints(small ? 7 : 12)).filter(q => q.length > 2), area = THREE.ShapeUtils.area, big0 = Math.sign(area([...sub].sort((a, b) => Math.abs(area(b)) - Math.abs(area(a)))[0])), shapes = sub.filter(q => Math.sign(area(q)) === big0).map(q => new THREE.Shape(q)), holes = sub.filter(q => Math.sign(area(q)) !== big0);
+    holes.forEach(h => { const box = q => { const b = new THREE.Box2().setFromPoints(q); return b; }, hb = box(h), own = shapes.find(x => box(x.getPoints()).containsBox(hb)) || shapes[0]; own.holes.push(new THREE.Path(h)); }); const g = new THREE.ExtrudeGeometry(shapes, { depth: .20, bevelEnabled: true, bevelSize: .016, bevelThickness: .035, bevelSegments: small ? 2 : 4, curveSegments: 6 }), w = GLYPH[c].w * k; g.translate(-w / 2, -.5, -.10); return { g, w }; })();
+  const WORDS3 = CHAPS.map((c, i) => { if (i === 3) return null; const grp = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color: c.wc, metalness: .28, roughness: .24, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .95 }), e = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(c.wc).multiplyScalar(c.wc === C.white ? .52 : .38), metalness: .55, roughness: .22, clearcoat: 1, envMapIntensity: 1.2 }), chars = [...c.w], ws = chars.map(x => letterG(x).w), tot = ws.reduce((a, b) => a + b, 0); let x = -tot / 2; const L = chars.map((ch, n) => { const q = new THREE.Mesh(letterG(ch).g, [m, e]); x += ws[n] / 2; q.userData = { x, n }; x += ws[n] / 2; grp.add(q); return q; }); grp.visible = false; sc.add(grp); return { grp, L, tot, m, e }; });
+
   let base = 11, W = 1, H = 1, drive = 0, vel = 0, front = -1, last = 0, drag = 0, dragV = 0, held = null, bump = 0;
   let qual = 1, slow = 0, seen = 0;
   function resize(w, h) { W = w; H = h; const a = W / H; r.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 1.75) * qual); r.setSize(W, H, false); cam.aspect = a; base = Math.max(12, (a < 1 ? 3.95 : 3.55) / (Math.tan(16 * Math.PI / 180) * a)); cam.updateProjectionMatrix(); }
+  const WZ = -8.5; // how far behind the car the words stand
   const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
   const row = (rows, p) => { let i = 0; while (i < rows.length - 2 && p > rows[i + 1][0]) i++; const a = rows[i], b = rows[i + 1], k = ease(span(p, a[0], b[0])); return a.slice(1).map((v, n) => typeof v === 'string' ? mix(v, b[n + 1], k) : lerp(v, b[n + 1], k)); };
   const PI = Math.PI, SKY = [[0, C.sun], [.11, C.sun], [.135, '#fff3cf'], [.16, C.sky], [.3, C.sky], [.35, C.leaf], [.52, C.leaf], [.57, C.night], [.71, C.night], [.755, C.day], [.89, C.day], [.93, '#1a1160'], [1, '#1a1160']];
@@ -179,9 +186,14 @@ export function scene(el, { THREE, small }) {
     cv.classList.toggle('hot', out > .8);
 
     CHAPS.forEach((c, i) => { const inn = i ? ease(span(p, c.a - .025, c.a + .012)) : (opt.enter === undefined ? 1 : ease(span(enter, .5, 1))), ou = ease(span(p, c.b - .012, c.b + .022)), on = inn > 0 && ou < 1 && !(opt.mute && i >= opt.mute);
-      const W0 = words[i], C0 = caps[i]; C0.style.visibility = on ? 'visible' : 'hidden'; W0.style.visibility = on && i !== 3 ? 'visible' : 'hidden'; if (!on) return;
-      let smash = i === 1 ? ease(span(tau, 0, .9)) : 0; // the word BORING gets knocked over too
-      W0.style.transform = `translate(calc(-50% + ${(span(p, Math.max(0, c.a), c.b) - .5) * -5 + smash * 30}vw),calc(-50% + ${(1 - inn) * 90 - ou * 90 + smash * 26}svh)) rotate(${(1 - inn) * 8 - ou * 8 - 2 + smash * 38}deg)`; W0.style.opacity = opt.fade ?? 1; C0.style.opacity = Math.min(inn, 1 - ou, opt.fade ?? 1); C0.style.transform = `translateY(${(1 - inn) * 40}px)`; });
+      const C0 = caps[i]; C0.style.visibility = on ? 'visible' : 'hidden'; if (on) { C0.style.opacity = Math.min(inn, 1 - ou, opt.fade ?? 1); C0.style.transform = `translateY(${(1 - inn) * 40}px)`; }
+      const w = WORDS3[i]; if (!w) return; w.grp.visible = inn > 0 && ou < 1 && !(opt.mute && i >= opt.mute) && (opt.fade ?? 1) > .02 && !(opt.sea && opt.fall > .3); if (!w.grp.visible) return;
+      const dist = base * cd - WZ, half = Math.tan(cam.fov * Math.PI / 360) * dist, wide = half * cam.aspect * 2, size = Math.min(wide * (small ? .92 : .86) / w.tot, half * .80), port = W < H, cy = ch * .0 + (small ? cl - .37 : cl) + half * (port ? .44 : .40);
+      w.grp.position.set(cx * .35 + (span(p, Math.max(0, c.a), c.b) - .5) * -wide * .025, cy, WZ); w.grp.scale.setScalar(size); w.grp.rotation.set(0, (span(p, Math.max(0, c.a), c.b) - .5) * .16, 0);
+      const hit = i === 1 ? tau : 0, N = w.L.length; w.L.forEach((q, n) => { const d = q.userData, e0 = clamp(inn * 1.9 - n / N * .9), k = 1 - Math.pow(1 - e0, 3), o1 = clamp(ou * 1.9 - (N - 1 - n) / N * .9), oo = o1 * o1; let X = d.x, Y = (k - 1) * 3.4 - oo * 3.6, Z = 0, rx = (1 - k) * 1.5 + oo * 1.3, ry = 0, rz = 0;
+        if (hit) { const h = Math.max(0, hit * .62 - .03 - n * .010), a = rnd(n + 41), b2 = rnd(n + 87); X += h * (1.4 + a * 2.2); Y += h * (1.9 + b2 * 2.2) - h * h * 3.1; Z = h * (b2 - .3) * 3; rx += h * (a - .4) * 5; ry += h * (b2 - .5) * 6; rz -= h * (1.2 + a * 3); }
+        q.position.set(X, Y + Math.sin(t * .9 + n * .7) * .006, Z); q.rotation.set(rx, ry + Math.sin(t * .6 + n * .5) * .025, rz); });
+    });
     msgs.forEach((m, i) => m.classList.toggle('on', p > .59 + i * .026 && p < .712));
 
     cam.position.set(cx, small ? ch + .4 : ch, base * cd); cam.lookAt(0, small ? cl - .37 : cl, 0); if (dt > 0) { slow = lerp(slow || dt, dt, .05); if (++seen > 50 && slow > .037 && qual > .55) { qual *= .82; seen = 0; slow = 0; resize(W, H); fin.size(); } } if (!opt.sea) ST.reflect(r, sc, cam, [floor, shadow, ...puffs, ...dashes, ...beams, skyM]); r.render(sc, cam);
