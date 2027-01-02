@@ -206,13 +206,14 @@ function paint(key, kit) {
     destroy() { html.classList.remove('w1on'); scene && scene.destroy && scene.destroy(); extra && extra(); unslide(); rim.stop(); }
   };
   // the strip behind the phone's clock takes the colour of whatever is at the top of the page
-  const meta = document.querySelector('meta[name=theme-color]'); meta.content = STYLES[key].b;
+  const meta = document.querySelector('meta[name=theme-color]'); meta.content = '#ffffff';
   $('cur').textContent = STYLES[key].n; $('say').textContent = STYLES[key].n + ' SEVORA';
   live.resize(); const me = live; [350, 1400].forEach(d => setTimeout(() => { if (live === me) live.resize(); }, d));   // measure again once fonts have settled
 }
-/* The phone's own bars (the clock at the top, Safari's buttons at the bottom) take their colour from the edges of the page.
-   So the edges always wear the colour of the scene: we look at the first and last line of the picture a few times a second,
-   and give that colour to the page behind it and to a thin strip along each edge. */
+/* The phone's own bars (the clock at the top, Safari's buttons at the bottom) copy a colour from the edges of the page, and Safari
+   keeps whatever it copied first. So both edges are plain white in every style, always: there is nothing else for it to pick up.
+   Between the end of the scene and Safari's bar there can be a small gap. That one does wear the colour of the scene: we look at
+   the last line of the picture a few times a second. */
 const strip = ['top', 'bottom'].map(k => { const d = document.createElement('div'); d.className = 'rim ' + k; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; });
 function edges(sec) {
   const stage = sec && sec.querySelector('.stage'), melt = document.createElement('i'), rows = new Map(); let last = -1, old = ''; melt.className = 'melt'; if (stage) stage.append(melt);
@@ -236,18 +237,18 @@ function edges(sec) {
     return left > .5 ? null : [r, g, b].map(v => v / (1 - left));
   }
   function paintEdges() {
-    const [t, b] = ['top', 'bottom'].map(k => { const c = colour(k); return c ? `rgb(${c.map(v => Math.round(v)).join(',')})` : getComputedStyle(html).getPropertyValue('--bg').trim(); }), key = t + b; if (key === old) return; old = key;
-    document.body.style.backgroundColor = html.style.backgroundColor = b; strip[0].style.backgroundColor = t; strip[1].style.backgroundColor = melt.style.backgroundColor = b; const m = document.querySelector('meta[name=theme-color]'); if (t && m.content !== t) m.content = t;
+    const b = ['bottom'].map(k => { const c = colour(k); return c ? `rgb(${c.map(v => Math.round(v)).join(',')})` : getComputedStyle(html).getPropertyValue('--bg').trim(); })[0]; if (b === old) return; old = b;
+    if (sec) sec.style.backgroundColor = melt.style.backgroundColor = b;
   }
   const timer = setInterval(paintEdges, 260);
-  return { look(t) { if (t - last < .25) return; last = t; if (stage) stage.querySelectorAll('canvas[data-engine]').forEach(c => { if (c.closest('.scene').style.display !== 'none') read(c); }); }, stop() { clearInterval(timer); rows.forEach(o => { try { o.gl.deleteBuffer(o.b); } catch (e) {} }); document.body.style.backgroundColor = html.style.backgroundColor = ''; strip.forEach(d => { d.style.backgroundColor = ''; }); } };
+  return { look(t) { if (t - last < .25) return; last = t; if (stage) stage.querySelectorAll('canvas[data-engine]').forEach(c => { if (c.closest('.scene').style.display !== 'none') read(c); }); }, stop() { clearInterval(timer); rows.forEach(o => { try { o.gl.deleteBuffer(o.b); } catch (e) {} }); } };
 }
 /* the bar and picker wear the look of whichever world is on screen */
 export function dress(key) { [html, document.querySelector('.bar'), $('panel')].forEach(e => { if (e.dataset.w !== key) e.dataset.w = key; }); }
 /* lines of text that come and go with the scroll */
 export function captions(el, list) {
   const all = list.map(o => { const d = document.createElement('div'); d.className = 'ct ' + o.c; d.innerHTML = o.h; el.append(d); return { d, ...o }; });
-  return (p, pad = .012) => all.forEach(x => { const i = x.a < 0 ? 1 : ease(span(p, x.a, x.a + pad * 1.5)), o = ease(span(p, x.b - pad * 1.5, x.b)), v = i * (1 - o); x.d.style.visibility = v > .01 ? 'visible' : 'hidden'; x.d.style.opacity = v; x.d.style.transform = `translateY(${(1 - i) * 26 - o * 26}px)`; });
+  return (p, pad = .012) => all.forEach(x => { const q = Math.min(pad * 1.5, (x.b - Math.max(0, x.a)) * .2), i = x.a < 0 ? 1 : ease(span(p, x.a, x.a + q)), o = ease(span(p, x.b - q, x.b)), v = i * (1 - o); x.d.style.visibility = v > .01 ? 'visible' : 'hidden'; x.d.style.opacity = v; x.d.style.transform = `translateY(${(1 - i) * 26 - o * 26}px)`; });
 }
 export const show = (el, on) => { const v = on ? '' : 'none'; if (el.style.display !== v) el.style.display = v; return on; };
 async function go(key, first) {

@@ -129,7 +129,7 @@ body:has(#panel:not([hidden])) a.ask{display:none}
 /* the lead: picture on one side, words on the other */
 .ti.lead{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;gap:14px clamp(22px,3.4vw,52px)}.ti.lead img{grid-row:1/4;height:100%;max-height:52svh}.ti.lead b{align-self:end;font-size:clamp(36px,4.6vw,74px)}.ti.lead span{font-size:clamp(17px,1.5vw,22px)}.ti.lead i{margin:0;align-self:start;justify-self:start}
 @media(max-width:760px){.tl{gap:26px}.ti:nth-child(n){grid-column:1/-1}.ti.lead{display:flex}.ti.lead img{height:auto;max-height:none}.ti.lead b{align-self:auto}.ti.lead i{align-self:flex-start}}
-#trybtn{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);height:52px;min-width:52px;padding:0 18px;display:grid;grid-auto-flow:column;gap:.28em;place-content:center;border-radius:var(--round,26px);background:var(--ctabg,#16211d);color:var(--ctaink,#fff);font:600 16px/1.05 var(--body,system-ui);text-decoration:none;box-shadow:0 0 0 1px var(--ctaink,#fff);transition:opacity .3s,transform .3s,visibility .3s}#trybtn.gone{opacity:0;visibility:hidden;transform:translateY(12px)}
+#trybtn{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:calc(max(var(--ask-b,16px),env(safe-area-inset-bottom)) + 64px);height:52px;min-width:52px;padding:0 18px;display:grid;grid-auto-flow:column;gap:.28em;place-content:center;border-radius:var(--round,26px);background:var(--ctabg,#16211d);color:var(--ctaink,#fff);font:600 16px/1.05 var(--body,system-ui);text-decoration:none;box-shadow:0 0 0 1px var(--ctaink,#fff);transition:opacity .3s,transform .3s,visibility .3s}#trybtn.gone{opacity:0;visibility:hidden;transform:translateY(12px)}
 @media(max-width:760px){#trybtn{width:52px;padding:0;text-align:center;grid-auto-flow:row;gap:0;font-size:15px}#trybtn span{display:none}}
 body:has(#panel:not([hidden])) #trybtn{display:none}
 /* after the film: automation in plain words, then the galleries of websites and products */
@@ -154,9 +154,10 @@ body:has(#panel:not([hidden])) #trybtn{display:none}
 @media(max-width:760px) and (max-height:700px){.w1 img{aspect-ratio:auto;height:27svh}}
 .scene>.cap,.scene>.word,#trybtn{transition:opacity .2s}.w1on .scene>.cap,.w1on .scene>.word,.w1on #trybtn{opacity:0!important;pointer-events:none}
 
-/* the edges of the page wear the colour of the scene, and the phone's own bars copy them (see edges() in core.js) */
-html,body{transition:background-color .35s linear}
-.rim{position:fixed;left:0;right:0;height:6px;z-index:45;display:none;transition:background-color .35s linear}
+/* the phone's own bars copy the edges of the page, so those are white in every style (see edges() in core.js) */
+html:not(.calm),html:not(.calm) body{background:#fff}
+.film{transition:background-color .35s linear}
+.rim{position:fixed;left:0;right:0;height:6px;z-index:45;display:none;background:#fff}
 .rim.top{top:0}.rim.bottom{bottom:0}
 .melt{position:absolute;left:0;right:0;bottom:0;height:24px;z-index:20;pointer-events:none;display:none;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);transition:background-color .35s linear}
 @media(max-width:760px) and (pointer:coarse){.rim,.melt{display:block}}

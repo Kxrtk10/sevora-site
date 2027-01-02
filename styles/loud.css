@@ -37,7 +37,7 @@
   .lform{grid-template-columns:1fr}.board{height:70svh}
 }
 /* phone: the call plays under the truck, two messages at a time */
-@media(max-width:760px){.scene>.chat{font-size:16px;top:61svh;gap:8px;width:78vw}.chat:has(p:nth-child(3).on) p:nth-child(-n+2){display:none}}
+@media(max-width:760px){.scene>.chat{font-size:16px;top:auto;bottom:calc(27svh + 24px);gap:8px;width:78vw}.chat:has(p:nth-child(3).on) p:nth-child(-n+2){display:none}}
 @media(max-width:760px){.scene>.cap p:last-child{padding-right:72px}}
 
 /* try: stickers you want to press */
