@@ -2,7 +2,7 @@
    The scenes don't know about it. Drawing goes to an off-screen picture, and the finish is added on the way to the screen.
    Phones skip it, so they stay as fast as before. */
 export function finish(THREE, r, cam, { srgb = false, ao = .6, glow = .3, from = .86, reach = .9 } = {}) {
-  const off = { begin() {}, end() {}, size() {}, destroy() {} };
+  const off = { tune() {}, begin() {}, end() {}, size() {}, destroy() {} };
   if (Math.min(innerWidth, innerHeight) < 620 || matchMedia('(pointer:coarse)').matches || !r.capabilities.isWebGL2) return off;
   const V = new THREE.Vector2(), H = o => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, ...o }), main = H({ samples: 4 }); main.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
   const shade = [H(), H()], g = [H(), H(), H()], h = [H(), H(), H()], sc = new THREE.Scene(), oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); q.frustumCulled = false; sc.add(q);
@@ -18,12 +18,12 @@ void main(){ float z=texture2D(d,v).r; if(z>.9999){ gl_FragColor=vec4(1.); retur
   const mG = M('uniform sampler2D t; uniform vec2 px; uniform float th; void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++){ vec4 s=texture2D(t,v+vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.)*px); float l=max(s.r,max(s.g,s.b)), lo=min(s.r,min(s.g,s.b)); c+=min(s.rgb,vec3(3.))*smoothstep(th,th+.25,l)*mix(.35,1.,clamp((l-lo)*1.6,0.,1.)); } gl_FragColor=vec4(c*.25,1.); }', { t: U(main.texture), px: U(new THREE.Vector2()), th: U(from) });
   const mS = M('uniform sampler2D t; uniform vec2 d; void main(){ vec3 c=texture2D(t,v).rgb*.227+(texture2D(t,v+d*1.3846).rgb+texture2D(t,v-d*1.3846).rgb)*.3162+(texture2D(t,v+d*3.2308).rgb+texture2D(t,v-d*3.2308).rgb)*.0703; gl_FragColor=vec4(c,1.); }', { t: U(null), d: U(new THREE.Vector2()) });
   const mE = M(`uniform sampler2D t,a,g0,g1,g2; uniform float ao,gl,sr; vec3 S(vec3 c){ return mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); }
-void main(){ vec4 c=texture2D(t,v); vec3 k=clamp(c.rgb,0.,1.); if(sr>.5) k=S(k); float o=ao>0.?mix(1.,texture2D(a,v).r,ao):1.; k=mix(k*k*(1.02)*o,k,smoothstep(.0,1.,o)); vec3 b=texture2D(g0,v).rgb*.5+texture2D(g1,v).rgb*.35+texture2D(g2,v).rgb*.3; k+=b*gl*(1.-k);
+void main(){ vec4 c=texture2D(t,v); c.a=clamp(c.a,0.,1.); vec3 k=clamp(c.rgb/max(c.a,.004),0.,1.); if(sr>.5) k=S(k); k*=c.a; float o=ao>0.?mix(1.,texture2D(a,v).r,ao):1.; k=mix(k*k*(1.02)*o,k,smoothstep(.0,1.,o)); vec3 b=texture2D(g0,v).rgb*.5+texture2D(g1,v).rgb*.35+texture2D(g2,v).rgb*.3; k+=b*gl*(1.-k);
  k+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)*.012*c.a; gl_FragColor=vec4(k,c.a); }`, { t: U(main.texture), a: U(shade[1].texture), g0: U(g[0].texture), g1: U(g[1].texture), g2: U(g[2].texture), ao: U(ao), gl: U(glow), sr: U(srgb ? 1 : 0) });
   let W = 0, HH = 0; const draw = (m, to) => { q.material = m; r.setRenderTarget(to); r.render(sc, oc); };
   const size = () => { r.getDrawingBufferSize(V); if (V.x === W && V.y === HH) return; W = V.x; HH = V.y; main.setSize(W, HH); const a = [W >> 1, HH >> 1]; shade.forEach(s => s.setSize(...a)); mA.uniforms.px.value.set(1 / W, 1 / HH); mB.uniforms.px.value.set(1 / a[0], 1 / a[1]); g.forEach((x, i) => { const w = Math.max(2, W >> (i + 2)), y = Math.max(2, HH >> (i + 2)); x.setSize(w, y); h[i].setSize(w, y); }); mG.uniforms.px.value.set(1 / W, 1 / HH); };
   return {
-    size, begin() { size(); r.setRenderTarget(main); },
+    size, tune(g, f) { mE.uniforms.gl.value = g; mG.uniforms.th.value = f; }, begin() { size(); r.setRenderTarget(main); },
     end() {
       const ac = r.autoClear, cl = r.getClearAlpha(); r.autoClear = true;
       if (ao) { mA.uniforms.ip.value.copy(cam.projectionMatrixInverse); mA.uniforms.pj.value = cam.projectionMatrix.elements[0] * .5; draw(mA, shade[0]); draw(mB, shade[1]); }
